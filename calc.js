@@ -307,7 +307,7 @@ dash.calc('rev_now', {
 
 // --- valuation -----------------------------------------------------------------
 dash.calc('valuation', {
-  title: '밸류에이션', description: '최근 종가를 주당순이익과 주당순자산으로 나눈 값입니다. 올해 이익은 발표된 순이익에 남은 분기 컨센서스를 더했고, 이후 연도는 영업이익 컨센서스에 순이익 비율(약 78~80%)을 곱했습니다. 주당순자산은 순이익의 75%가 쌓인다고 가정했습니다.',
+  title: '밸류에이션', description: '최근 종가를 주당순이익과 주당순자산으로 나눈 값입니다. 올해 이익은 발표된 순이익에 남은 분기 컨센서스를 더했고, 이후 연도는 영업이익 컨센서스에 순이익 비율(약 80~82%, 에프앤가이드 순이익 컨센서스 기준)을 곱했습니다. 주당순자산은 2026년 환원 계획과 같은 비율(순이익의 33~39%)을 주주에게 돌려주고 나머지가 쌓인다고 가정했습니다.',
   inputs: ['quotes', 'valbase', 'cons', 'earnings', 'bps', 'returns'],
   fn: (quotes, valbase, cons, earnings, bps, returns) => valbase.flatMap((b) => {
     const price = quotes.find((q) => q.ticker === (b.id === 'sec' ? '005930' : '000660')).price, div = returns.find((r) => r.id === b.id) || {};
@@ -331,6 +331,36 @@ dash.calc('implied', {
   fn: (quotes, valbase, cons) => valbase.map((b) => {
     const price = quotes.find((q) => q.ticker === (b.id === 'sec' ? '005930' : '000660')).price, op = ((price / b.per_avg) * b.shares) / 1e4 / (b.ni_ratio / 100), c = cons.find((r) => r.co === b.id && r.period === '2027');
     return {co: b.id, name: b.name, price, per_avg: b.per_avg, op, cons: c.op, gap: (op / c.op - 1) * 100};
+  }),
+});
+// --- profit after the consensus years -------------------------------------------
+// Today's price is read as the payouts still to come in the consensus years plus a constant profit afterwards that is paid out in full, both discounted at
+// the required return. A residual income model without growth gives the same answer. cut scales the forecasts that are not mostly reported yet.
+window.MMval = {
+  after: (b, rows, q, due, rate, cut = 1) => {
+    const r = rate / 100, done = +b.quarter.slice(0, 4), open = (y) => y > done || (y === done && +b.quarter[5] < 3), path = [];
+    let book = b.bps, prev = b.bps, pv = due, t = 0;
+    for (const x of rows) {
+      const y = +x.period, k = open(y) ? cut : 1; t = Math.max(0, (Date.UTC(y, 11, 31) - Date.parse(q.asof)) / 31536e6);
+      book += (x.bps - prev) * k; prev = x.bps; pv += (((x.eps * k * b.payout) / 100) * Math.min(1, t)) / (1 + r) ** t; path.push({year: y, ni: (x.eps * k * b.shares) / 1e4, open: open(y)});
+    }
+    const eps = r * (q.price - pv) * (1 + r) ** t;
+    return {from: path[path.length - 1].year + 1, path, rate, ni: (eps * b.shares) / 1e4, book: (book * b.shares) / 1e4, roe: (eps / book) * 100};
+  },
+  usual: (b) => b.coe || (b.id === 'sec' ? 12.3 : 15.7),
+  // the year-end dividend goes to whoever holds the share at the end of the year
+  due: (r, q) => (r && r.dps_last && q.asof.slice(0, 4) === String(r.year) ? r.dps_last : 0),
+  now: (co, req = 'avg', cut = 1) => { const b = D('valbase').find((r) => r.id === co), q = D('quotes').find((r) => r.ticker === (co === 'sec' ? '005930' : '000660')); return window.MMval.after(b, D('valuation').filter((r) => r.co === co && r.period !== 'ttm'), q, window.MMval.due(D('returns').find((r) => r.id === co), q), req === 'avg' ? window.MMval.usual(b) : +req, cut); },
+};
+dash.calc('after', {
+  title: '주가에 담긴 컨센서스 이후의 이익', description: '컨센서스가 나온 해까지 전망대로 번다고 할 때, 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 요구수익률별로 거꾸로 구한 순이익(조 원)과 ROE(%)입니다. 과거 평균 요구수익률은 하나증권이 2010년 이후 PBR과 ROE로 구한 값입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns'],
+  fn: (valbase, valuation, quotes, returns) => valbase.flatMap((b) => ['avg', 10, 12, 15].map((k) => { const q = quotes.find((r) => r.ticker === (b.id === 'sec' ? '005930' : '000660')), v = window.MMval.after(b, valuation.filter((r) => r.co === b.id && r.period !== 'ttm'), q, window.MMval.due(returns.find((r) => r.id === b.id), q), k === 'avg' ? window.MMval.usual(b) : k); return {key: `${b.id}-${k}`, co: b.id, rate: v.rate, from: v.from, ni: v.ni, roe: v.roe, book: v.book}; })),
+});
+dash.calc('roe_avg', {
+  title: '과거 평균 ROE', description: '2016~2025년 연간 ROE의 평균(%)입니다. 지배주주 순이익을 연초와 연말 자기자본의 평균으로 나누었습니다.', inputs: ['roe', 'annual', 'bps'],
+  fn: (roe, annual, bps) => ['sec', 'hyn'].map((co) => {
+    const at = (y) => bps.find((r) => r.month === `${y}-12`)[co], late = annual.filter((r) => r.co === co && r.year > roe[roe.length - 1].year && r.year <= 2025), v = [...roe.map((r) => r[co]), ...late.map((r) => (r.eps / ((at(r.year) + at(r.year - 1)) / 2)) * 100)], z = late.find((r) => r.year === 2025);
+    return {co, mean: v.reduce((a, x) => a + x, 0) / v.length, n: v.length, from: roe[0].year, to: 2025, ni: z.ni, eq: z.eq};
   }),
 });
 dash.calc('pbr_hist', {
