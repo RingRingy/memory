@@ -24,10 +24,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#151c19" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5524c5a0">
+<link rel="stylesheet" href="style.css?v=8ebe364f">
 </head>
 <body>
-<div class="app wait">
+<div class="app wait" data-g="now">
 <div class="side">
   <header class="top">
     <svg class="logo" viewBox="0 0 44 26" width="44" height="26" aria-hidden="true"><path d="M1 2.5h42v7.2a2 2 0 0 0 0 3.6v7.2H25.5v-2.4h-3v2.4H1v-7.2a2 2 0 0 0 0-3.6z" fill="var(--board)"/><path d="M5.5 6h5.6v7.6H5.5zM14.2 6h5.6v7.6h-5.6zM24.2 6h5.6v7.6h-5.6zM32.9 6h5.6v7.6h-5.6z" fill="#fff"/><path d="M4 23.4h1.9v2.2H4zM7.6 23.4h1.9v2.2H7.6zM11.2 23.4h1.9v2.2h-1.9zM14.8 23.4h1.9v2.2h-1.9zM18.4 23.4h1.9v2.2h-1.9zM27.7 23.4h1.9v2.2h-1.9zM31.3 23.4h1.9v2.2h-1.9zM34.9 23.4h1.9v2.2h-1.9zM38.5 23.4h1.9v2.2h-1.9z" fill="#dba02c"/></svg>
@@ -35,7 +35,7 @@
     <p class="asof" data-t="whenS"></p>
   </header>
   <nav class="menu" aria-label="화면"><div class="tabs" role="tablist">
-    <span role="presentation" data-g="now"><b aria-hidden="true">오늘</b><button role="tab" id="t-today" aria-controls="today" aria-selected="true">요약</button><button role="tab" id="t-news" aria-controls="news" aria-selected="false">뉴스</button><button role="tab" id="t-debate" aria-controls="debate" aria-selected="false">쟁점</button></span>
+    <span role="presentation" class="on" data-g="now"><b aria-hidden="true">오늘</b><button role="tab" id="t-today" aria-controls="today" aria-selected="true">요약</button><button role="tab" id="t-news" aria-controls="news" aria-selected="false">뉴스</button><button role="tab" id="t-debate" aria-controls="debate" aria-selected="false">쟁점</button></span>
     <span role="presentation" data-g="co"><b aria-hidden="true">종목</b><button role="tab" id="t-earn" aria-controls="earn" aria-selected="false">실적</button><button role="tab" id="t-stock" aria-controls="stock" aria-selected="false">주가</button></span>
     <span role="presentation" data-g="mkt"><b aria-hidden="true">업황</b><button role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false">사이클</button><button role="tab" id="t-price" aria-controls="price" aria-selected="false">가격</button><button role="tab" id="t-export" aria-controls="export" aria-selected="false">수출</button><button role="tab" id="t-demand" aria-controls="demand" aria-selected="false">수요</button><button role="tab" id="t-supply" aria-controls="supply" aria-selected="false">수급</button></span>
     <span role="presentation" data-g="race"><b aria-hidden="true">경쟁</b><button role="tab" id="t-hbm" aria-controls="hbm" aria-selected="false">HBM</button><button role="tab" id="t-share" aria-controls="share" aria-selected="false">점유율</button><button role="tab" id="t-fab" aria-controls="fab" aria-selected="false">증설</button></span>
@@ -44,7 +44,7 @@
   <p class="asof2" data-t="when"></p>
 </div>
 <div class="dock" role="group" aria-label="화면 묶음">
-  <button type="button" data-g="now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path class="f" d="M9.6 20.4v-5.6h4.8v5.6z"/></svg>오늘</button>
+  <button type="button" data-g="now" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path class="f" d="M9.6 20.4v-5.6h4.8v5.6z"/></svg>오늘</button>
   <button type="button" data-g="co"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.6v3M8 15.4v5M16 3.6v4.6M16 17v3.4"/><rect class="f" x="5.2" y="6.6" width="5.6" height="8.8" rx="1.4"/><rect x="13.2" y="8.2" width="5.6" height="8.8" rx="1.4"/></svg>종목</button>
   <button type="button" data-g="mkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5c2.4 0 2.6-7.5 5.4-7.5s3.2 10 6.2 10c2.3 0 2.7-3.6 4-5.4"/><circle class="f" cx="19.4" cy="9.4" r="2.4"/></svg>업황</button>
   <button type="button" data-g="race"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4h17.2"/><rect x="4.6" y="12" width="4" height="8.4" rx="1"/><rect class="f" x="10" y="4.4" width="4" height="16" rx="1"/><rect x="15.4" y="9" width="4" height="11.4" rx="1"/></svg>경쟁</button>
@@ -70,9 +70,15 @@
   <div class="head"><h1 data-t="news"></h1><p class="lead" data-t="newslead"></p></div>
   <div class="cards newsbody">
     <div class="s filter"><div class="seg" role="group" aria-label="볼 내용" data-v="newskind"></div>
-      <label class="pick"><span>중요도</span><select id="nstar"><option value="3">별 3개 이상</option><option value="4">별 4개 이상</option><option value="5">별 5개만</option></select></label>
-      <div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div></div>
+      <div class="frow"><label class="pick"><span>중요도</span><select id="nstar"><option value="3">별 3개 이상</option><option value="4">별 4개 이상</option><option value="5">별 5개만</option></select></label>
+      <div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div></div></div>
     <div class="s feed" data-v="newsall"></div>
+    <button type="button" class="fab" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg><span></span></button>
+    <dialog class="sheet" aria-labelledby="sheet-t"><div class="shh"><h2 id="sheet-t">뉴스 골라 보기</h2><button type="button" class="shx" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+      <h3>볼 내용</h3><div class="seg" role="group" aria-label="볼 내용" data-v="newskind"></div>
+      <h3>중요도</h3><div class="seg" role="group" aria-label="중요도" data-v="newsstar"></div>
+      <h3 class="shk">분야</h3><div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div>
+      <button type="button" class="sho"></button></dialog>
   </div>
 </div>
 
@@ -90,7 +96,7 @@
       <details class="s" id="earn-model"><summary><h2>직접 계산해 보기</h2></summary><div class="in"><p class="d">가격과 출하 가정을 바꾸면 두 회사의 영업이익이 다시 계산됩니다. <span data-t="mnote"></span></p>
         <div class="seg" id="cases" role="group" aria-label="가정 묶음"></div>
         <div data-v="mbig"></div><div class="gap28" data-v="model"></div>
-        <details class="sub"><summary>가정을 하나씩 바꾸기</summary><div class="g3 tool" id="sliders"></div></details>
+        <details class="sub"><summary>가정을 하나씩 바꾸기</summary><div class="live" data-v="liveearn"></div><div class="g3 tool" id="sliders"></div></details>
         <div class="g2 gt gap28"><div data-v="mrows"></div><div data-v="msens"></div></div>
         <p class="note">최근 분기의 제품별 매출에 가격, 출하, 환율의 변화를 곱해 매출을 구하고, 비용은 출하 증가와 분기 2% 상승을 반영해 뺐습니다. 삼성전자의 2026년 4분기 출하 증가율은 회사 계획(D램 10%대 중후반, 낸드 10%대 중반)보다 낮은 증권사 추정 수준(13%, 12%)을 썼습니다. 같은 방법으로 2026년 2분기에서 3분기를 계산하면 실제 영업이익보다 삼성전자 반도체 부문은 0.5% 많고 SK하이닉스는 3.7% 적습니다.</p></div></details>
       <details class="s" id="earn-now"><summary><h2>수출로 계산한 이번 분기 매출</h2></summary><div class="in stackv"><div><p class="d" data-t="nowcast"></p><div class="g2 gt gap20"><div data-v="nowcast"></div><div><h3 class="cap">SK하이닉스 매출이 컨센서스와 달랐던 정도</h3><div data-v="back"></div></div></div><p class="note" data-t="backnote"></p></div><div data-v="check"></div></div></details>
@@ -184,7 +190,7 @@
     <section class="s" id="supply-bal"><header><h2>수요와 공급의 증가율</h2><p>기관 전망의 중앙값입니다. 수요가 더 빨리 늘면 D램이 부족해지고, 공급이 더 빨리 늘면 남습니다.</p></header><div data-v="balance"></div></section>
     <section class="s" id="supply-inv"><header><h2>재고와 출하</h2><p data-t="inv"></p></header><div><div data-v="inv"></div><p class="note">산업활동동향의 전자부품·컴퓨터·영상·통신장비 업종 지수를 1년 전과 비교한 증가율의 3개월 평균입니다. 색을 칠한 부분은 재고 증가율이 더 높은 기간입니다.</p></div></section>
     <div class="folds">
-      <details class="s" id="supply-sim"><summary><h2>수급 계산기</h2></summary><div class="in"><p class="d">공급과 수요의 증가율을 바꾸면 그해 D램이 얼마나 부족하거나 남는지 계산합니다. 처음 값은 기관 전망의 중앙값에 맞췄습니다.</p><div class="seg" id="simp" role="group" aria-label="전망 묶음"></div><div data-v="sim"></div><div class="g2 tool gap20"><div id="sim27"></div><div id="sim28"></div></div><p class="note" data-t="sim"></p></div></details>
+      <details class="s" id="supply-sim"><summary><h2>수급 계산기</h2></summary><div class="in"><p class="d">공급과 수요의 증가율을 바꾸면 그해 D램이 얼마나 부족하거나 남는지 계산합니다. 처음 값은 기관 전망의 중앙값에 맞췄습니다.</p><div class="seg" id="simp" role="group" aria-label="전망 묶음"></div><div data-v="sim"></div><div class="gap20"><div class="live" data-v="livesim"></div><div class="g2 tool"><div id="sim27"></div><div id="sim28"></div></div></div><p class="note" data-t="sim"></p></div></details>
       <details class="s" id="supply-house"><summary><h2>기관별 D램 수급 전망</h2></summary><div class="in"><div data-v="houses"></div></div></details>
       <details class="s" id="supply-invlist"><summary><h2>업체와 고객의 재고</h2></summary><div class="in"><div data-v="invlist"></div></div></details>
     </div>
@@ -260,7 +266,7 @@
 <div id="tip" role="status" aria-hidden="true"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=ef224698"></script>
-<script src="app.js?v=7a6cfcb6"></script>
-<script src="views.js?v=348bbfef"></script>
+<script src="app.js?v=8f3d647b"></script>
+<script src="views.js?v=586dcced"></script>
 </body>
 </html>

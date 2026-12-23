@@ -16,7 +16,9 @@ const effect = (r) => E('span', 'ef', '메모리에 ', {긍정: E('span', 'up', 
 const voiceRow = (r, o) => E('li', `v k${r.star}`, E('div', 'nh', E('time', {datetime: `${r.date}T${r.time}+09:00`}, r.time), E('b', '', pick.kind === 'voice' ? r.topic : '리더 발언'), stars(r.star)), E(o.h || 'h3', 'who', r.who, ' ', E('span', '', r.role)), E('p', 'say', link(r.say, r.url)), E('p', '', r.note), E('div', 'nf', E('span', '', `${r.said ? `${md(r.said)} ` : ''}${r.place}, ${r.outlet} 보도`), effect(r)));
 const newsRow = (r, o) => (r.who ? voiceRow(r, o) : E('li', `k${r.star}`, E('div', 'nh', r.time ? E('time', {datetime: `${r.date}T${r.time}+09:00`}, r.time) : '', E('b', '', r.topic), stars(r.star)), E(o.h || 'h3', '', link(r.title, r.url)), E('p', '', r.sum), E('div', 'nf', E('span', '', r.outlet), effect(r))));
 const feed = () => (pick.kind === 'voice' ? voiced(pick.nstar) : pick.kind === 'news' ? starred(pick.nstar) : [...starred(pick.nstar), ...voiced(pick.nstar, 8)].sort(newest));
-const newsTop = () => { const e = $('[data-v=newsall]'); if (e.getBoundingClientRect().top < stick() - 4) toTop(e); };
+const newsTop = () => { const e = $('[data-v=newsall]'); if (e.getBoundingClientRect().top < -4) toTop(e, !!$('.sheet[open]')); };
+// 같은 필터가 화면 안과 아래 창에 하나씩 있으므로, 한쪽을 바꾸면 다른 쪽도 다시 그린다
+const twin = (k, box) => $$(`[data-v="${k}"]`).forEach((x) => { if (x !== box && x.clientWidth) V[k](x); });
 const newsList = (v, o = {}) => E('ul', 'news', v.map((r) => newsRow(r, o)));
 const V = {
   // ----- 요약 -----
@@ -75,13 +77,14 @@ const V = {
     const e = E('button', {type: 'button', class: 'more'}, box.dataset.all ? '접기' : '자세히 보기'); e.addEventListener('click', () => { if (box.dataset.all) delete box.dataset.all; else box.dataset.all = '1'; w.classList.toggle('few', !box.dataset.all); e.textContent = box.dataset.all ? '접기' : '자세히 보기'; gloss(); }); box.replaceChildren(w, e);
   },
   newstop(box) { const v = starred(5).slice(0, 5); box.replaceChildren(v.length ? E('ul', 'news top4', v.map((r) => E('li', '', E('h3', '', link(r.title, r.url)), E('div', 'nf', E('span', '', `${md(r.date)} ${r.outlet}`), effect(r))))) : E('p', 'note', '최근 일주일에는 별 5개인 소식이 없습니다.')); },
-  newskind(box) { seg(box, [['all', '전체'], ['news', '소식'], ['voice', '리더 발언']], 'kind', () => { pick.ncut = 12; draw('newscat'); draw('newsall'); newsTop(); }); },
+  newskind(box) { seg(box, [['all', '전체'], ['news', '소식'], ['voice', '리더 발언']], 'kind', () => { pick.ncut = 12; twin('newskind', box); draw('newscat'); draw('newsall'); newsTop(); }); },
+  newsstar(box) { seg(box, [[3, '별 3개 이상'], [4, '4개 이상'], [5, '5개만']], 'nstar', () => { pick.ncut = 12; $('#nstar').value = pick.nstar; draw('newscat'); draw('newsall'); newsTop(); }); },
   newscat(box) {
     const v = feed(), voice = pick.kind === 'voice', ppl = box.nextElementSibling, key = voice ? 'who' : 'news';
     const mark = () => { const g = pick.who.startsWith('g:') ? pick.who.slice(2) : pick.who === 'all' ? '' : LEADGROUPS[groupOf(pick.who)][0]; $$('button', box).forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.k === pick[key] || (voice && e.dataset.k === `g:${g}`)))); $$('button', ppl).forEach((e) => { e.hidden = e.dataset.g !== g; e.setAttribute('aria-pressed', String(e.dataset.k === pick.who)); }); ppl.hidden = !voice || !g; const on = $('[aria-pressed=true]', box); if (on && box.scrollWidth > box.clientWidth) box.scrollTo({left: on.offsetLeft - box.offsetLeft - 60, behavior: 'smooth'}); };
-    const choose = (k) => { pick[key] = pick[key] === k && voice && !k.startsWith('g:') && k !== 'all' ? `g:${LEADGROUPS[groupOf(k)][0]}` : k; pick.ncut = 12; mark(); draw('newsall'); newsTop(); };
+    const choose = (k) => { pick[key] = pick[key] === k && voice && !k.startsWith('g:') && k !== 'all' ? `g:${LEADGROUPS[groupOf(k)][0]}` : k; pick.ncut = 12; mark(); twin('newscat', box); draw('newsall'); newsTop(); };
     const bt = (k, t, c, g) => { const e = E('button', {type: 'button', 'data-k': k, 'data-g': g}, E('span', '', t), c === undefined ? '' : E('span', {class: 'ct', 'aria-label': `${c}건`}, String(c))); e.addEventListener('click', () => choose(k)); return e; };
-    box.setAttribute('aria-label', voice ? '인물의 묶음' : '분야'); ppl.replaceChildren();
+    box.setAttribute('aria-label', voice ? '인물의 묶음' : '분야'); if (box.closest('.sheet')) $('.shk').textContent = voice ? '인물' : '분야'; ppl.replaceChildren();
     if (!voice) box.replaceChildren(bt('all', '전체', v.length), ...TOPICS.map(([k]) => bt(k, k, v.filter((r) => r.topic === k).length)));
     else { const have = [...new Set(voiced().map((r) => r.who))], names = [...LEADERS.map(([k]) => k).filter((k) => have.includes(k)), ...have.filter((k) => groupOf(k) === 4)], use = LEADGROUPS.map(([g], i) => [g, names.filter((k) => groupOf(k) === i), i]).filter((x) => x[1].length); box.replaceChildren(bt('all', '전체', v.length), ...use.map(([g, , i]) => bt(`g:${g}`, g, v.filter((r) => groupOf(r.who) === i).length))); ppl.replaceChildren(...use.flatMap(([g, w]) => w.map((k) => bt(k, k, undefined, g)))); }
     mark();
@@ -90,6 +93,7 @@ const V = {
     const voice = pick.kind === 'voice', want = voice ? pick.who : pick.news, grp = voice && want.startsWith('g:') ? want.slice(2) : '', v = feed().filter((r) => want === 'all' || (grp ? LEADGROUPS[groupOf(r.who)][0] === grp : r[voice ? 'who' : 'topic'] === want)), t = grp ? LEADGROUPS.find(([k]) => k === grp) : (voice ? LEADERS : TOPICS).find(([k]) => k === want), span = voice ? '석 달' : '일주일', what = voice ? '발언' : '소식', now = D('status')[0].at.slice(0, 10), step = 15;
     const cut = v.length - pick.ncut < 4 ? v.length : pick.ncut, use = v.slice(0, cut), rest = v.length - cut, days = [...new Set(use.map((r) => r.date))];
     box.replaceChildren(t ? E('p', 'why', b(t[0]), ' ', t[1]) : '', ...(v.length ? days.map((d) => E('section', 'nd', E('h3', 'dh', `${md(d)} ${week(d)}`, d === now ? E('mark', '', '오늘') : ''), newsList(use.filter((r) => r.date === d), {h: 'h4'}))) : [E('p', 'note', `최근 ${span}에는 이 조건에 맞는 ${josa(what, '이', '가')} 없습니다.${pick.nstar > 3 ? ' 중요도를 별 3개 이상으로 바꾸면 더 볼 수 있습니다.' : ''}`)]));
+    $('.fab span').textContent = want === 'all' ? '골라 보기' : grp || want; $('.sho').textContent = v.length ? `${v.length}건 보기` : `조건에 맞는 ${josa(what, '이', '가')} 없습니다`;
     if (rest) { const e = E('button', {type: 'button', class: 'more'}, `이전 ${what} 더 보기(${rest}건 남음)`); e.addEventListener('click', () => { pick.ncut = cut + step; draw('newsall'); const a = $$('.news a', box)[cut]; if (a) a.focus({preventScroll: true}); }); box.append(e); }
   },
 
@@ -114,6 +118,9 @@ const V = {
     box.replaceChildren(chooser(box, 'cons', '기간', P4.map((q) => [q, nm4(q)]), 'cons'), ...pairs(box, [f(`${per(p)} 영업이익`, (r) => [jo(r.op), sm(p.includes('Q') ? '1년 전보다 ' : '전년보다 ', P(r.yoy, 0))], 'big'), f('매출', (r) => (r.rev ? jo(r.rev) : '보도되지 않음')), f('영업이익 전망 범위', (r) => (r.n ? [`${n(r.lo, 0)}~${n(r.hi, 0)}조 원`, sm(`증권사 ${r.n}곳`)] : '–')), f('자체 계산한 영업이익', (r) => [jo(r.est), sm('증권사 평균보다 ', P(r.diff))])]), note);
   },
   // 계산기의 결론: 2027년 영업이익과 컨센서스의 차이
+  // 휴대폰에서 조절 막대를 움직이는 동안 위쪽에 계속 보이는 결과
+  liveearn(box) { const r = compute(), f = (co) => b(`${n(r[co].y[2027].op, 0)}조 원`); box.replaceChildren(E('span', '', '2027년', E('br'), '영업이익'), E('span', '', A, f('sec')), E('span', '', B, f('hyn'))); },
+  livesim(box) { const r = solve(), f = (v) => b(`${n(Math.abs(v - 1) * 100)}% ${v < 1 ? '부족' : '남음'}`); box.replaceChildren(E('span', '', 'D램', E('br'), '수급'), E('span', '', '2027년', f(r.a.fill)), E('span', '', '2028년', f(r.b.fill))); },
   mbig(box) { const r = compute(), cv = D('cons_view'), f = (co) => { const v = r[co].y[2027].op, c = cv.find((x) => x.co === co && x.period === '2027'); return [`${n(v, 0)}조 원`, sm('컨센서스보다 ', c ? P((v / c.op - 1) * 100) : '–')]; }; box.replaceChildren(...pairs(box, [['계산한 2027년 영업이익', f('sec'), f('hyn'), 'big']])); },
   mrows(box) {
     const r = compute(), cv = D('cons_view'), P4 = [r.sec.next.quarter, '2026', '2027', '2028'];
@@ -370,7 +377,7 @@ window.PAGE.move = (x = +$('#mshare').value, p = +$('#mprice').value) => {
   const g = (k) => one('share_now', (r) => r.key === `dram-${k}`).value, lost = x / (g('sec') + g('hyn') + g('mu')), o = {...one('modelcase', (r) => r.id === 'base'), fx: one('usdkrw').fx}, a = compute(o), z = compute({...o, v27: ((1 + o.v27 / 100) * (1 - lost) - 1) * 100});
   return {x, p, ...Object.fromEntries(COS.map(([co]) => [co, {base: a[co].y[2027].op, share: z[co].y[2027].op - a[co].y[2027].op, price: -(z[co].dram27 * p / 100) / (1 + a[co].bonus / 100)}]))};
 };
-const model = () => { ['mbig', 'model', 'mrows', 'msens'].forEach(draw); say('mnote'); };
+const model = () => { ['mbig', 'model', 'mrows', 'msens', 'liveearn'].forEach(draw); say('mnote'); };
 const fill = () => { const c = one('modelcase', (r) => r.id === pick.case); for (const [, L] of KEYS) for (const [k] of L) { const e = $(`#m-${k}`); vals[k] = k === 'fx' ? one('usdkrw').fx : c[k]; e.value = vals[k]; $(`#o-${k}`).textContent = k === 'fx' ? `${n(vals[k], 0)}원` : `${s(vals[k], 0) || 0}%`; range(e); } };
 const slider = (id, t, lo, hi, st, on, f) => { const o = E('output', {for: id, id: id.replace(/^m-/, 'o-').replace(/^(?!o-)/, 'v-')}), i = E('input', {type: 'range', id, min: lo, max: hi, step: st}); i.addEventListener('input', () => { o.textContent = f(+i.value); on(+i.value); }); return E('label', {class: 'sl', for: id}, E('span', '', t), o, i); };
 $('#sliders').replaceChildren(...KEYS.map(([t, L]) => E('div', '', E('h3', '', t), L.map(([k, nm, lo, hi]) => slider(`m-${k}`, nm, lo, hi, k === 'fx' ? 10 : 1, (v) => { vals[k] = v; pick.case = ''; $$('#cases button').forEach((q) => q.setAttribute('aria-pressed', 'false')); model(); }, (v) => (k === 'fx' ? `${n(v, 0)}원` : `${s(v, 0)}%`))))));
@@ -378,7 +385,7 @@ $('#sliders').replaceChildren(...KEYS.map(([t, L]) => E('div', '', E('h3', '', t
 // ---------- 수급 계산기 ----------
 const SIM = {base: [22, 50, 2, 23, 33, 2], ubs: [24.5, 79, 2, 23, 33, 2], jpm: [22, 50, 2, 27, 23, 2]}, sv = [...SIM.base], SN = ['D램 공급 증가율', '서버·AI 수요 증가율', '그 외 수요 증가율(PC, 스마트폰 등)'], LIM = [[5, 40, .5], [0, 100, 1], [-20, 20, 1]];
 const solveOf = (v) => { const i = v.map((x) => x / 100), f0 = .985, w0 = .482, year = (f, w, a, c, d) => { const dem = w * c + (1 - w) * d; return {dem, fill: (f * (1 + a)) / (1 + dem), w: (w * (1 + c)) / (1 + dem), even: (f * (1 + a) - 1 - (1 - w) * d) / w}; }, a = year(f0, w0, i[0], i[1], i[2]); return {f0, a, b: year(a.fill, a.w, i[3], i[4], i[5])}; }, solve = window.PAGE.solve = () => solveOf(sv);
-const simDraw = () => { draw('sim'); say('sim'); }, simFill = () => { sv.splice(0, 6, ...SIM[pick.sim]); sv.forEach((v, i) => { $(`#s${i}`).value = v; $(`#v-s${i}`).textContent = `${s(v, v % 1 ? 1 : 0)}%`; range($(`#s${i}`)); }); };
+const simDraw = () => { ['sim', 'livesim'].forEach(draw); say('sim'); }, simFill = () => { sv.splice(0, 6, ...SIM[pick.sim]); sv.forEach((v, i) => { $(`#s${i}`).value = v; $(`#v-s${i}`).textContent = `${s(v, v % 1 ? 1 : 0)}%`; range($(`#s${i}`)); }); };
 [['#sim27', 0, '2027년'], ['#sim28', 3, '2028년']].forEach(([q, o, t]) => $(q).replaceChildren(E('h3', '', t), ...SN.map((nm, j) => slider(`s${o + j}`, nm, ...LIM[j], (v) => { sv[o + j] = v; pick.sim = ''; $$('#simp button').forEach((x) => x.setAttribute('aria-pressed', 'false')); simDraw(); }, (v) => `${s(v, v % 1 ? 1 : 0)}%`))));
 
 // ---------- 접어 둔 자료의 한 줄 답 ----------
@@ -446,13 +453,15 @@ const panel = () => $('main>[role=tabpanel]:not([hidden])');
 
 // ---------- 용어 풀이: 화면마다 처음 나온 말에만 점선 밑줄을 긋는다 ----------
 let glossed = 0;
+// 휴대폰에서는 용어 풀이를 손가락에 가리지 않도록 메뉴 바로 위에 띄운다
+const note = (t, why) => { const e = $('#tip'); clearTimeout(e.t); e.replaceChildren(b(t), E('p', '', why)); e.className = 'card'; e.style.transform = ''; e.style.opacity = 1; };
 function gloss() { cancelAnimationFrame(glossed); glossed = requestAnimationFrame(() => {
   const root = panel(); if (!root || root.id === 'method') return;
   $$('.term', root).forEach((e) => { const u = e.parentNode; e.replaceWith(...e.childNodes); u.normalize(); });
   const left = new Map(TERMS), spots = $$('.s>header p, .d, .brief p, .brief li, .note', root).filter((e) => !e.closest('.tool') && !e.closest('details:not([open])') && e.clientWidth);
   for (const e of spots) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('a,button')) list.push(w.currentNode);
     for (let node of list) for (let go = true; go;) { go = false; let hit = null; for (const [t] of left) { const m = new RegExp(`(^|[^A-Za-z가-힣])(${t})(?![A-Za-z0-9]|격|율표)`).exec(node.data); if (m && (!hit || m.index + m[1].length < hit.at)) hit = {t, at: m.index + m[1].length}; }
-      if (hit) { const mid = node.splitText(hit.at), rest = mid.splitText(hit.t.length), k = E('span', {class: 'term', role: 'button', tabindex: '0', 'aria-label': `${hit.t}: ${left.get(hit.t)}`}), why = left.get(hit.t); mid.replaceWith(k); k.append(mid); left.delete(hit.t); const show = () => { const r = k.getBoundingClientRect(); showTip(r.left + r.width / 2 + scrollX, r.bottom + scrollY - 6, hit.t, why); }; ['pointerenter', 'focus', 'click'].forEach((ev) => k.addEventListener(ev, show)); ['pointerleave', 'blur'].forEach((ev) => k.addEventListener(ev, hideTip)); node = rest; go = true; } } }
+      if (hit) { const mid = node.splitText(hit.at), rest = mid.splitText(hit.t.length), k = E('span', {class: 'term', role: 'button', tabindex: '0', 'aria-label': `${hit.t}: ${left.get(hit.t)}`}), why = left.get(hit.t); mid.replaceWith(k); k.append(mid); left.delete(hit.t); const show = () => { if (!wideNav.matches) { note(hit.t, why); return; } const r = k.getBoundingClientRect(); showTip(r.left + r.width / 2 + scrollX, r.bottom + scrollY - 6, hit.t, why); }; ['pointerenter', 'focus', 'click'].forEach((ev) => k.addEventListener(ev, show)); ['pointerleave', 'blur'].forEach((ev) => k.addEventListener(ev, hideTip)); node = rest; go = true; } } }
 }); }
 
 // ---------- 접고 펼치기 ----------
@@ -466,18 +475,20 @@ document.addEventListener('toggle', (e) => { const x = e.target; if (!x.matches)
 // ---------- 화면 이동 ----------
 const tabs = $$('.tabs [role=tab]'), groups = $$('.dock button'), id0 = (t) => t.id.slice(2), of = (t) => t.parentElement.dataset.g, was = {}, wideNav = matchMedia('(min-width:1024px)');
 const ABOUT = {today: ['오늘 요약', ''], news: ['뉴스', '메모리와 AI 소식, 테크 리더의 발언'], debate: ['쟁점', '의견이 갈리는 질문과 양쪽의 근거'], earn: ['실적', '증권사 전망과 실적 계산기'], stock: ['주가', '이익과 자산으로 본 주가'], cycle: ['사이클', '고점과 저점 신호, 과거와 비교'], price: ['가격', '현물가와 계약가, 2030년까지의 전망'], export: ['수출', '관세청 통계로 본 메모리 수출'], demand: ['수요', '빅테크 투자와 완제품 업체의 부담'], supply: ['수급', '수요와 공급, 재고'], hbm: ['HBM', '시장 규모와 가격, 수요처'], share: ['점유율', '업체별 점유율과 공정'], fab: ['증설', '회사별 공장 일정과 투자액'], method: ['용어와 방법', '용어의 뜻과 자료 출처, 계산 방법']};
-// stick: 위에 붙어 있는 탭의 높이. toTop: 그 아래에 맞춰 내용을 올린다
-function stick() { return wideNav.matches ? 0 : $('nav.menu').offsetHeight; }
-const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches, topY = () => (wideNav.matches ? 0 : $('.top').offsetHeight);
-function toTop(el, quick) { const y = el.getBoundingClientRect().top + scrollY - stick() - (wideNav.matches ? 14 : 8), far = y - scrollY; if (!quick && Math.abs(far) > 1400) scrollTo({top: y - Math.sign(far) * 360, behavior: 'auto'}); scrollTo({top: y, behavior: quick || still() ? 'auto' : 'smooth'}); }
-const open = (hash, keep) => {
-  const [id, sec] = [(hash || '').split('-')[0], $(`#${CSS.escape(hash || '-')}`)], t = tabs.find((x) => id0(x) === id) || tabs[0], p = $(`#${id0(t)}`), same = t.getAttribute('aria-selected') === 'true' && !p.hidden;
+const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function toTop(el, quick) { const y = el.getBoundingClientRect().top + scrollY - 14, far = y - scrollY; if (!quick && Math.abs(far) > 1400) scrollTo({top: y - Math.sign(far) * 360, behavior: 'auto'}); scrollTo({top: y, behavior: quick || still() ? 'auto' : 'smooth'}); }
+let since = 0, rest = 0; const open = (hash, keep) => {
+  const [id, sec] = [(hash || '').split('-')[0], $(`#${CSS.escape(hash || '-')}`)], t = tabs.find((x) => id0(x) === id) || tabs[0], p = $(`#${id0(t)}`), same = t.getAttribute('aria-selected') === 'true' && !p.hidden, y0 = scrollY, from = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
   tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(`#${id0(x)}`).hidden = !on; }); was[of(t)] = id0(t);
   groups.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.g === of(t)))); $$('.tabs span').forEach((x) => x.classList.toggle('on', x.dataset.g === of(t)));
+  $('.app').dataset.g = of(t); $('nav.menu').style.setProperty('--g', groups.findIndex((x) => x.dataset.g === of(t)));
   if (!same || keep) paint(p); hideTip();
-  if (!keep) { if (scrollY > topY()) scrollTo({top: same ? 0 : topY(), behavior: 'auto'}); history.replaceState(null, '', `#${id0(t)}`); }
+  // 뒤로 가기를 누르면 직전에 보던 화면과 위치로 돌아가도록 기록을 남긴다. 다른 화면으로 가려고 잠깐 지나친 화면은 기록하지 않는다
+  if (!keep) { clearTimeout(rest); if (!same) { if (Date.now() - since > 1500) { history.replaceState({y: y0}, ''); history.pushState({y: 0}, '', `#${id0(t)}`); } else history.replaceState({y: 0}, '', `#${id0(t)}`); since = Date.now(); } scrollTo({top: 0, behavior: same && !still() ? 'smooth' : 'auto'}); }
+  if (!keep && !same && from && !still() && p.animate) p.animate([{opacity: .35, transform: `translateX(${tabs.indexOf(t) > tabs.indexOf(from) ? 14 : -14}px)`}, {opacity: 1, transform: 'none'}], {duration: 170, easing: 'ease-out'});
+  fabShow();
   const part = sec || $(`#${CSS.escape(hash || '-')}`);
-  if (part && part !== p && p.contains(part)) { if (part.matches('details')) part.open = true; requestAnimationFrame(() => { toTop(part, true); history.replaceState(null, '', `#${part.id}`); }); }
+  if (part && part !== p && p.contains(part)) { if (part.matches('details')) part.open = true; requestAnimationFrame(() => { toTop(part, true); history.replaceState(history.state, '', `#${part.id}`); }); }
 };
 const go = (hash) => { open(hash); if (hash.startsWith('cycle')) draw('signals'); const t = $(`#t-${hash.split('-')[0]}`); if (t) t.focus({preventScroll: true}); };
 tabs.forEach((t, i) => {
@@ -486,11 +497,23 @@ tabs.forEach((t, i) => {
   t.addEventListener('click', () => open(id0(t))); t.addEventListener('keydown', (e) => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); const x = tabs[(i + d + tabs.length) % tabs.length]; open(id0(x)); x.focus({preventScroll: true}); } });
 });
 // 지금 보는 묶음을 다시 누르면 맨 위로 올라간다
-groups.forEach((x) => x.addEventListener('click', () => { if (x.getAttribute('aria-pressed') === 'true' && scrollY > topY() + 4) { scrollTo({top: 0, behavior: still() ? 'auto' : 'smooth'}); return; } open(was[x.dataset.g] || id0(tabs.find((t) => of(t) === x.dataset.g))); }));
+groups.forEach((x) => x.addEventListener('click', () => { if (x.getAttribute('aria-pressed') === 'true' && scrollY > 4) { scrollTo({top: 0, behavior: still() ? 'auto' : 'smooth'}); return; } open(was[x.dataset.g] || id0(tabs.find((t) => of(t) === x.dataset.g))); }));
 // 넓은 화면의 묶음 이름에는 아래 메뉴와 같은 그림을 붙이고, 누르면 그 묶음을 연다
 $$('.tabs b').forEach((x) => { const k = x.parentElement.dataset.g; x.prepend($(`.dock [data-g=${k}] svg`).cloneNode(true)); x.addEventListener('click', () => open(was[k] || id0(tabs.find((t) => of(t) === k)))); });
 $$('[data-go]').forEach((e) => e.addEventListener('click', () => go(e.dataset.at || e.dataset.go)));
-let tick = 0; addEventListener('hashchange', () => open(location.hash.slice(1), true)); addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; hideTip(); }); }, {passive: true});
+// 뒤로 가기, 앞으로 가기, 주소 직접 입력
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+let done = null; const travel = (e) => { const h = location.hash.slice(1); if (e.type === 'hashchange' && done === h) { done = null; return; } done = e.type === 'popstate' ? h : null; if (!ready) return; const y = e.state ? e.state.y : h.includes('-') ? null : 0; clearTimeout(rest); since = 0; if (sheet.open) sheet.close(); open(h, true); if (y !== null) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, y))); };
+addEventListener('popstate', travel); addEventListener('hashchange', travel);
+// 뉴스에서 필터가 화면 밖으로 올라가면 아래쪽에 단추를 띄우고, 누르면 아래에서 창이 올라온다
+const fab = $('.fab'), sheet = $('.sheet'); function fabShow() { fab.hidden = wideNav.matches || $('#news').hidden || $('.frow').getBoundingClientRect().bottom > 6; $('.app').classList.toggle('far', scrollY > 640); }
+fab.addEventListener('click', () => { sheet.showModal(); ['newskind', 'newsstar', 'newscat'].forEach(draw); });
+$('.shx').addEventListener('click', () => sheet.close()); $('.sho').addEventListener('click', () => { sheet.close(); toTop($('[data-v=newsall]'), true); });
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); wideNav.addEventListener('change', () => { if (sheet.open) sheet.close(); fabShow(); });
+// 화면을 옆으로 밀면 같은 묶음의 옆 화면으로 넘어간다. 표나 조절 막대처럼 옆으로 움직이는 곳에서는 작동하지 않는다
+let sw = null; $('main').addEventListener('touchstart', (e) => { const f = e.touches[0]; sw = !wideNav.matches && e.touches.length === 1 && f.clientX > 26 && f.clientX < innerWidth - 26 && !e.target.closest('.scroll,.cats,.seg,input,select,svg,dialog') && !(window.visualViewport && visualViewport.scale > 1.05) ? {x: f.clientX, y: f.clientY, t: e.timeStamp} : null; }, {passive: true});
+$('main').addEventListener('touchend', (e) => { if (!sw || e.touches.length) return; const f = e.changedTouches[0], dx = f.clientX - sw.x, dy = f.clientY - sw.y, long = e.timeStamp - sw.t > 600; sw = null; if (long || Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 2.4 || String(getSelection())) return; const on = tabs.find((x) => x.getAttribute('aria-selected') === 'true'), near = tabs.filter((x) => of(x) === of(on)), to = near[near.indexOf(on) + (dx < 0 ? 1 : -1)]; if (to) open(id0(to)); }, {passive: true});
+let tick = 0; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; hideTip(); fabShow(); }); clearTimeout(rest); rest = setTimeout(() => history.replaceState({y: scrollY}, ''), 400); }, {passive: true});
 $('#nstar').addEventListener('change', (e) => { pick.nstar = +e.target.value; pick.ncut = 12; draw('newscat'); draw('newsall'); newsTop(); });
 const kept = {seg: {}, val: {}, open: []}, group = (x) => x.parentElement.id || x.parentElement.dataset.co, drop = (re) => Object.keys(kept.val).forEach((k) => { if (re.test(k)) delete kept.val[k]; });
 document.addEventListener('click', (e) => { const x = e.isTrusted && e.target.closest('.seg button'); if (!x || !group(x)) return; kept.seg[group(x)] = [...x.parentElement.children].indexOf(x); if (group(x) === 'cases') drop(/^m-/); if (group(x) === 'simp') drop(/^s\d/); });
@@ -502,12 +525,12 @@ let ready = false; const start = (d) => {
   seg($('#cases'), [['bear', '비관'], ['base', '기준'], ['bull', '낙관']], 'case', () => { fill(); model(); }); seg($('#simp'), [['base', '기본값'], ['ubs', 'UBS 전망'], ['jpm', 'JP모건 비관 전망']], 'sim', () => { simFill(); simDraw(); });
   seg($('[data-co=peak]'), [['sec', A], ['hyn', B]], 'peak', () => ['peakchart', 'peaktable'].forEach(draw)); const nq = last(D('rev_series').filter((r) => r.target.includes('Q')).map((r) => r.target).sort()) || '2026Q4'; seg($('[data-co=rev]'), [[nq, `${nq[5]}분기`], ['2027', '2027년'], ['2028', '2028년 합산']], 'rev', () => draw('rev'));
   $('#m-d4').closest('label').hidden = one('modelbase').quarter >= '2026Q4'; if (!pick.fab) pick.fab = wideNav.matches ? 'all' : 'sec';
-  if (!ready) { fill(); simFill(); $('#fper').addEventListener('input', () => { draw('future'); say('future'); }); ['#mshare', '#mprice'].forEach((q) => $(q).addEventListener('input', () => { draw('move'); say('move'); })); ready = true; } open(location.hash.slice(1), true);
+  if (!ready) { fill(); simFill(); $('#fper').addEventListener('input', () => { draw('future'); say('future'); }); ['#mshare', '#mprice'].forEach((q) => $(q).addEventListener('input', () => { draw('move'); say('move'); })); ready = true; open(location.hash.slice(1), true); } else open(location.hash.slice(1).split('-')[0], true);
 };
 let w = 0, tm; new ResizeObserver(() => { const x = document.documentElement.clientWidth; if (!ready || x === w) return; w = x; clearTimeout(tm); tm = setTimeout(() => paint(panel()), 120); }).observe(document.body);
 // 글꼴과 그림이 자리 잡은 뒤, 주소로 지정한 위치를 한 번 더 맞춘다. 읽는 사람이 이미 움직였으면 그대로 둔다
 let moved = false; ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((k) => addEventListener(k, () => { moved = true; }, {passive: true, once: true}));
-const settle = () => { const s = location.hash.slice(1), x = s.includes('-') && document.getElementById(s); if (x && !moved && panel().contains(x)) requestAnimationFrame(() => toTop(x, true)); };
+const settle = () => { if (!moved && history.state && history.state.y > 0) { scrollTo(0, history.state.y); return; } const s = location.hash.slice(1), x = s.includes('-') && document.getElementById(s); if (x && !moved && panel().contains(x)) requestAnimationFrame(() => toTop(x, true)); };
 const get = async (u) => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw new Error(u); return r.json(); };
 Promise.all([get('hist.json'), get('data.json')]).then(async ([h, d]) => {
   window.HIST = h; start(d); if (document.fonts) document.fonts.ready.then(() => { paint(panel()); settle(); }); if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(settle, 60));
@@ -516,3 +539,5 @@ Promise.all([get('hist.json'), get('data.json')]).then(async ([h, d]) => {
   document.addEventListener('visibilitychange', async () => { if (document.hidden || Date.now() - seen < 6e5) return; seen = Date.now(); try { const n = await get('data.json'); if (Date.parse(n.at) > Date.parse(at)) { at = n.at; start(n); restore(kept); } } catch (x) { /* 연결이 끊겼으면 보던 자료를 그대로 둔다 */ } });
 }).catch((x) => { console.error(x); $('.app').classList.remove('wait'); $('main').prepend(E('p', 'note', '자료를 불러오지 못했습니다. 잠시 뒤에 새로 고침해 주십시오.')); });
 }
+// 방문할 때 설치를 권하는 띠가 저절로 뜨지 않게 한다. 브라우저 메뉴의 '홈 화면에 추가'는 그대로 쓸 수 있다
+addEventListener('beforeinstallprompt', (e) => e.preventDefault());

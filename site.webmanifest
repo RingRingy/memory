@@ -2,10 +2,12 @@
  "name": "링링이의 메모리 사이클 모니터",
  "short_name": "메모리 모니터",
  "lang": "ko",
+ "id": "/memory/",
  "start_url": "./",
- "display": "browser",
+ "scope": "./",
+ "display": "standalone",
  "background_color": "#edf1ef",
- "theme_color": "#0f4334",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",
@@ -16,6 +18,12 @@
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
