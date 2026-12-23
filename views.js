@@ -505,8 +505,8 @@ $$('[data-go]').forEach((e) => e.addEventListener('click', () => go(e.dataset.at
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let done = null; const travel = (e) => { const h = location.hash.slice(1); if (e.type === 'hashchange' && done === h) { done = null; return; } done = e.type === 'popstate' ? h : null; if (!ready) return; const y = e.state ? e.state.y : h.includes('-') ? null : 0; clearTimeout(rest); since = 0; if (sheet.open) sheet.close(); open(h, true); if (y !== null) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, y))); };
 addEventListener('popstate', travel); addEventListener('hashchange', travel);
-// 뉴스에서 필터가 화면 밖으로 올라가면 아래쪽에 단추를 띄우고, 누르면 아래에서 창이 올라온다
-const fab = $('.fab'), sheet = $('.sheet'); function fabShow() { fab.hidden = wideNav.matches || $('#news').hidden || $('.frow').getBoundingClientRect().bottom > 6; $('.app').classList.toggle('far', scrollY > 640); }
+// 뉴스에서 필터가 화면 밖으로 올라가면 아래쪽에 단추를 띄우고, 누르면 아래에서 창이 올라온다. 목록이 끝나면 단추를 감춘다
+const fab = $('.fab'), sheet = $('.sheet'); function fabShow() { fab.hidden = wideNav.matches || $('#news').hidden || $('.frow').getBoundingClientRect().bottom > 6 || $('#news .pn').getBoundingClientRect().top < innerHeight - 150; $('.app').classList.toggle('far', scrollY > 640); }
 fab.addEventListener('click', () => { sheet.showModal(); ['newskind', 'newsstar', 'newscat'].forEach(draw); });
 $('.shx').addEventListener('click', () => sheet.close()); $('.sho').addEventListener('click', () => { sheet.close(); toTop($('[data-v=newsall]'), true); });
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); wideNav.addEventListener('change', () => { if (sheet.open) sheet.close(); fabShow(); });
