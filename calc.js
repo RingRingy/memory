@@ -730,11 +730,11 @@ dash.calc('exp_excess', {
 dash.calc('ladder', {
   inputs: ['spot', 'spot_now', 'contract', 'cust_items', 'cforecast', 'earnings'],
   fn: (spot, spot_now, contract, cust_items, cforecast, earnings) => {
-    const M = window.MMcust, rd = spot.filter((r) => r.rdimm).sort((a, b) => (a.date < b.date ? -1 : 1)), top = rd.reduce((a, r) => (r.rdimm > a.rdimm ? r : a), rd[0]), l = rd[rd.length - 1], now = (k) => spot_now.find((r) => r.key === k), out = [];
+    const M = window.MMcust, rd = spot.filter((r) => r.rdimm).sort((a, b) => (a.date < b.date ? -1 : 1)), top = rd.reduce((a, r) => (r.rdimm > a.rdimm ? r : a), rd[0]), l = rd[rd.length - 1], ref4 = l && rd.filter((r) => { const x = (Date.parse(l.date) - Date.parse(r.date)) / 864e5; return x >= 28 && x <= 49; }).pop(), now = (k) => spot_now.find((r) => r.key === k), out = [];
     const c = [...contract].sort((a, b) => (a.month < b.month ? -1 : 1)), last = (k) => { const v = c.filter((r) => r[k]); return {v: v[v.length - 1][k], p: v[v.length - 2][k], m: v[v.length - 1].month}; };
-    if (l) out.push({group: '현물', name: '서버용 D램 모듈', sub: 'DDR5 32GB', value: l.rdimm, d: 0, chg: (l.rdimm / top.rdimm - 1) * 100, basis: '최고가보다', asof: l.date});
-    for (const [k, name, sub] of [['ddr5', 'DDR5 16Gb', '주력 D램'], ['ddr4', 'DDR4 8Gb', '구형 D램'], ['tlc', '낸드 512Gb 웨이퍼', '']]) { const r = now(k); if (r) out.push({group: '현물', name, sub, value: r.price, d: 2, chg: r.chg4w, basis: '4주 전보다', asof: r.date}); }
-    for (const [k, name, sub] of [['ddr5', 'DDR5 16Gb', ''], ['ddr4', 'DDR4 8Gb', ''], ['nand', '낸드 128Gb', '구형 MLC']]) { const r = last(k); out.push({group: '계약', name, sub, value: r.v, d: 2, chg: (r.v / r.p - 1) * 100, basis: '전월보다', asof: r.m}); }
+    if (l) out.push({group: '현물', name: '서버용 RDIMM 32GB', sub: '', value: l.rdimm, d: 0, chg: ref4 ? (l.rdimm / ref4.rdimm - 1) * 100 : (l.rdimm / top.rdimm - 1) * 100, basis: ref4 ? '4주 전보다' : '최고가보다', asof: l.date});
+    for (const [k, name, sub] of [['ddr5', 'PC용 DDR5 16Gb', ''], ['ddr4', 'DDR4 8Gb', '구형 D램'], ['tlc', '낸드 512Gb 웨이퍼', '']]) { const r = now(k); if (r) out.push({group: '현물', name, sub, value: r.price, d: 2, chg: r.chg4w, basis: '4주 전보다', asof: r.date}); }
+    for (const [k, name, sub] of [['ddr5', 'PC용 DDR5 16Gb', ''], ['ddr4', 'DDR4 8Gb', ''], ['nand', '낸드 128Gb', '구형 MLC']]) { const r = last(k); out.push({group: '계약', name, sub, value: r.v, d: 2, chg: (r.v / r.p - 1) * 100, basis: '전월보다', asof: r.m}); }
     for (const [k, name] of [['dram_all', 'D램 수출 단가'], ['nand_all', '낸드 수출 단가']]) { const r = cust_items.find((x) => x.key === k); if (r) out.push({group: '수출', name, sub: '칩과 완제품', value: null, chg: r.pq, basis: '전 분기보다', asof: r.quarter}); }
     const done = earnings.filter((r) => r.kind === '실적').map((r) => r.quarter).sort().pop(), f = cforecast.find((r) => r.quarter === M.step(done, 2)); // the quarter after the one now being reported
     if (f) for (const [k, name] of [['dram', 'D램 계약가 전망'], ['nand', '낸드 계약가 전망']]) if (f[`${k}_lo`] !== null && f[`${k}_lo`] !== undefined) out.push({group: '전망', name, sub: '트렌드포스', value: null, lo: f[`${k}_lo`], hi: f[`${k}_hi`], chg: (f[`${k}_lo`] + f[`${k}_hi`]) / 2, basis: '전 분기보다', asof: f.quarter});
@@ -785,4 +785,34 @@ dash.calc('fab_view', {
 dash.calc('fab_cost', {
   inputs: ['fabs'],
   fn: (fabs) => fabs.filter((r) => r.inv_all && r.cap).map((r) => ({key: r.id, co: r.co, name: r.name, product: r.product, total: r.inv_all, cap: r.cap, cost: r.inv_all / r.cap})).sort((a, b) => b.cost - a.cost),
+});
+
+// ----- 서버용과 소비자용 가격 -----
+dash.calc('rdimm_now', {
+  title: '서버용 D램 모듈 현물가', description: 'RDIMM 32GB 현물가의 최근 값과 4주 전(28~49일 전 가운데 가장 가까운 날) 대비, 최근 1년 최고가 대비 변화율입니다.', inputs: ['spot'],
+  fn: (spot) => {
+    const v = spot.filter((r) => r.rdimm).sort((a, b) => (a.date < b.date ? -1 : 1)), l = v[v.length - 1]; if (!l) return [];
+    const age = (r) => (Date.parse(l.date) - Date.parse(r.date)) / 864e5, ref = v.filter((r) => age(r) >= 28 && age(r) <= 49).pop(), top = v.filter((r) => age(r) <= 365).reduce((a, r) => (r.rdimm > a.rdimm ? r : a));
+    return [{date: l.date, price: l.rdimm, chg4w: ref ? (l.rdimm / ref.rdimm - 1) * 100 : null, ref_date: ref ? ref.date : null, peak: top.rdimm, peak_date: top.date, from_peak: (l.rdimm / top.rdimm - 1) * 100}];
+  },
+});
+dash.calc('px_dir', {
+  title: '계약가의 방향을 보여 주는 지표', description: '관세청 수출 단가(분기 금액을 분기 중량으로 나눈 값)와 한국은행 수출물가지수(분기 평균)의 전 분기 대비 변화율입니다. 끝나지 않은 분기는 발표된 달만 넣습니다.', inputs: ['cust', 'monthly'],
+  fn: (cust, monthly) => {
+    const M = window.MMcust, out = [], add = (key, rows, val) => {
+      const g = new Map(); for (const r of rows) { const q = M.quarter(r.month); if (!g.has(q)) g.set(q, []); g.get(q).push(r); }
+      const qs = [...g.keys()].sort(); qs.forEach((q, i) => { if (!i || M.step(qs[i - 1], 1) !== q) return; const a = g.get(q); out.push({key, quarter: q, chg: (val(a) / val(g.get(qs[i - 1])) - 1) * 100, months: a.length, from: a[0].month, to: a[a.length - 1].month}); });
+    };
+    for (const k of ['module', 'ssd']) add(k, cust.filter((r) => r[k] && r[`${k}_w`]), (v) => M.avg(v.map((r) => r[k])) / M.avg(v.map((r) => r[`${k}_w`])));
+    for (const k of ['dram_px', 'nand_px', 'ssd_px']) add(k, monthly.filter((r) => r[k]), (v) => M.avg(v.map((r) => r[k])));
+    return out;
+  },
+});
+dash.calc('module_site', {
+  title: 'D램 모듈 수출에서 이천의 비중', description: '최근 3개월 D램 모듈 수출액 가운데 이천에서 신고된 금액의 비율(%)입니다.', inputs: ['cust'],
+  fn: (cust) => { const v = cust.filter((r) => r.module && r.ic_module).slice(-3), f = (k) => v.reduce((t, r) => t + r[k], 0); return v.length ? [{from: v[0].month, to: v[v.length - 1].month, share: (f('ic_module') / f('module')) * 100}] : []; },
+});
+dash.calc('px_peak', {
+  title: '수출물가지수의 고점', description: '한국은행의 낸드, 컴퓨터기억장치(SSD 포함), D램 수출물가지수가 상승기마다 가장 높았던 첫 달입니다. 마지막 달이 가장 높으면 고점이 아직 확인되지 않은 것으로 봅니다.', inputs: ['monthly'],
+  fn: (monthly) => [['2017~18년', '2017-01', '2018-12'], ['2021년', '2021-01', '2021-12'], ['2024년', '2024-01', '2024-12'], ['이번 상승기', '2025-01', '9999-12']].flatMap(([name, a, z], win) => ['nand_px', 'ssd_px', 'dram_px'].map((key) => { const v = monthly.filter((r) => r[key] && r.month >= a && r.month <= z), t = v.reduce((p, r) => (r[key] > p[key] ? r : p)); return {win, name, key, month: t.month, value: t[key], open: z === '9999-12' && t.month === v[v.length - 1].month}; })),
 });

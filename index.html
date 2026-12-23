@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#151c19" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=76be902a">
+<link rel="stylesheet" href="style.css?v=14022696">
 </head>
 <body>
 <div class="app wait" data-g="now">
@@ -166,12 +166,28 @@
 <div id="price" role="tabpanel" aria-labelledby="t-price" hidden>
   <div class="head"><h1 data-t="price"></h1></div>
   <div class="cards">
+    <section class="s" id="price-now"><header><h2>지금 가격</h2><p>서버용 제품은 계약가 시세가 무료로 공개되지 않아, 수출 단가와 수출물가지수로 방향을 봅니다.</p></header><div data-v="pxtop"></div></section>
     <section class="s" id="price-flow"><header><h2>가격이 움직이는 순서</h2><p>유통 시장의 현물가가 먼저 바뀌고, 대형 고객과의 계약가와 수출 단가가 뒤따른 다음 실적에 반영됩니다.</p></header><div data-v="steps"></div></section>
-    <section class="s" id="price-spot"><header><h2>DDR5 16Gb 현물가와 계약가</h2><p data-t="spot"></p></header><div><p class="unit">단위: 달러</p><div data-v="spot"></div><p class="note" data-t="spotnote"></p></div></section>
+    <section class="s" id="price-server"><header><h2>서버용(데이터센터용)</h2><p data-t="serversay"></p></header><div class="g2 pxg">
+      <div><h3 class="cap">D램 현물가, RDIMM 32GB(달러)</h3><p class="d" data-t="rdimmsay"></p><div data-v="rdimm"></div><p class="note" data-t="rdimmnote"></p></div>
+      <div id="price-gap"><h3 class="cap">D램 현물가와 계약가의 차이, RDIMM 64GB</h3><p class="d" data-t="mod64say"></p><div data-v="mod64"></div><p class="note" data-t="mod64note"></p><details class="sub"><summary>계산 방법과 출처</summary><div data-v="mod64src"></div></details></div>
+      <div id="price-dir"><h3 class="cap">D램 계약가의 방향(전 분기보다, %)</h3><p class="d" data-t="dirdram"></p><div data-v="pxdir" data-k="dram"></div><p class="note" data-t="dirdramnote"></p></div>
+      <div><h3 class="cap">낸드 계약가의 방향(전 분기보다, %)</h3><p class="d" data-t="dirnand"></p><div data-v="pxdir" data-k="nand"></div><p class="note" data-t="dirnandnote"></p></div>
+    </div></section>
+    <section class="s" id="price-spot"><header><h2>소비자용(PC·스마트폰용)</h2><p>서버용보다 실적에 미치는 영향은 작지만, 시세가 자주 공개되어 변화를 빨리 볼 수 있습니다.</p></header><div class="g2 pxg">
+      <div><h3 class="cap">D램 현물가와 계약가, DDR5 16Gb PC용 기준(달러)</h3><p class="d" data-t="spot"></p><div data-v="spot"></div><p class="note" data-t="spotnote"></p></div>
+      <div id="price-nand"><h3 class="cap">낸드 현물가와 계약가(달러)</h3><p class="d" data-t="nandsay"></p><div data-v="nandpx"></div><p class="note" data-t="nandnote"></p></div>
+    </div></section>
+    <section class="s" id="price-read"><header><h2>볼 때 주의할 점</h2></header><div class="prose">
+      <div><h3>현물가가 내려도 실적이 바로 줄지는 않습니다</h3><p data-t="readlta"></p></div>
+      <div><h3>16Gb와 16GB는 다른 제품입니다</h3><p>16Gb(기가비트)는 칩의 용량이고, 16GB(기가바이트)는 모듈의 용량입니다. 시세표에 나오는 16GB 모듈은 PC용이고, 서버용은 32GB와 64GB를 봅니다.</p></div>
+      <div><h3>이익 규모는 실적 화면에서 확인합니다</h3><p>이 화면은 가격의 방향을 보는 용도입니다. 이익 규모는 출하와 환율까지 계산하는 실적 화면에 있습니다.</p></div>
+    </div></section>
     <div class="folds">
+      <details class="s" id="price-fc"><summary><h2>용도별 분기 계약가 전망</h2></summary><div class="in"><p class="d">전 분기보다 얼마나 오르거나 내리는지를 조사업체가 발표하고 언론이 보도한 값입니다. 작은 글자는 발표일과 그 전에 나온 값입니다.</p><div data-v="usefc"></div><p class="note" data-t="usefcnote"></p><details class="sub"><summary>값마다의 출처</summary><div data-v="usefcsrc"></div></details><div class="g2 gap28"><div><h3 class="cap">범용 D램 전체의 분기별 추이(%)</h3><div data-v="fc" data-k="dram"></div></div><div><h3 class="cap">낸드 전체의 분기별 추이(%)</h3><div data-v="fc" data-k="nand"></div></div></div><p class="note" data-t="fcnote"></p></div></details>
+      <details class="s" id="price-peak"><summary><h2>과거 고점의 시기 비교</h2></summary><div class="in"><p class="d" data-t="peaksay"></p><p class="unit">한국은행 수출물가지수, 달러 기준, 2020년 = 100</p><div data-v="pxline"></div><div class="gap20" data-v="pxpeak"></div><p class="note" data-t="peaknote"></p></div></details>
       <details class="s" id="price-ladder"><summary><h2>품목별 가격 변화</h2></summary><div class="in"><div data-v="ladder"></div></div></details>
-      <details class="s" id="price-mom"><summary><h2>월별 계약가 상승률</h2></summary><div class="in"><p class="d">전월보다 얼마나 올랐는지 보여 줍니다. 낸드 128Gb는 구형 제품이어서 방향만 참고합니다.</p><div class="g2"><div><h3 class="cap">D램 DDR4 8Gb(%)</h3><div data-v="mom" data-k="ddr4"></div></div><div><h3 class="cap">낸드 128Gb(%)</h3><div data-v="mom" data-k="nand"></div></div></div></div></details>
-      <details class="s" id="price-fc"><summary><h2>분기 계약가 전망</h2></summary><div class="in"><p class="d">트렌드포스가 발표하고 언론이 보도한 전 분기 대비 등락률입니다. 빗금은 아직 시작하지 않은 분기입니다.</p><div class="g2"><div><h3 class="cap">범용 D램(%)</h3><div data-v="fc" data-k="dram"></div></div><div><h3 class="cap">낸드(%)</h3><div data-v="fc" data-k="nand"></div></div></div></div></details>
+      <details class="s" id="price-mom"><summary><h2>월별 계약가 상승률</h2></summary><div class="in"><p class="d">전월보다 얼마나 올랐는지 보여 줍니다. 두 제품 모두 구형이어서 방향만 참고합니다.</p><div class="g2"><div><h3 class="cap">D램 DDR4 8Gb(%)</h3><div data-v="mom" data-k="ddr4"></div></div><div><h3 class="cap">낸드 128Gb(%)</h3><div data-v="mom" data-k="nand"></div></div></div></div></details>
       <details class="s" id="price-long"><summary><h2>2030년까지의 D램 가격 전망</h2></summary><div class="in"><p class="d" data-t="omdia"></p><div class="g2"><div><h3 class="cap">평균 가격(1Gb당 달러)</h3><div data-v="omdia" data-k="asp"></div></div><div><h3 class="cap">시장 매출(억 달러)</h3><div data-v="omdia" data-k="rev"></div></div></div><p class="note" data-t="omdianote"></p></div></details>
       <details class="s" id="price-nanya"><summary><h2>난야 월매출</h2></summary><div class="in"><p class="d" data-t="nanya"></p><p class="unit">단위: 억 대만달러</p><div data-v="nanya"></div></div></details>
     </div>
@@ -278,7 +294,8 @@
         <div><h3>주가에 담긴 수출</h3><p>2010년 이후 두 회사 주가의 6개월 변화율과 5개월 뒤 반도체 수출 증가율의 관계를 지금 주가에 적용했습니다. 코스피 하락분을 뺀 값도 함께 계산합니다.</p></div>
       </div></details>
       <details class="s" id="method-limit"><summary><h2>한계</h2></summary><div class="in prose">
-        <p>공개된 자료만 썼습니다. 트렌드포스의 현물가와 계약가, 에프앤가이드 컨센서스, 증권사 전망은 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 제품의 세부 계약가는 공개되지 않아 넣지 못했습니다.</p>
+        <p>공개된 자료만 썼습니다. 트렌드포스의 현물가와 계약가, 에프앤가이드 컨센서스, 증권사 전망은 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈과 기업용 SSD는 계약가 시세가 무료로 공개되지 않습니다. 그래서 관세청 수출 단가와 한국은행 수출물가지수로 방향을 보고, 보도로 확인한 시점의 값만 따로 적었습니다.</p>
+        <p>고점 신호 가운데 D램 계약가 하락은 PC용과 구형 D램, 낸드 계약가 하락은 구형 낸드의 가격으로 판단합니다. 서버용 가격이 내려도 이 신호들은 켜지지 않을 수 있습니다.</p>
         <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 가격 상승 폭과 주가 하락 폭이 모두 과거 범위를 벗어나 있습니다.</p>
       </div></details>
     </div>
@@ -289,8 +306,8 @@
 </div>
 <div id="tip" role="status" aria-hidden="true"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
-<script src="calc.js?v=b3378633"></script>
-<script src="app.js?v=71556fcc"></script>
-<script src="views.js?v=6bcdc0d3"></script>
+<script src="calc.js?v=e300dc98"></script>
+<script src="app.js?v=3c1fad82"></script>
+<script src="views.js?v=16808f02"></script>
 </body>
 </html>
