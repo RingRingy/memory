@@ -46,7 +46,7 @@ const grid4 = (box, name, key, head, K, cell, label, cur) => {
 // 조절 막대가 처음 자리에 있으면 반올림하지 않은 값을 쓴다
 const payCalc = () => {
   const co = pick.payco, x = window.MMval.all(co), g = (k) => { const e = $(`#p-${k}`); return e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value; }, o = {pay: g('pay'), cut: g('cut') / 100}, rate = g('rate'), biz = g('biz'), v = window.MMval.path(x, o), z = last(v), ni = biz + (z.cash * window.MMval.keep(x.rates)) / 100, late = v.filter((y) => y.own || y.year > x.r.year), cap = (x.q.price * x.b.shares) / 1e4, a = one('roe_avg', (r) => r.co === co), own = sum(late.map((y) => y.own));
-  return {x, cap, rate, biz, value: window.MMval.value(x, {rate, ni, ...o}), irr: window.MMval.irr(x, {biz, ...o}), y0: late[0].year, y1: z.year, sum: own, eq: z.eq, cash: z.cash, roe: (ni / z.eq) * 100, mean: a.mean, was: a.eq, to: a.to, cut: Math.min(95, ((own * g('buy')) / 100 / cap) * 100)};
+  return {x, cap, rate, biz, late, value: window.MMval.value(x, {rate, ni, ...o}), irr: window.MMval.irr(x, {biz, ...o}), y0: late[0].year, y1: z.year, sum: own, eq: z.eq, cash: z.cash, roe: (ni / z.eq) * 100, mean: a.mean, was: a.eq, to: a.to, cut: Math.min(95, ((own * g('buy')) / 100 / cap) * 100)};
 };
 const newsList = (v, o = {}) => E('ul', 'news', v.map((r) => newsRow(r, o)));
 const V = {
@@ -673,7 +673,7 @@ document.addEventListener('input', (e) => { if (e.target.type === 'range') range
 const restore = (k) => { if (!k || !k.seg) return; for (const [g, i] of Object.entries(k.seg)) { const x = $(`#${g}, [data-co="${g}"]`); if (x && x.children[i]) x.children[i].click(); } for (const [i, v] of Object.entries(k.val || {})) { const x = $(`#${i}`); if (x) { x.value = v; x.dispatchEvent(new Event('input', {bubbles: true})); } } (k.open || []).forEach((i) => { const x = document.getElementById(i); if (x) x.open = true; }); Object.assign(kept.seg, k.seg); Object.assign(kept.val, k.val); };
 const orient = () => $('.tabs').setAttribute('aria-orientation', wideNav.matches ? 'vertical' : 'horizontal'); orient(); wideNav.addEventListener('change', orient);
 // 환원 계산기: 막대의 처음 자리를 지금 정책과 지금 주가에 맞춘다
-const payDraw = () => { [['pay', (v) => `${n(v, 0)}%`], ['buy', (v) => `${n(v, 0)}%`], ['cut', (v) => `${n(v, 0)}%`], ['biz', (v) => `${n(v, 0)}조 원`], ['rate', (v) => `${n(v)}%`]].forEach(([k, f]) => { const e = $(`#p-${k}`); $(`#p-${k}v`).textContent = f(e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value); }); ranges(); ['payres', 'livepay'].forEach(draw); };
+const payDraw = () => { [['pay', (v) => `${n(v, 0)}%`], ['buy', (v) => `${n(v, 0)}%`], ['cut', (v) => `${n(v, 0)}%`], ['biz', (v) => `${n(v, 0)}조 원`], ['rate', (v) => `${n(v)}%`]].forEach(([k, f]) => { const e = $(`#p-${k}`); $(`#p-${k}v`).textContent = f(e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value); }); $('#p-cutv').append(...payCalc().late.map((y) => sm(`${y.year}년 ${n(y.ni, 0)}조 원`))); ranges(); ['payres', 'livepay'].forEach(draw); };
 function payFill() { const x = window.MMval.all(pick.payco), a = window.MMval.after(x), set = (k, v) => { const e = $(`#p-${k}`); e.value = v; e.dataset.v0 = e.value; e.dataset.x0 = v; }; $('#p-biz').max = {sec: 600, hyn: 500}[pick.payco]; set('pay', x.r.ratio); set('buy', x.r.buy ?? 50); set('cut', 100); set('biz', a.biz); set('rate', a.rate); $$('[data-py]').forEach((e) => { const own = a.path.filter((y) => y.year > x.r.year); e.textContent = {a: `${own[0].year}년부터`, b: `${own[0].year}~${last(own).year}년`, c: `${a.from}년 이후`}[e.dataset.py]; }); }
 let ready = false; const start = (d) => {
   // 100일이 지난 증권사 전망은 표와 계산에서 뺀다
