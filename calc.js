@@ -306,11 +306,24 @@ dash.calc('rev_now', {
 });
 
 // --- valuation -----------------------------------------------------------------
+// Payouts: the policy returns a share (r.ratio, %) of free cash flow. Free cash flow is taken as a fixed share of net income, the one in the published
+// forecast for r.fcf_year. Without a forecast the plan's share of net income (b.payout, %) is used instead. Amounts are in trillion won.
+window.MMpay = {
+  mid: (r) => (r ? (r.left_lo + r.left_hi) / 2 : 0),
+  conv: (b, r, cons) => { const c = r && r.fcf && cons.find((x) => x.co === b.id && x.period === String(r.fcf_year)); return c ? r.fcf / ((c.op * b.ni_ratio) / 100) : null; },
+  share: (b, r, conv, pay) => (conv === null ? b.payout / 100 : ((pay ?? r.ratio) / 100) * conv),
+  // money leaving equity in year y, when ni is the profit still to come that year. Once only the fourth quarter is left, just the payments already
+  // decided (b.paid, won per share) leave that year and the rest of the year's plan (left) leaves in the next one
+  out: (b, r, conv, y, ni, pay) => {
+    const late = r && r.year === b.year && b.quarter[5] === '3';
+    return y === b.year && late ? (b.paid * b.shares) / 1e4 : (r && y === r.year + 1 && (late || r.year < b.year) ? window.MMpay.mid(r) : 0) + ni * window.MMpay.share(b, r, conv, pay);
+  },
+};
 dash.calc('valuation', {
-  title: '밸류에이션', description: '최근 종가를 주당순이익과 주당순자산으로 나눈 값입니다. 올해 이익은 발표된 순이익에 남은 분기 컨센서스를 더했고, 이후 연도는 영업이익 컨센서스에 순이익 비율(약 80~82%, 에프앤가이드 순이익 컨센서스 기준)을 곱했습니다. 주당순자산은 2026년 환원 계획과 같은 비율(순이익의 33~39%)을 주주에게 돌려주고 나머지가 쌓인다고 가정했습니다.',
+  title: '밸류에이션', description: '최근 종가를 주당순이익과 주당순자산으로 나눈 값입니다. 올해 이익은 발표된 순이익에 남은 분기 컨센서스를 더했고, 이후 연도는 영업이익 컨센서스에 순이익 비율(약 80~82%, 에프앤가이드 순이익 컨센서스 기준)을 곱했습니다. 주당순자산은 지금 정책대로 잉여현금흐름의 50%를 주주에게 돌려주고 나머지가 쌓인다고 가정했습니다. 2026년 몫 가운데 아직 돌려주지 않은 금액은 2027년에 뺐습니다.',
   inputs: ['quotes', 'valbase', 'cons', 'earnings', 'bps', 'returns'],
   fn: (quotes, valbase, cons, earnings, bps, returns) => valbase.flatMap((b) => {
-    const price = quotes.find((q) => q.ticker === (b.id === 'sec' ? '005930' : '000660')).price, div = returns.find((r) => r.id === b.id) || {};
+    const price = quotes.find((q) => q.ticker === (b.id === 'sec' ? '005930' : '000660')).price, div = returns.find((r) => r.id === b.id) || {}, conv = window.MMpay.conv(b, div, cons);
     const row = (period, eps, book, before, dps) => ({key: `${b.id}-${period}`, co: b.id, period, price, eps, bps: book, per: price / eps, pbr: price / book, roe: (eps / ((book + before) / 2)) * 100, dps, dy: dps ? (dps / price) * 100 : null});
     const end = (y) => (bps.find((r) => r.month === `${y}-12`) || {})[b.id], back = (m, n) => { const t = m.slice(0, 4) * 12 + Number(m.slice(5)) - 1 - n; return t; };
     const prev = end(b.year - 1), prev2 = end(b.year - 2), q = Number(b.quarter[5]), ago = prev2 + ((prev - prev2) * q) / 4; // book value four quarters earlier, on a straight line between year-ends
@@ -318,8 +331,8 @@ dash.calc('valuation', {
     const done = earnings.filter((e) => (e.kind === '실적' || e[`${b.id}_done`]) && e.quarter.startsWith(String(b.year)) && e.quarter <= b.quarter).reduce((t, e) => t + e[`${b.id}_op`], 0), ratio = b.ni_ratio / 100;
     let book = prev, last = b.bps;
     for (const c of cons.filter((r) => r.co === b.id && !r.period.includes('Q') && Number(r.period) >= b.year).sort((x, y) => (x.period < y.period ? -1 : 1))) {
-      const first = Number(c.period) === b.year, eps = first ? (b.ni_ytd + (c.op - done) * ratio) / b.shares * 1e4 : (c.op * ratio) / b.shares * 1e4;
-      const next = first ? last + ((c.op - done) * ratio) / b.shares * 1e4 * (b.year === 2026 ? 1 : 1 - b.payout / 100) - b.paid : last + eps * (1 - b.payout / 100); // payouts already made in 2026 are counted one by one in b.paid
+      const first = Number(c.period) === b.year, eps = first ? (b.ni_ytd + (c.op - done) * ratio) / b.shares * 1e4 : (c.op * ratio) / b.shares * 1e4, rest = (first ? c.op - done : c.op) * ratio;
+      const next = last + ((rest - window.MMpay.out(b, div, conv, Number(c.period), rest)) / b.shares) * 1e4;
       out.push(row(c.period, eps, next, book, Number(c.period) === div.year ? div.dps : null)); book = next; last = next;
     }
     return out;
@@ -333,28 +346,80 @@ dash.calc('implied', {
     return {co: b.id, name: b.name, price, per_avg: b.per_avg, op, cons: c.op, gap: (op / c.op - 1) * 100};
   }),
 });
-// --- profit after the consensus years -------------------------------------------
+// --- payouts and the profit after the consensus years ---------------------------
 // Today's price is read as the payouts still to come in the consensus years plus a constant profit afterwards that is paid out in full, both discounted at
-// the required return. A residual income model without growth gives the same answer. cut scales the forecasts that are not mostly reported yet.
+// the required return. A residual income model without growth gives the same answer. Options: pay = share of free cash flow returned from the year after the
+// plan year (%), cut = scale of the forecasts that are not mostly reported yet, all = the cash left at the end of the last forecast year is handed out too,
+// plan = net income by year that replaces the consensus. Net cash also falls by an acquisition already agreed on (r.deal, paid in r.deal_year); equity does not.
 window.MMval = {
-  after: (b, rows, q, due, rate, cut = 1) => {
-    const r = rate / 100, done = +b.quarter.slice(0, 4), open = (y) => y > done || (y === done && +b.quarter[5] < 3), path = [];
-    let book = b.bps, prev = b.bps, pv = due, t = 0;
-    for (const x of rows) {
-      const y = +x.period, k = open(y) ? cut : 1; t = Math.max(0, (Date.UTC(y, 11, 31) - Date.parse(q.asof)) / 31536e6);
-      book += (x.bps - prev) * k; prev = x.bps; pv += (((x.eps * k * b.payout) / 100) * Math.min(1, t)) / (1 + r) ** t; path.push({year: y, ni: (x.eps * k * b.shares) / 1e4, open: open(y)});
-    }
-    const eps = r * (q.price - pv) * (1 + r) ** t;
-    return {from: path[path.length - 1].year + 1, path, rate, ni: (eps * b.shares) / 1e4, book: (book * b.shares) / 1e4, roe: (eps / book) * 100};
-  },
+  all: (co) => ({b: D('valbase').find((r) => r.id === co), r: D('returns').find((r) => r.id === co), q: D('quotes').find((r) => r.ticker === (co === 'sec' ? '005930' : '000660')), rows: D('valuation').filter((r) => r.co === co && r.period !== 'ttm'), cons: D('cons'), rates: D('rates')}),
   usual: (b) => b.coe || (b.id === 'sec' ? 12.3 : 15.7),
-  // the year-end dividend goes to whoever holds the share at the end of the year
-  due: (r, q) => (r && r.dps_last && q.asof.slice(0, 4) === String(r.year) ? r.dps_last : 0),
-  now: (co, req = 'avg', cut = 1) => { const b = D('valbase').find((r) => r.id === co), q = D('quotes').find((r) => r.ticker === (co === 'sec' ? '005930' : '000660')); return window.MMval.after(b, D('valuation').filter((r) => r.co === co && r.period !== 'ttm'), q, window.MMval.due(D('returns').find((r) => r.id === co), q), req === 'avg' ? window.MMval.usual(b) : +req, cut); },
+  // what a holder still gets from this year's plan, won per share. The year-end dividend belongs to whoever held the share on the record date
+  due: ({b, r, q}) => (r ? (window.MMpay.mid(r) / b.shares) * 1e4 - (r.exdate && q.asof >= r.exdate ? r.dps_last || 0 : 0) : 0),
+  // cash left in the company earns the 10-year treasury yield after corporate tax
+  keep: (rates) => { const k = (rates || []).find((r) => r.id === 'kr10'); return (k ? k.value : 3.7) * (1 - 0.275); },
+  years: (y, q) => Math.max(0, (Date.UTC(y, 11, 31) - Date.parse(q.asof)) / 31536e6),
+  path: ({b, r, q, rows, cons}, {pay, cut = 1, all = false, plan} = {}) => {
+    const done = +b.quarter.slice(0, 4), u = b.shares / 1e4, conv = window.MMpay.conv(b, r, cons), own = window.MMpay.share(b, r, conv, pay), part = b.quarter[5] !== '4', v = []; let eq = b.bps * u, cash = (r && r.cash) || 0;
+    for (const x of rows) {
+      const y = +x.period, open = y > done || (y === done && +b.quarter[5] < 3), k = open ? cut : 1, ni = plan && plan[y] !== undefined ? plan[y] : x.eps * k * u, rest = y === b.year && part ? ni - b.ni_ytd : ni, deal = r && r.deal && r.deal_year === y ? r.deal : 0, last = x === rows[rows.length - 1];
+      const fcf = rest * (conv ?? 1), was = eq, out = window.MMpay.out(b, r, conv, y, rest, pay), more = all && last ? Math.max(0, cash + fcf - out - deal) : 0; eq += rest - out - more; cash += fcf - out - deal - more;
+      v.push({year: y, open, ni, fcf: ni * (conv ?? 1), own: r && y <= r.year ? 0 : rest * own, more, eq, cash, roe: (ni / ((eq + was) / 2)) * 100, t: window.MMval.years(y, q)});
+    }
+    return v;
+  },
+  // present value of the payouts up to the last forecast year, won per share
+  soon: (x, v, rate) => window.MMval.due(x) + v.reduce((s, y) => s + (((y.own * Math.min(1, y.t) + y.more) / x.b.shares) * 1e4) / (1 + rate / 100) ** y.t, 0),
+  after: (x, {rate, ...o} = {}) => {
+    const {b, q} = x, v = window.MMval.path(x, o), z = v[v.length - 1], k = (rate ?? window.MMval.usual(b)) / 100, grow = (1 + k) ** z.t, eps = k * (q.price - window.MMval.soon(x, v, k * 100)) * grow, ni = (eps * b.shares) / 1e4, side = (z.cash * window.MMval.keep(x.rates)) / 100;
+    return {from: z.year + 1, path: v, rate: k * 100, ni, side, biz: ni - side, book: z.eq, cash: z.cash, roe: (ni / z.eq) * 100};
+  },
+  // value per share when the profit after the forecasts is given
+  value: (x, {rate, ni, ...o}) => { const v = window.MMval.path(x, o), z = v[v.length - 1], k = rate / 100; return window.MMval.soon(x, v, rate) + (((ni / x.b.shares) * 1e4) / k) / (1 + k) ** z.t; },
+  // yearly return at today's price: biz is the yearly profit of the business after the forecasts, to which the interest on the cash left is added
+  irr: (x, {biz, ...o}) => {
+    const z = window.MMval.path(x, o).pop(), ni = biz + (z.cash * window.MMval.keep(x.rates)) / 100; let lo = 0.1, hi = 200;
+    for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (window.MMval.value(x, {rate: m, ni, ...o}) > x.q.price) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  },
+  // how much the value moves when the required return changes by one point, with the profit after the forecasts fixed
+  swing: (x, o = {}) => { const a = window.MMval.after(x, o), f = (d) => window.MMval.value(x, {...o, rate: a.rate + d, ni: a.ni}); return ((f(-0.5) - f(0.5)) / x.q.price) * 100; },
+  now: (co, req = 'avg', o = {}) => window.MMval.after(window.MMval.all(co), {rate: req === 'avg' ? undefined : +req, ...o}),
 };
+// The columns of the payout tables: today's policy, half way to everything, all of free cash flow, and the cash already piled up as well
+window.MMpay.steps = (r) => { const p = (r && r.ratio) || 50, m = p < 70 ? 75 : Math.round((p + 100) / 2); return [['now', {pay: p}], ['mid', {pay: m}], ['full', {pay: 100}], ['all', {pay: 100, all: true}]]; };
+const payset = (b, valuation, quotes, returns, cons, rates) => ({b, r: returns.find((r) => r.id === b.id), q: quotes.find((r) => r.ticker === (b.id === 'sec' ? '005930' : '000660')), rows: valuation.filter((r) => r.co === b.id && r.period !== 'ttm'), cons, rates});
 dash.calc('after', {
-  title: '주가에 담긴 컨센서스 이후의 이익', description: '컨센서스가 나온 해까지 전망대로 번다고 할 때, 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 요구수익률별로 거꾸로 구한 순이익(조 원)과 ROE(%)입니다. 과거 평균 요구수익률은 하나증권이 2010년 이후 PBR과 ROE로 구한 값입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns'],
-  fn: (valbase, valuation, quotes, returns) => valbase.flatMap((b) => ['avg', 10, 12, 15].map((k) => { const q = quotes.find((r) => r.ticker === (b.id === 'sec' ? '005930' : '000660')), v = window.MMval.after(b, valuation.filter((r) => r.co === b.id && r.period !== 'ttm'), q, window.MMval.due(returns.find((r) => r.id === b.id), q), k === 'avg' ? window.MMval.usual(b) : k); return {key: `${b.id}-${k}`, co: b.id, rate: v.rate, from: v.from, ni: v.ni, roe: v.roe, book: v.book}; })),
+  title: '주가에 담긴 컨센서스 이후의 이익', description: '컨센서스가 나온 해까지 전망대로 벌고 환원한다고 할 때, 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 요구수익률과 환원 비율별로 거꾸로 구한 순이익(조 원)과 ROE(%)입니다. 과거 평균 요구수익률은 하나증권이 2010년 이후 PBR과 ROE로 구한 값입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates'],
+  fn: (valbase, valuation, quotes, returns, cons, rates) => valbase.flatMap((b) => { const x = payset(b, valuation, quotes, returns, cons, rates); return ['avg', 10, 12, 15].flatMap((k) => window.MMpay.steps(x.r).map(([pay, o]) => { const v = window.MMval.after(x, {rate: k === 'avg' ? undefined : k, ...o}); return {key: `${b.id}-${k}-${pay}`, co: b.id, req: `${k}`, pay, pct: o.pay, rate: v.rate, from: v.from, ni: v.ni, biz: v.biz, side: v.side, roe: v.roe, book: v.book, cash: v.cash}; })); }),
+});
+dash.calc('payplan', {
+  title: '환원 비율에 따른 변화', description: '2027년부터 잉여현금흐름에서 돌려주는 비율을 바꿀 때의 환원 금액, 자기자본, 순현금, 주가에 담긴 이익(조 원)과 ROE(%, 마지막 전망 연도와 그 뒤), 요구수익률이 1%포인트 바뀔 때의 가치 변화(%)입니다. ROE는 사업에서 버는 이익이 같다고 보고 남은 현금의 이자를 더해 계산했습니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates'],
+  fn: (valbase, valuation, quotes, returns, cons, rates) => valbase.flatMap((b) => {
+    const x = payset(b, valuation, quotes, returns, cons, rates), cap = (x.q.price * b.shares) / 1e4, base = window.MMval.after(x, {pay: x.r.ratio}), free = Math.max(0, (x.r.year === base.path[0].year ? base.path[0].cash : x.r.cash) - window.MMpay.mid(x.r)), w = Math.min(0.9, free / cap), kr = (rates.find((r) => r.id === 'kr10') || {value: 3.7}).value;
+    return window.MMpay.steps(x.r).map(([pay, o]) => {
+      const a = window.MMval.after(x, o), late = a.path.filter((y) => y.own || y.more), own = late.map((y) => y.own);
+      return {key: `${b.id}-${pay}`, co: b.id, pay, pct: o.pay, cap, year: a.from - 1, years: late.map((y) => y.year), own, part: late.map((y) => (y.own / cap) * 100), ofni: late.map((y) => (y.own / y.ni) * 100), total: (((window.MMval.due(x) * b.shares) / 1e4 + own.reduce((t, y) => t + y, 0)) / cap) * 100, more: a.path[a.path.length - 1].more, eq: a.book, cash: a.cash, roe: ((base.biz + a.side) / a.book) * 100, roe28: a.path[a.path.length - 1].roe, biz: base.biz, need: a.ni, low: window.MMval.after(x, {...o, all: true}).ni, swing: window.MMval.swing(x, o), free, w: w * 100, kbiz: (base.rate - w * kr) / (1 - w), rate: base.rate, kr};
+    });
+  }),
+});
+dash.calc('payirr', {
+  title: '지금 주가에서 얻는 연 수익률', description: '전망이 끝난 뒤 사업에서 버는 순이익을 가정하고, 그때까지의 환원과 그 뒤의 이익을 지금 주가와 같게 만드는 연 수익률(%)입니다. 채권의 만기수익률과 같은 방식입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates', 'annual'],
+  fn: (valbase, valuation, quotes, returns, cons, rates, annual) => valbase.flatMap((b) => {
+    const x = payset(b, valuation, quotes, returns, cons, rates), v = window.MMval.path(x), z = v[v.length - 1], was = annual.filter((r) => r.co === b.id && r.year < +b.quarter.slice(0, 4)).sort((p, q) => p.year - q.year).pop();
+    return [['was', was.ni, was.year], ['q', z.ni / 4, z.year], ['h', z.ni / 2, z.year]].flatMap(([k, biz, year]) => window.MMpay.steps(x.r).map(([pay, o]) => ({key: `${b.id}-${k}-${pay}`, co: b.id, k, biz, year, pay, pct: o.pay, irr: window.MMval.irr(x, {biz, ...o})})));
+  }),
+});
+dash.calc('agency_view', {
+  title: '신용평가사 시나리오와 비교', description: '한국기업평가가 계산한 SK하이닉스의 영업이익 시나리오(조 원)를 컨센서스, 주가에 담긴 이익과 비교하고, 마지막 해의 이익이 그 뒤로도 이어진다고 볼 때 지금 주가에서 얻는 연 수익률(%)을 구한 표입니다.', inputs: ['agency', 'valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates', 'implied'],
+  fn: (agency, valbase, valuation, quotes, returns, cons, rates, implied) => [...agency].sort((a, z) => a.order - z.order).map((a) => {
+    const b = valbase.find((r) => r.id === a.co), x = payset(b, valuation, quotes, returns, cons, rates), ys = Object.keys(a.op).sort(), end = ys[ys.length - 1], k = b.ni_ratio / 100, plan = Object.fromEntries(ys.map((y) => [y, a.op[y] * k]));
+    return {key: a.id, name: a.name, co: a.co, end, now: ys[0], op: a.op, op_now: a.op[ys[0]], op_end: a.op[end], imp: implied.find((r) => r.co === a.co).op, ...Object.fromEntries(window.MMpay.steps(x.r).map(([pay, o]) => [`irr_${pay}`, window.MMval.irr(x, {biz: plan[end], plan, ...o})]))};
+  }),
+});
+dash.calc('paycash', {
+  title: '번 현금을 쓰는 곳', description: '다음 해 영업으로 버는 현금을 설비투자, 주주환원, 남는 현금으로 나눈 금액(조 원)입니다. 영업으로 버는 현금은 잉여현금흐름 전망에 설비투자 전망을 더한 값입니다.', inputs: ['returns', 'valbase'],
+  fn: (returns, valbase) => valbase.map((b) => { const r = returns.find((x) => x.id === b.id), ocf = r.fcf + r.capex, back = (r.fcf * r.ratio) / 100; return {co: b.id, year: r.fcf_year, ocf, capex: r.capex, back, rest: r.fcf - back}; }),
 });
 dash.calc('roe_avg', {
   title: '과거 평균 ROE', description: '2016~2025년 연간 ROE의 평균(%)입니다. 지배주주 순이익을 연초와 연말 자기자본의 평균으로 나누었습니다.', inputs: ['roe', 'annual', 'bps'],
@@ -396,11 +461,12 @@ dash.calc('pbr_return', {
 });
 dash.calc('scenario', {
   title: '시나리오별 주가 계산', description: '세 가지 실적 계산을 2027년 말 시점의 주가로 바꾼 값입니다. PBR은 2027년 말 주당순자산에, PER은 2028년 주당순이익에 곱했습니다. 순이익 비율과 자본 증가 가정은 밸류에이션 표와 같습니다.',
-  inputs: ['forecast_year', 'modelcase', 'valbase', 'earnings', 'pbr_stat', 'quotes', 'bps'],
-  fn: (forecast_year, modelcase, valbase, earnings, pbr_stat, quotes, bps) => [...modelcase].sort((a, b) => a.order - b.order).flatMap((c) => valbase.map((b) => {
+  inputs: ['forecast_year', 'modelcase', 'valbase', 'earnings', 'pbr_stat', 'quotes', 'bps', 'returns', 'cons'],
+  fn: (forecast_year, modelcase, valbase, earnings, pbr_stat, quotes, bps, returns, cons) => [...modelcase].sort((a, b) => a.order - b.order).flatMap((c) => valbase.map((b) => {
     const op = (y) => forecast_year.find((r) => r.case === c.id && r.co === b.id && r.period === y).op, price = quotes.find((q) => q.ticker === (b.id === 'sec' ? '005930' : '000660')).price, s = pbr_stat.find((r) => r.co === b.id), ratio = b.ni_ratio / 100;
-    const rest = (y) => ((op(y) - earnings.filter((e) => (e.kind === '실적' || e[`${b.id}_done`]) && e.quarter.startsWith(y) && e.quarter <= b.quarter).reduce((t, e) => t + e[`${b.id}_op`], 0)) * ratio) / b.shares * 1e4; // earnings per share still to come this year
-    const y26 = b.year === 2026 ? b.bps + rest('2026') - b.paid : (bps.find((r) => r.month === '2026-12') || {})[b.id] || b.bps, eps = (op('2027') * ratio) / b.shares * 1e4, book = (b.year === 2026 ? y26 : b.bps) + rest('2027') * (1 - b.payout / 100), v = (x) => ({v: x, g: (x / price - 1) * 100}), lo = v(book * s.low), mid = v(book * s.mean), per = v(((op('2028') * ratio) / b.shares) * 1e4 * b.per_avg);
+    const div = returns.find((r) => r.id === b.id) || {}, conv = window.MMpay.conv(b, div, cons), rest = (y) => (op(y) - earnings.filter((e) => (e.kind === '실적' || e[`${b.id}_done`]) && e.quarter.startsWith(y) && e.quarter <= b.quarter).reduce((t, e) => t + e[`${b.id}_op`], 0)) * ratio; // net income still to come that year, trillion won
+    const keep = (y) => ((rest(y) - window.MMpay.out(b, div, conv, Number(y), rest(y))) / b.shares) * 1e4;
+    const y26 = b.year === 2026 ? b.bps + keep('2026') : (bps.find((r) => r.month === '2026-12') || {})[b.id] || b.bps, eps = (op('2027') * ratio) / b.shares * 1e4, book = (b.year === 2026 ? y26 : b.bps) + keep('2027'), v = (x) => ({v: x, g: (x / price - 1) * 100}), lo = v(book * s.low), mid = v(book * s.mean), per = v(((op('2028') * ratio) / b.shares) * 1e4 * b.per_avg);
     return {key: `${c.id}-${b.id}`, case: c.id, name: c.name, co: b.id, op27: op('2027'), op28: op('2028'), eps, bps: book, per: price / eps, pbr: price / book, roe: (eps / ((book + y26) / 2)) * 100, low: lo.v, low_gap: lo.g, mean: mid.v, mean_gap: mid.g, by_per: per.v, by_per_gap: per.g};
   })),
 });
