@@ -181,17 +181,17 @@ dash.calc('consensus_now', {
   }),
 });
 dash.calc('capex_sum', {
-  title: '빅테크 분기 투자 합계', description: '5개사 설비투자 합계(억 달러)와 1년 전 같은 분기 대비 증가율입니다.', inputs: ['capex'],
+  title: '빅테크 분기 투자 합계', description: '아마존, 알파벳, 마이크로소프트, 메타, 오라클, 스페이스X의 설비투자 합계(억 달러)와 1년 전 같은 분기 대비 증가율입니다. 회사 전체 금액입니다.', inputs: ['capex'],
   fn: (capex) => {
-    const rows = [...capex].sort((a, b) => (a.quarter < b.quarter ? -1 : 1)).map((r) => ({quarter: r.quarter, total: (r.msft + r.googl + r.amzn + r.meta + r.orcl) * 10}));
-    return rows.map((r) => { const p = rows.find((b) => b.quarter === `${r.quarter.slice(0, 4) - 1}${r.quarter.slice(4)}`); return {...r, yoy: p ? (r.total / p.total - 1) * 100 : null}; });
+    const rows = [...capex].sort((a, b) => (a.quarter < b.quarter ? -1 : 1)).map((r) => ({quarter: r.quarter, five: (r.msft + r.googl + r.amzn + r.meta + r.orcl) * 10, spcx: r.spcx ? r.spcx * 10 : null})).map((r) => ({...r, count: r.spcx === null ? 5 : 6, total: r.five + (r.spcx || 0)}));
+    return rows.map((r) => { const p = rows.find((b) => b.quarter === `${r.quarter.slice(0, 4) - 1}${r.quarter.slice(4)}`); if (!p) return {...r, yoy: null}; const all = r.spcx !== null && p.spcx !== null; return {...r, yoy: ((all ? r.total : r.five) / (all ? p.total : p.five) - 1) * 100}; });
   },
 });
 dash.calc('plan_now', {
-  title: '빅테크 연간 투자 전망과 변화', description: '최근 컨센서스의 연도별 합계(억 달러)와 증가율, 직전에 확인한 2027년 전망 대비 변화율입니다.', inputs: ['capexplan'],
-  fn: (capexplan) => {
-    const c = [...capexplan].sort((a, b) => (a.asof < b.asof ? -1 : 1)), z = c.filter((r) => r.y2025 && r.y2026).pop(), prev = c.filter((r) => r.asof < z.asof && r.y2027).pop();
-    return [['2025', z.y2025, null], ['2026', z.y2026, z.y2025], ['2027', z.y2027, z.y2026]].map(([year, v, b]) => ({year, usd: v * 10, growth: b ? (v / b - 1) * 100 : null, asof: z.asof, revision: year === '2027' && prev ? (v / prev.y2027 - 1) * 100 : null, prev_asof: prev ? prev.asof : null}));
+  title: '빅테크 연간 투자 전망과 변화', description: '5개사 컨센서스에 스페이스X를 더한 연도별 합계(억 달러)와 증가율, 직전에 확인한 5개사의 2027년 전망 대비 변화율입니다.', inputs: ['capexplan', 'bigcapex'],
+  fn: (capexplan, bigcapex) => {
+    const c = [...capexplan].sort((a, b) => (a.asof < b.asof ? -1 : 1)), z = c.filter((r) => r.y2025 && r.y2026).pop(), prev = c.filter((r) => r.asof < z.asof && r.y2027).pop(), x = bigcapex.find((r) => r.id === 'spcx') || {}, add = (y) => x[`y${y}`] || 0;
+    return [['2025', z.y2025, null], ['2026', z.y2026, z.y2025], ['2027', z.y2027, z.y2026]].map(([year, v, b]) => ({year, five: v * 10, spcx: add(year) * 10, usd: (v + add(year)) * 10, growth: b ? ((v + add(year)) / (b + add(year - 1)) - 1) * 100 : null, asof: z.asof, revision: year === '2027' && prev ? (v / prev.y2027 - 1) * 100 : null, prev_asof: prev ? prev.asof : null}));
   },
 });
 dash.calc('dc_now', {
@@ -691,7 +691,7 @@ dash.calc('cds_now', {
   title: 'AI 기업 신용위험', description: 'AI 투자 기업의 5년물 CDS 프리미엄(bp)의 최근 값과 확인된 최고치입니다.', inputs: ['credit'],
   fn: (credit) => [...new Set(credit.map((r) => r.name))].map((name) => { const v = credit.filter((r) => r.name === name).sort((a, b) => (a.date < b.date ? -1 : 1)), last = v[v.length - 1], top = v.reduce((a, r) => (r.bp > a.bp ? r : a)), first = v[0]; return {name, bp: last.bp, date: last.date, top: top.bp, top_date: top.date, chg: last.bp - top.bp, first: first.bp, first_date: first.date, times: last.bp / first.bp}; }),
 });
-dash.calc('fund_now', {title: '빅테크의 투자 여력', description: '빅테크 5개사 합계의 영업현금흐름 대비 설비투자 비율(%)과 1년 전 비율, 100%를 넘은 회사 수입니다.', inputs: ['capexocf'], fn: (capexocf) => { const t = capexocf.find((r) => r.id === 'total'), c = capexocf.filter((r) => r.id !== 'total'); return [{ratio: t.ratio, prev: t.prev, capex: t.capex, ocf: t.ocf, debt: t.debt, debt_prev: t.debt_prev, debt_chg: (t.debt / t.debt_prev - 1) * 100, over: c.filter((r) => r.ratio > 100).length, n: c.length, period: t.period}]; }});
+dash.calc('fund_now', {title: '빅테크의 투자 여력', description: '빅테크 6개사 합계의 영업현금흐름 대비 설비투자 비율(%)과 1년 전 비율, 100%를 넘은 회사 수입니다.', inputs: ['capexocf'], fn: (capexocf) => { const t = capexocf.find((r) => r.id === 'total'), c = capexocf.filter((r) => r.id !== 'total'); return [{ratio: t.ratio, prev: t.prev, capex: t.capex, ocf: t.ocf, debt: t.debt, debt_prev: t.debt_prev, debt_chg: (t.debt / t.debt_prev - 1) * 100, over: c.filter((r) => r.ratio > 100).length, n: c.length, period: t.period}]; }});
 dash.calc('rel_ratio', {
   title: '두 회사의 상대 주가', description: '삼성전자 주가를 SK하이닉스 주가로 나눈 비율과 2010년 이후 백분위, 비율이 12개월 평균보다 낮았던 달의 6개월 뒤 상대 수익률 중앙값(%)입니다.', inputs: ['monthly', 'quotes'],
   fn: (monthly, quotes) => {
