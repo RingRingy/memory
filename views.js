@@ -37,8 +37,8 @@ const grid4 = (box, name, key, head, K, cell, label, cur) => {
 const hun = (v) => Math.round(v / 100) * 100, payYears = () => { const x = window.MMval.all('sec'), v = window.MMval.path(x).filter((y) => y.year > x.r.year); return [v[0].year, last(v).year]; }, span2 = (a, z) => (a === z ? `${a}년` : `${a}~${z}년`);
 // 조절 막대가 처음 자리에 있으면 반올림하지 않은 값을 쓴다
 const payCalc = () => {
-  const co = pick.payco, x = window.MMval.all(co), g = (k) => { const e = $(`#p-${k}`); return e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value; }, o = {pay: g('pay'), cut: g('cut') / 100}, rate = g('rate'), biz = g('biz'), v = window.MMval.path(x, o), z = last(v), ni = biz + (z.cash * window.MMval.keep(x.rates)) / 100, late = v.filter((y) => y.own || y.year > x.r.year), cap = (x.q.price * x.b.shares) / 1e4, a = one('roe_avg', (r) => r.co === co), own = sum(late.map((y) => y.own)), f = (p) => window.MMval.hold(x, {rate, biz, buy: g('buy'), ...o, ...p}), h = f();
-  return {x, cap, rate, biz, late, ...h, stay: f({stay: true}).value, all: f({all: true}).value, irr: window.MMval.irr(x, {biz, ...o}), y0: late[0].year, y1: z.year, sum: own, eq: z.eq, cash: z.cash, roe: (ni / z.eq) * 100, mean: a.mean, was: a.eq, to: a.to};
+  const co = pick.payco, x = window.MMval.all(co), g = (k) => { const e = $(`#p-${k}`); return e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value; }, o = {pay: g('pay'), cut: g('cut') / 100}, rate = g('rate'), biz = g('biz'), v = window.MMval.path(x, o), z = last(v), ni = biz + (z.cash * window.MMval.keep(x.rates)) / 100, late = v.filter((y) => y.own || y.year > x.r.year), cap = (x.q.price * x.b.shares) / 1e4, a = one('roe_avg', (r) => r.co === co), own = sum(late.map((y) => y.own)), buy = g('buy'), f = (p) => window.MMval.hold(x, {rate, biz, buy, ...o, ...p}), h = f(), end = ((ni / (rate / 100)) * 1e4) / x.b.shares / (1 - h.cut / 100);
+  return {x, cap, rate, biz, late, buy, ...h, end, stock: end / (1 + rate / 100) ** z.t, stay: f({stay: true}).value, all: f({all: true}).value, irr: window.MMval.irr(x, {biz, ...o}), y0: late[0].year, y1: z.year, sum: own, eq: z.eq, cash: z.cash, roe: (ni / z.eq) * 100, mean: a.mean, was: a.eq, to: a.to};
 };
 const V = {
   // ----- 요약 -----
@@ -157,15 +157,20 @@ const V = {
   },
   // 직접 계산하기: 처음 값은 지금 주가와 같아지게 맞춘다. 가정을 바꾼 값은 자사주를 사는 가격과 쌓인 현금을 달리 본 결과이다
   payres(box) {
-    const r = payCalc(), now = r.x.q.price, gap = (r.value / now - 1) * 100, same = Math.abs(gap) < .05, value = hun(r.value), more = (v) => `${s(v, 0)}원`, row = ([t, u, v, w]) => E('li', '', E('div', 'rw', E('span', 'l', b(t), sm(u)), E('span', 'r', b(v), sm(w))));
-    const L = [[`${span2(r.y0, r.y1)} 환원`, r.y0 === r.y1 ? '한 해 금액' : `${r.y1 - r.y0 + 1 === 2 ? '두' : r.y1 - r.y0 + 1} 해 합계`, `${n(r.sum, 0)}조 원`, `시가총액의 ${n((r.sum / r.cap) * 100, 0)}%`],
-      ['소각으로 줄어드는 주식', r.cut < .05 ? '자사주를 사지 않는 경우' : `${r.paid.map((y) => `${y.year}년 ${won(Math.round(y.price / 1000) * 1000)}`).join(', ')}에 산다고 가정`, `${n(r.cut)}%`, `주당순이익 ${s((1 / (1 - r.cut / 100) - 1) * 100)}%`],
-      ['자사주 소각의 효과', same ? '지금 주가와 계산한 가치가 같아 배당으로 받을 때와 같습니다' : '모두 배당으로 줄 때와 비교한 주당 가치', more(value - hun(r.plain)), `${s((r.value / r.plain - 1) * 100)}%`],
+    const r = payCalc(), gap = (r.value / r.x.q.price - 1) * 100, value = hun(r.value), more = (v) => `${s(v, 0)}원`, row = ([t, u, v, w]) => E('li', '', E('div', 'rw', E('span', 'l', b(t), sm(u)), E('span', 'r', b(v), sm(w))));
+    const L = [[`계산한 ${r.y1}년 말 주가`, `${r.y1}년 배당까지 지급한 뒤`, won(hun(r.end)), `지금 가치 ${won(hun(r.stock))}`],
+      ['소각으로 늘어나는 주당순이익', r.cut < .05 ? '자사주를 사지 않는 경우' : `${r.paid.map((y) => `${y.year}년 말 ${won(hun(y.price))}`).join(', ')}에 ${r.buy < 100 ? '산 뒤 배당을 지급한다고' : '산다고'} 가정`, `${s((1 / (1 - r.cut / 100) - 1) * 100)}%`, ''],
+      ['자사주 소각의 효과', '모두 배당으로 줄 때와 비교한 주당 가치', more(value - hun(r.plain)), `${s((r.value / r.plain - 1) * 100)}%`],
+      [`${span2(r.y0, r.y1)} 환원`, r.y0 === r.y1 ? '한 해 금액' : `${r.y1 - r.y0 + 1 === 2 ? '두' : r.y1 - r.y0 + 1} 해 합계`, `${n(r.sum, 0)}조 원`, `시가총액의 ${n((r.sum / r.cap) * 100, 0)}%`],
       [`${r.y1}년 말 자기자본`, `순현금 ${n(r.cash, 0)}조 원 포함`, `${n(r.eq, 0)}조 원`, `${r.to}년 말의 ${n(r.eq / r.was)}배`], [`${r.y1 + 1}년 이후 ROE`, '현금 이자를 더한 이익 기준', `${n(r.roe)}%`, `과거 평균 ${n(r.mean)}%`], ['지금 주가에서 얻는 수익률', '위의 이익과 환원 기준', `연 ${n(r.irr)}%`, `요구수익률 ${n(r.rate)}%`]];
     const Z = [[`시장이 계속 ${gap > 0 ? '낮게' : '높게'} 평가하면`, `지금의 연 ${n(r.irr)}% 수익률이 유지되는 주가에 자사주를 살 때`, r.stay], ['쌓인 현금까지 돌려받으면', `${r.y1}년 말 순현금 ${n(r.cash, 0)}조 원도 모두 환원할 때`, r.cash > .5 ? r.all : r.value]].filter(([, , v]) => Math.abs(hun(v) - value) >= 100);
-    box.replaceChildren(E('div', 'pbig', sm('계산한 주당 가치'), b(won(value)), E('span', '', same ? '지금 주가와 같습니다' : ['지금 주가보다 ', P(gap)])), E('ul', 'rl', L.map(row), Z.length ? E('li', 'rg', '가정이 달라질 때의 주당 가치') : '', Z.map(([t, u, v]) => row([t, u, won(hun(v)), more(hun(v) - value)]))));
+    box.replaceChildren(E('ul', 'rl', L.map(row), Z.length ? E('li', 'rg', '가정이 달라질 때의 주당 가치') : '', Z.map(([t, u, v]) => row([t, u, won(hun(v)), more(hun(v) - value)]))));
   },
-  livepay(box) { const r = payCalc(), gap = (r.value / r.x.q.price - 1) * 100; box.replaceChildren(E('span', '', '계산한', E('br'), '주당 가치'), E('span', '', pick.payco === 'sec' ? A : B, b(won(Math.round(r.value / 100) * 100))), E('span', '', '지금 주가와 비교', b(Math.abs(gap) < .05 ? '같음' : P(gap)))); },
+  // 결과는 늘 위에 보인다. 자사주 비중처럼 합계를 바꾸지 않는 막대도 배당과 주식의 몫은 움직인다
+  livepay(box) {
+    const r = payCalc(), gap = (r.value / r.x.q.price - 1) * 100, value = hun(r.value), stock = hun(r.stock), div = value - stock, t = [`배당 ${won(div)}`, `${r.y1}년 말 주식 ${won(stock)}`], u = E('u', 'lt'); u.style.width = `${Math.min(100, Math.max(0, (div / value) * 100))}%`;
+    box.style.setProperty('--c', pick.payco === 'sec' ? C.a : C.b); box.replaceChildren(E('span', '', `계산한 ${pick.payco === 'sec' ? A : B} 주당 가치`, b(won(value))), E('span', 'rt', '지금 주가와 비교', b(Math.abs(gap) < .05 ? '같음' : P(gap))), E('div', {class: 'halves', role: 'img', 'aria-label': t.join(', ')}, u, E('u', '')), E('span', 'mk', E('i', {class: 'lt', 'aria-hidden': 'true'}), t[0]), E('span', 'mk rt', E('i', {'aria-hidden': 'true'}), t[1]));
+  },
   // 번 현금의 사용처: 설비투자 비율의 변화, 다음 해의 쓰임새
   paycash(box) {
     const wide = box.clientWidth >= 760, v = ['sec', 'hyn'].map((k) => ({...one('paycash', (r) => r.co === k), r: one('returns', (r) => r.id === k)})), T3 = [['설비투자', 'capex', 'var(--c3)'], ['주주환원', 'back', ''], ['남는 현금', 'rest', 'lt']], {r} = v[0], pc = (x) => (x.capex / x.ocf) * 100, mx = Math.max(...v.flatMap((x) => [...x.r.cx.map((y) => y[1]), pc(x)]));
@@ -536,7 +541,7 @@ Object.assign(T, {
   fabline: () => { const k = pick.fab, main = ['sec', 'hyn', 'mu'], v = D('fab_view').filter((r) => r.quarter && r.done && (k === 'all' || (k === 'etc' ? !main.includes(r.co) : r.co === k))).sort(by('done')), z = v.find((r) => r.done >= asof().slice(0, 7)) || v[0], nm = k === 'all' ? '새 공장' : k === 'etc' ? '그 외 업체의 새 공장' : `${FAB[k]}의 새 공장`; return z ? `${nm} 가운데 ${z.name}${josa(z.name.replace(/\([^)]*\)$/, ''), '이', '가').slice(-1)} 가장 먼저 안정됩니다` : `${nm}의 일정입니다`; },
   caph: () => { const v = D('capadd_view'), r = v[Math.min(pick.capi, v.length - 1)]; return `${r.year}년 ${r.product} 생산능력은 ${josa(r.items[0].name, '이', '가')} 가장 많이 늘릴 전망입니다`; },
   paytrynote: () => `지금 주가가 일정한 수익률로 움직여 ${payYears()[1]}년 말에 계산한 가치와 같아진다고 보고, 그 사이의 주가에 자사주를 산다고 가정했습니다. 할인채 가격이 만기에 액면가가 되는 것과 같은 방식입니다. 가정에 따른 계산이며 목표주가나 매매 의견이 아닙니다.`,
-  payhow1: () => '자사주를 계산한 가치와 같은 가격에 사면, 나간 돈만큼 주식도 줄어 남은 주주의 주당 가치는 그대로입니다. 그보다 싸게 사면 주당 가치가 올라가고, 비싸게 사면 내려갑니다. 그래서 계산한 가치와 지금 주가가 같은 처음 값에서는 자사주 비중을 바꿔도 결과가 같습니다. 주가가 계산한 가치에 빨리 가까워질수록 자사주의 효과는 작아집니다.',
+  payhow1: () => `배당과 ${payYears()[1]}년 말 주식은 요구수익률로 할인한 지금 가치이며, 둘을 더한 값이 계산한 주당 가치입니다. 자사주를 계산한 가치와 같은 가격에 사면, 나간 돈만큼 주식도 줄어 남은 주주의 주당 가치는 그대로입니다. 그보다 싸게 사면 주당 가치가 올라가고, 비싸게 사면 내려갑니다. 주가가 계산한 가치에 빨리 가까워질수록 자사주의 효과는 작아집니다.`,
   payhow2: () => { const [a, z] = payYears(); return `환원 비율은 ${span2(a, z)}에만 적용합니다. ${z + 1}년부터는 해마다 번 이익을 모두 돌려주고, 그때까지 쌓인 현금에서는 이자만 나온다고 보았습니다. 쌓인 현금의 가치를 낮게 잡은 가정이어서, 이 현금까지 돌려받는 경우의 값을 결과에 함께 적었습니다.`; },
   payhow3: () => { const y = one('returns').year; return `주당 가치는 주식을 팔지 않고 계속 보유하는 주주를 기준으로 하며, 세금은 넣지 않았습니다. 환원은 해마다 연말에 이루어지고 잉여현금흐름은 순이익에 비례한다고 가정했습니다. ${y}년까지는 회사의 환원 계획을 그대로 썼고, 자사주 비중의 처음 값은 ${y}년 환원에서 자사주가 차지하는 비중에 맞췄습니다.`; },
   payrulesay: () => { const f = (k) => { const v = window.MMval.path(window.MMval.all(k)).find((y) => y.own), r = pay0(k); return {y: v.year, d: v.ni / 4, p: (v.ni / 4 / r.own[0]) * 100}; }, a = f('sec'), c = f('hyn'), t = D('payrule').some((r) => /자사주의 취득 금액/.test(r.note)); return `${a.y}년 순이익 전망의 25%는 ${A} ${n(a.d, 0)}조 원, ${B} ${n(c.d, 0)}조 원이고, 지금 정책으로 계산한 환원 금액의 ${n(a.p, 0)}%와 ${n(c.p, 0)}%에 해당합니다.${t ? ' 2027년부터는 없앤 자사주의 취득 금액도 더해 판정하므로, 배당만으로 이 금액을 채우지 않아도 분리과세 요건을 맞출 수 있습니다.' : ''}`; },
@@ -840,7 +845,7 @@ document.addEventListener('input', (e) => { if (e.target.type === 'range') range
 const orient = () => $('.tabs').setAttribute('aria-orientation', wideNav.matches ? 'vertical' : 'horizontal'); orient(); wideNav.addEventListener('change', orient);
 
 // ---------- 환원 계산기: 막대의 처음 자리를 지금 정책과 지금 주가에 맞춘다 ----------
-const payDraw = () => { [['pay', (v) => `${n(v, 0)}%`], ['buy', (v) => `${n(v, 0)}%`], ['cut', (v) => `${n(v, 0)}%`], ['biz', (v) => `${n(v, 0)}조 원`], ['rate', (v) => `${n(v)}%`]].forEach(([k, f]) => { const e = $(`#p-${k}`); $(`#p-${k}v`).textContent = f(e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value); }); const r = payCalc(), gain = hun(r.value) - hun(r.plain); $('#p-cutv').append(...r.late.map((y) => sm(`${y.year}년 ${n(y.ni, 0)}조 원`))); $('#p-buyv').append(sm(gain ? `주당 가치 ${s(gain, 0)}원` : '주당 가치 그대로')); ranges(); ['payres', 'livepay'].forEach(draw); };
+const payDraw = () => { [['pay', (v) => `${n(v, 0)}%`], ['buy', (v) => `${n(v, 0)}%`], ['cut', (v) => `${n(v, 0)}%`], ['biz', (v) => `${n(v, 0)}조 원`], ['rate', (v) => `${n(v)}%`]].forEach(([k, f]) => { const e = $(`#p-${k}`); $(`#p-${k}v`).textContent = f(e.value === e.dataset.v0 ? +e.dataset.x0 : +e.value); }); const r = payCalc(); $('#p-cutv').append(...r.late.map((y) => sm(`${y.year}년 ${n(y.ni, 0)}조 원`))); $('#p-buyv').append(sm(r.cut < .05 ? '주식 수 그대로' : `주식 수 ${s(-r.cut)}%`)); ranges(); ['payres', 'livepay'].forEach(draw); };
 function payFill() { const x = window.MMval.all(pick.payco), a = window.MMval.after(x), set = (k, v) => { const e = $(`#p-${k}`); e.value = v; e.dataset.v0 = e.value; e.dataset.x0 = v; }; $('#p-biz').max = {sec: 600, hyn: 500}[pick.payco]; set('pay', x.r.ratio); set('buy', x.r.buy ?? 50); set('cut', 100); set('biz', a.biz); set('rate', a.rate); $$('[data-py]').forEach((e) => { const own = a.path.filter((y) => y.year > x.r.year); e.textContent = {a: span2(own[0].year, last(own).year), b: span2(own[0].year, last(own).year), c: `${a.from}년 이후`}[e.dataset.py]; }); }
 
 // ---------- 시작 ----------
