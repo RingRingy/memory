@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=337e651f">
+<link rel="stylesheet" href="style.css?v=8fc411f2">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -58,7 +58,7 @@
   <section class="board"><div class="bh"><h1 data-t="today"></h1><p class="lead" data-t="todaylead"></p><div class="pips" data-v="pips"></div></div><div class="bg"><div data-v="wave"></div><p class="cap" data-t="wavecap"></p></div></section>
   <div class="bento">
     <section class="s" id="today-brief"><header class="hr"><h2>오늘 달라진 점</h2><p data-t="briefat"></p></header><div data-v="brief3"></div></section>
-    <section class="s" id="today-px"><header class="hr"><h2>주가</h2><p data-t="pxat"></p></header><div data-v="stocks"></div><p class="hc" data-t="homecalc"></p><button type="button" class="to" data-go="calc">내 이익 전망으로 주가 계산하기</button></section>
+    <section class="s" id="today-px"><header class="hr"><h2>주가</h2><p data-t="pxat"></p></header><div data-v="stocks"></div><p class="hc hi" data-t="pxhigh"></p><p class="hc" data-t="homecalc"></p><button type="button" class="to" data-go="calc">내 이익 전망으로 주가 계산하기</button></section>
     <section class="s bare full" id="today-num"><header><h2>분야별 대표 숫자</h2></header><div class="tiles" data-v="tiles"></div></section>
     <section class="s" id="today-next"><header><h2>다음 일정</h2></header><div data-v="next3"></div></section>
     <section class="s" id="today-news"><header><h2>주요 뉴스</h2></header><div data-v="newstop"></div></section>
@@ -277,7 +277,7 @@
 <p class="d">정해 둔 규칙에 맞으면 켜집니다. 사이클의 위치를 정리하는 도구이며, 고점과 저점의 시점을 정확히 알려 주지는 않습니다.</p><div data-v="rules"></div>
 </section>
 <section class="dt" id="cycle-past" data-in="cycle" data-h="과거 사이클과 비교">
-<p class="d" data-t="past"></p><div aria-label="회사" class="seg" data-co="peak" role="group"></div><div class="stackv"><div><p class="unit">주가 고점을 100으로 놓은 지수</p><div data-v="peakchart"></div></div><div data-v="peaktable"></div></div>
+<p class="d" data-t="past"></p><div aria-label="회사" class="seg" data-co="peak" role="group"></div><div class="stackv"><div><p class="unit">월말 종가의 고점을 100으로 놓은 지수</p><div data-v="peakchart"></div></div><div data-v="peaktable"></div></div>
 </section>
 <section class="dt" id="cycle-lead" data-in="cycle" data-h="먼저 움직인 지표">
 <p class="d" data-t="lead1"></p><div data-v="lead"></div><p class="note">6개월 뒤 주가 변화율은 지표가 지금과 같은 3분의 1 구간에 있었던 달의 중앙값입니다. 독립된 사이클은 네다섯 번뿐이므로 확률이 아니라 과거의 경향으로 보셔야 합니다.</p>
@@ -401,7 +401,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
-<script src="app.js?v=c4090cae"></script>
-<script src="views.js?v=5727bf7b"></script>
+<script src="app.js?v=72e29696"></script>
+<script src="views.js?v=3314638a"></script>
 </body>
 </html>

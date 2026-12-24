@@ -152,7 +152,7 @@ footer{padding:28px 20px 34px;font-size:13px;line-height:1.75;color:var(--sub)}f
 .cx-end{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cx-end .more{margin:0;background:var(--paper)}.addr{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:inherit;font:inherit;font-size:14px}
 /* 자료 화면에서 계산으로 가는 줄. 계산은 모두 같은 노란색을 쓴다 */
 .use{padding:15px var(--pad) 7px;background:light-dark(#fbe7b4,#4a3c16)}.use h2{font-size:14px;font-weight:650;letter-spacing:-.014em;color:light-dark(#5c4d1f,#d9c98f)}.ur{display:flex;width:100%;min-height:46px;align-items:center;gap:12px;padding:5px 0;text-align:left;font-size:16px;line-height:1.45}.ur+.ur{border-top:1px solid light-dark(#ecd395,#5f4e20)}.ur span{flex:1;text-wrap:pretty}.ur b{font-weight:710;text-align:right}.ur .chev{border-color:currentColor;transform:rotate(-45deg);margin-right:4px}.ur:active{opacity:.6}
-.hc{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--sub);text-wrap:pretty}.hc+.to{margin-top:10px}
+.hc{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--sub);text-wrap:pretty}.hc+.to{margin-top:10px}.hi{margin-top:8px;font-size:13.5px}.hi+.hc{margin-top:8px;color:var(--ink)}
 
 /* 목록: 좁은 화면에서 표를 대신한다 */
 .rl>li{border-top:1px solid var(--hair)}.rl>li:first-child,.rl>.rg+li{border-top:0}.rg{padding:20px 0 4px;font-size:15px;font-weight:700;color:var(--head)}.rl>.rg:first-child{padding-top:0}

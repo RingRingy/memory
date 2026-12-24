@@ -35,6 +35,9 @@ const grid4 = (box, name, key, head, K, cell, label, cur) => {
   box.replaceChildren(wide ? '' : chooser(box, name, '회사', [['sec', A], ['hyn', B]], key), wide ? E('div', 'g2', t('sec'), t('hyn')) : t(pick[key]));
 };
 const hun = (v) => Math.round(v / 100) * 100, payYears = () => { const x = window.MMval.all('sec'), v = window.MMval.path(x).filter((y) => y.year > x.r.year); return [v[0].year, last(v).year]; }, span2 = (a, z) => (a === z ? `${a}년` : `${a}~${z}년`);
+// 장중 사상 최고가. 저장된 자료에는 월말 종가만 있어 보도로 확인한 값을 적어 둔다. 그보다 높은 종가가 나오면 그 종가를 쓴다
+const HIGH = {sec: [374500, '2026-06-19'], hyn: [2987000, '2026-06-25'], url: 'https://www.segye.com/newsView/20261221500566'};
+const highOf = (co) => D('closes').reduce((a, r) => (r[co] > a[0] ? [r[co], r.date, 1] : a), HIGH[co]);
 // 서버용 64GB 모듈(RDIMM)의 가격. [표시할 값, 설명, 매체, 주소, 최솟값, 최댓값]
 const G64 = [
   {id: '2025-09', t: '2025년 9월', c: ['272', '중순', '서울경제', 'https://www.sedaily.com/article/20091807']},
@@ -50,7 +53,7 @@ const V = {
   // ----- 요약 -----
   stocks(box) {
     const m = D('monthly').filter((r) => r.sec && r.hyn).slice(-12);
-    box.replaceChildren(...COS.map(([co, nm, c]) => { const r = one('stock_now', (x) => x.name === nm), still = box.dataset.still, e = E(still ? 'div' : 'button', {type: still ? null : 'button', class: 'row stk'}, E('i', {class: `av ${c}`, 'aria-hidden': 'true'}, co === 'sec' ? '삼성' : 'SK'), E('span', 'l', b(nm), sm(`고점보다 ${s(r.from_peak, 0)}%`)), spark(m.map((x) => x[co]), c === 'a' ? C.a : C.b), E('span', 'r', b(won(r.price)), E('small', r.chg > 0 ? 'up' : r.chg < 0 ? 'dn' : '', `${s(r.chg)}%`))); if (!still) e.addEventListener('click', () => go('stock')); return e; }));
+    box.replaceChildren(...COS.map(([co, nm, c]) => { const r = one('stock_now', (x) => x.name === nm), still = box.dataset.still, e = E(still ? 'div' : 'button', {type: still ? null : 'button', class: 'row stk'}, E('i', {class: `av ${c}`, 'aria-hidden': 'true'}, co === 'sec' ? '삼성' : 'SK'), E('span', 'l', b(nm), sm(`최고가보다 ${s((r.price / highOf(co)[0] - 1) * 100, 0)}%`)), spark(m.map((x) => x[co]), c === 'a' ? C.a : C.b), E('span', 'r', b(won(r.price)), E('small', r.chg > 0 ? 'up' : r.chg < 0 ? 'dn' : '', `${s(r.chg)}%`))); if (!still) e.addEventListener('click', () => go('stock')); return e; }));
   },
   gapline(box) {
     const v = window.PAGE.gapdata(), x9 = last(v.px).x, l9 = last(v.op); if (l9 && l9.x < x9) v.op.push({...l9, x: x9});
@@ -415,7 +418,7 @@ const ANS = {
   'payout-peer': () => { const v = D('paypeer').filter((r) => /100%/.test(r.policy)).map((r) => r.name); return v.length ? `${v.map((x, i) => (i < v.length - 1 ? josa(x, '과', '와') : josa(x, '은', '는'))).join(' ')} 투자하고 남은 초과 현금을 모두 돌려주겠다고 밝혔습니다` : '메모리 회사마다 환원하는 기준이 다릅니다'; },
   'stock-after': () => { const [a, c] = ['sec', 'hyn'].map((k) => window.MMval.now(k)); return `과거 평균 요구수익률로는 ${a.from}년부터 해마다 ${A} ${n(a.ni, 0)}조 원, ${B} ${n(c.ni, 0)}조 원의 순이익이 필요합니다`; },
   'stock-agency': () => { const v = D('agency_view'), r = v[v.length - 1]; return `${one('agency').source}의 ${r.name} 시나리오에서 ${r.co === 'sec' ? A : B}의 ${r.now}년 영업이익은 ${n(r.op_now)}조 원입니다`; },
-  'cycle-past': () => { const a = one('peak_now', (r) => r.co === 'sec'), c = one('peak_now', (r) => r.co === 'hyn'); return `주가 하락률은 ${A} ${n(-a.now, 0)}%, ${B} ${n(-c.now, 0)}%이고, 과거에 가장 컸을 때는 ${n(-a.past, 0)}%와 ${n(-c.past, 0)}%였습니다`; },
+  'cycle-past': () => { const a = one('peak_now', (r) => r.co === 'sec'), c = one('peak_now', (r) => r.co === 'hyn'); return `월말 종가로 비교한 주가 하락률은 ${A} ${n(-a.now, 0)}%, ${B} ${n(-c.now, 0)}%이고, 과거에 가장 컸을 때는 ${n(-a.past, 0)}%와 ${n(-c.past, 0)}%였습니다`; },
   'cycle-map': () => '2018년, 2021년, 2024년에도 주가가 D램 가격보다 먼저 내렸습니다',
   'cycle-lead': () => { const r = one('lead', (x) => x.key === 'val_yoy'); return r.lag > 0 ? `주가가 반도체 수출 증가율보다 ${r.lag}개월 먼저 움직였습니다` : `반도체 수출 증가율이 주가보다 ${-r.lag}개월 먼저 움직였습니다`; },
   'cycle-implied': () => { const e = one('exp_gap'); return `과거 관계에 지금 주가를 넣으면 ${ym(e.month)} 수출은 1년 전보다 ${n(Math.abs(e.implied), 0)}% ${e.implied < 0 ? '줄어드는' : '늘어나는'} 셈입니다`; },
@@ -568,6 +571,7 @@ Object.assign(T, {
   how4: () => '2028년까지 받는 배당과 자사주 소각, 2028년 말에 쌓인 현금, 2029년부터 해마다 남는 이익을 각각 요구수익률로 할인해 더합니다. 요구수익률은 주주가 바라는 연 수익률이며, 처음 값은 회사마다 다른 과거 평균입니다.',
   how5: () => { const m = later2(); return `2029년에 가격이 고른 수준으로 한 번에 바뀐다고 봅니다. 기준 가정에서 분기마다 17%씩 나누어 내린다면 계산한 주가는 ${m.slow}% 높아집니다. 가격이 내려도 생산을 줄이지 않는다고 보았으며, 판매량이 20% 줄면 계산한 주가는 ${m.less}% 낮아집니다. 물가 상승에 따른 이익 증가도 넣지 않았습니다.`; },
   cxneed: () => { if (now().cons) return ''; const r = compute(), y = '2027'; return `${y}년 컨센서스를 이루려면 그해 D램 평균 가격이 ${r.sec.qs.filter((x) => x.quarter.startsWith('2026')).length ? '2026년 4분기' : '직전 분기'}보다 ${A} ${s(need('sec'), 0)}%, ${B} ${s(need('hyn'), 0)}%여야 합니다. 지금 가정에서는 ${s(r.sec.avg, 0)}%입니다.`; },
+  pxhigh: () => { const v = COS.map(([co, nm]) => { const h = highOf(co); return `${nm} ${won(h[0])}(${md(h[1])}${h[2] ? ' 종가' : ''})`; }); return [link('사상 최고가', HIGH.url), `는 장중 기준으로 ${v.join(', ')}입니다.`]; },
   homecalc: () => { const {r} = cur2(), [a, c] = [r.sec.inside, r.hyn.inside], lone = r.sec.bare || r.hyn.bare, nm = mine() ? '내 가정' : {crash: '급락 가정', bear: '비관 가정', base: '기준 가정', bull: '낙관 가정', cons: '증권사 전망'}[S.from]; if (lone) return `${nm}으로 계산한 주가는 ${A} ${won(hun(r.sec.value))}, ${B} ${won(hun(r.hyn.value))}입니다.`; return Math.max(a, c) / Math.min(a, c) < 1.35 ? `${nm}으로 계산하면, 지금 주가는 2029년부터 메모리 가격이 ${nbq(like((a + c) / 2))}이라고 본 값입니다.` : `${nm}으로 계산하면, 지금 주가에 담긴 2029년 이후의 메모리 가격은 ${A}가 ${nbq(like(a))}, ${B}가 ${nbq(like(c))}입니다.`; },
 });
 Object.assign(V, {
