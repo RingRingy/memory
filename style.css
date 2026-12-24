@@ -146,10 +146,6 @@ footer{padding:28px 20px 34px;font-size:13px;line-height:1.75;color:var(--sub)}f
 .sig li{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid var(--hair)}.sig li:first-child{border-top:0}.sig li>div{flex:1}.sig li b{font-weight:640}.sig .gt2{margin:14px 0 0;font-size:13.5px;color:var(--sub)}.sig h3{font-size:17px}
 .pill{display:inline-block;flex:none;font-size:13px;font-weight:640;line-height:1.4;border-radius:7px;padding:3px 9px 4px;color:var(--sub);background:var(--wash)}.pill.on{color:light-dark(#3a2a02,#ffe9b0);background:var(--now)}
 .brief>div{padding:14px 0}.brief>div+div{border-top:1px solid var(--hair)}.brief h3{font-size:15px;color:var(--head)}.brief li{position:relative;margin-top:8px;padding-left:14px;font-size:16px;line-height:1.68}.brief li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--c4)}
-/* 가격이 움직이는 순서 */
-.steps li{position:relative;padding:0 0 22px 28px}.steps li:last-child{padding-bottom:2px}.steps li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--a)}.steps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:24px;bottom:1px;width:2px;background:var(--c5)}.steps h3{font-size:15px;color:var(--sub);font-weight:560}.steps .row{padding:3px 0}.steps .l>b{font-size:16.5px}.steps .r>b{font-size:20px}
-.two2 .aux{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:4px;padding:7px 12px 8px;border-radius:9px;background:var(--wash);font-size:14px;line-height:1.5;color:var(--sub)}
-
 /* 막대로 견주기 */
 .bar{display:grid;grid-template-columns:var(--bl,110px) minmax(0,1fr) var(--br,64px);gap:0 12px;align-items:center;padding:calc(6px + var(--air,0px)) 0;font-size:15px;line-height:1.4}.bar>span:last-child{text-align:right;white-space:nowrap;font-weight:650}.bar>span:last-child small{font-weight:400}
 .bar u{display:block;height:16px;border-radius:0 5px 5px 0;background:var(--a);text-decoration:none;transition:width .25s ease-out}

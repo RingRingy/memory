@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=e44b4e87">
+<link rel="stylesheet" href="style.css?v=260e4e9b">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -121,7 +121,7 @@
   <section class="board"><div class="bh"><h1 data-t="price"></h1></div><div class="bg"><div data-v="pxboard"></div><p class="cap" data-t="pxcap"></p></div></section>
   <div class="bento">
     <section class="s" id="price-server"><header><h2 data-t="rdimmh"></h2><p class="unit" data-t="rdimmcap"></p></header><div data-v="rdimm"></div><details class="src"><summary>서버용 제품을 먼저 보는 이유와 출처</summary><p data-t="serversay"></p><p data-t="rdimmnote"></p></details></section>
-    <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><button type="button" class="to" data-open="price-dirs">삼성전자 공급가까지 표로 보기</button><details class="src"><summary>출처와 주의할 점</summary><p data-t="dirnote"></p></details></section>
+    <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
     <section class="s" id="price-spot"><header><h2 data-t="conspx"></h2><p class="unit" data-t="conscap"></p></header><div data-v="conspx"></div><details class="src"><summary>의미와 출처</summary><p data-t="consay"></p><p data-t="consnote2"></p></details></section>
     <section class="s" id="price-next"><header><h2 data-t="fcnow"></h2><p class="unit" data-t="fccap"></p></header><div data-v="fcnow"></div></section>
     <section class="ask full" data-v="ask" data-q="spot"></section>
@@ -230,7 +230,7 @@
 <p class="d">발표 전에 적어 둔 숫자를 실제 실적과 비교해 채점합니다. 기록은 2026년 12월 22일에 시작했습니다.</p><div data-v="track"></div>
 </section>
 <section class="dt" id="stock-imp" data-in="stock" data-h="주가에 담긴 이익과 증권사 전망" data-x="1">
-<p class="d" data-t="impl"></p><p class="unit">2027년 영업이익, 단위: 조 원</p><div data-v="strip"></div><p class="note">점 하나가 증권사 한 곳의 전망입니다. 과거 평균 PER은 하나증권이 밝힌 2010년 이후 12개월 선행 기준(삼성전자 약 8배, SK하이닉스 약 6배)을 썼습니다.</p>
+<p class="unit">2027년 영업이익, 단위: 조 원</p><div data-v="strip"></div><p class="note">점 하나가 증권사 한 곳의 전망입니다. 과거 평균 PER은 하나증권이 밝힌 2010년 이후 12개월 선행 기준(삼성전자 약 8배, SK하이닉스 약 6배)을 썼습니다.</p>
 </section>
 <section class="dt" id="stock-after" data-in="stock" data-h="주가에 담긴 컨센서스 이후의 이익" data-x="1">
 <p class="d" data-t="after"></p><div data-v="after"></div><p class="note" data-t="afternote"></p>
@@ -242,7 +242,7 @@
 <p class="d" data-t="agencysay"></p><div data-v="agency"></div><p class="note" data-t="agencynote"></p>
 </section>
 <section class="dt stackv" id="stock-tab" data-in="stock" data-h="PER과 PBR 자세히 보기">
-<div class=""><h3 class="big3">기간별</h3>
+<div class=""><h3 class="big3">주당 이익과 배당</h3>
 <div data-v="valuation"></div></div><div class=""><h3 class="big3">시나리오별</h3>
 <p class="d">현재 주가를 실적 계산기의 비관, 기준, 낙관 이익으로 나눈 값입니다.</p><div data-v="scenario"></div></div><div class="stackv"><h3 class="big3">월별 PBR</h3>
 <div><p class="d" data-t="pbr"></p><p class="unit">단위: 배</p><div data-v="pbr"></div></div><div data-v="pbrtable"></div></div>
@@ -301,13 +301,6 @@
 <section class="dt" id="price-gap" data-in="price" data-h="64GB 서버용 D램의 현물가와 계약가">
 <p class="d" data-t="mod64say"></p><div data-v="mod64"></div><p class="note" data-t="mod64note"></p><details class="sub"><summary>계산 방법과 출처</summary><div data-v="mod64src"></div></details>
 </section>
-<section class="dt stackv" id="price-flow" data-in="price" data-h="가격이 움직이는 순서와 주의할 점">
-<div class=""><h3 class="big3">움직이는 순서</h3>
-<p class="d">유통 시장의 현물가가 먼저 바뀌고, 대형 고객과의 계약가와 수출 단가가 뒤따른 다음 실적에 반영됩니다.</p><div data-v="steps"></div></div><div class="prose"><h3 class="big3">볼 때 주의할 점</h3>
-<div><h3>현물가가 내려도 실적이 바로 줄지는 않습니다</h3><p data-t="readlta"></p></div>
-<div><h3>16Gb와 16GB는 다른 제품입니다</h3><p>16Gb(기가비트)는 칩의 용량이고, 16GB(기가바이트)는 모듈의 용량입니다. 시세표에 나오는 16GB 모듈은 PC용이고, 서버용은 32GB와 64GB를 봅니다.</p></div>
-<div><h3>이익 규모는 실적 화면에서 확인합니다</h3><p>이 화면은 가격의 방향을 보는 용도입니다. 이익 규모는 출하와 환율까지 계산하는 실적 화면에 있습니다.</p></div></div>
-</section>
 <section class="dt" id="price-peak" data-in="price" data-h="과거 고점의 시기 비교">
 <p class="d" data-t="peaksay"></p><p class="unit">한국은행 수출물가지수, 달러 기준, 2020년 = 100</p><div data-v="pxline"></div><div class="gap20" data-v="pxpeak"></div><p class="note" data-t="peaknote"></p>
 </section>
@@ -315,14 +308,18 @@
 <p class="d" data-t="omdia"></p><div class="g2"><div><h3 class="cap">평균 가격(1Gb당 달러)</h3><div data-k="asp" data-v="omdia"></div></div><div><h3 class="cap">시장 매출(억 달러)</h3><div data-k="rev" data-v="omdia"></div></div></div><p class="note" data-t="omdianote"></p>
 </section>
 <section class="dt stackv" id="price-ladder" data-in="price" data-h="품목별 가격 변화">
-<div class=""><h3 class="big3">품목별</h3>
+<p class="d">유통 시장의 현물가가 먼저 바뀌고, 대형 고객과의 계약가와 수출 단가가 뒤따른 다음 실적에 반영됩니다. 아래에도 이 순서로 적었습니다.</p><div class=""><h3 class="big3">품목별</h3>
 <div data-v="ladder"></div></div><div class=""><h3 class="big3">월별 계약가 상승률</h3>
 <p class="d">전월보다 얼마나 올랐는지 보여 줍니다. 두 제품 모두 구형이어서 방향만 참고합니다.</p><div class="g2"><div><h3 class="cap">D램 DDR4 8Gb(%)</h3><div data-k="ddr4" data-v="mom"></div></div><div><h3 class="cap">낸드 128Gb(%)</h3><div data-k="nand" data-v="mom"></div></div></div></div>
 </section>
 <section class="dt" id="price-nanya" data-in="price" data-h="난야 월매출">
 <p class="d" data-t="nanya"></p><p class="unit">단위: 억 대만달러</p><div data-v="nanya"></div>
 </section>
-<section class="dt" id="export-tab" data-in="export" data-h="품목별 금액과 단가, 물량">
+<section class="dt prose" id="price-read" data-in="price" data-h="가격을 볼 때 주의할 점">
+<div><h3>현물가가 내려도 실적이 바로 줄지는 않습니다</h3><p data-t="readlta"></p></div>
+<div><h3>16Gb와 16GB는 다른 제품입니다</h3><p>16Gb(기가비트)는 칩의 용량이고, 16GB(기가바이트)는 모듈의 용량입니다. 시세표에 나오는 16GB 모듈은 PC용이고, 서버용은 32GB와 64GB를 봅니다.</p></div>
+</section>
+<section class="dt" id="export-tab" data-in="export" data-h="품목별 단가와 물량">
 <p class="d" data-t="itemwhen"></p><div data-v="itemtable"></div><p class="note">HBM·복합칩은 관세청 분류의 복합구조칩으로, HBM과 모바일용 복합칩이 함께 들어 있습니다. 단가는 1kg당 수출액이고 물량은 중량입니다.</p>
 </section>
 <section class="dt" id="export-site" data-in="export" data-h="사업장 지역별 수출">
@@ -352,8 +349,8 @@
 <section class="dt stackv" id="demand-set" data-in="supply" data-h="완제품 업체의 부담">
 <div><p class="d">완제품 원가에서 메모리가 차지하는 비중입니다. 비중이 커질수록 용량이나 출하를 줄일 가능성이 높아집니다.</p><div data-v="bom"></div></div><div data-v="demand"></div>
 </section>
-<section class="dt" id="hbm-econ" data-in="hbm" data-h="범용 D램과 수익성 비교">
-<p class="d" data-t="econsay"></p><p class="unit">같은 웨이퍼에서 나오는 매출, 범용 D램 1Gb 환산(달러)</p><div data-v="wafer"></div><p class="note" data-t="wafer"></p>
+<section class="dt" id="hbm-econ" data-in="hbm" data-h="범용 D램과 수익성이 같아지는 가격">
+<p class="d" data-t="wafer"></p><p class="unit">같은 웨이퍼에서 나오는 매출, 범용 D램 1Gb 환산(달러)</p><div data-v="wafer"></div><p class="note" data-t="waferby"></p>
 </section>
 <section class="dt" id="hbm-cap" data-in="hbm" data-h="생산능력">
 <p class="d" data-t="cap"></p><div data-p="HBM" data-v="caps"></div><p class="note">한 달에 투입할 수 있는 300mm 웨이퍼의 수입니다. 삼성전자와 SK하이닉스는 D램을 연결하는 구멍을 뚫는 공정(TSV) 기준이고, 마이크론과 CXMT는 웨이퍼 투입량 기준입니다.</p>
@@ -375,9 +372,6 @@
 </section>
 <section class="dt" id="share-watch" data-in="share" data-h="점유율에 영향을 주는 변수">
 <p class="d">유리와 불리는 삼성전자와 SK하이닉스의 점유율 기준입니다.</p><div data-v="sharewatch"></div>
-</section>
-<section class="dt" id="fab-tab" data-in="fab" data-h="공장별 표로 보기" data-wide="1">
-<div data-v="fabtab"></div>
 </section>
 <section class="dt" id="fab-now" data-in="fab" data-h="업체별 월 생산능력">
 <div data-p="D램,낸드" data-v="caps"></div><p class="note">300mm 웨이퍼 기준입니다. HBM 생산능력은 HBM 화면에 있습니다.</p>
@@ -413,7 +407,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e300dc98"></script>
-<script src="app.js?v=e3386b77"></script>
-<script src="views.js?v=24667dfe"></script>
+<script src="app.js?v=e6eb3631"></script>
+<script src="views.js?v=5f09a1e7"></script>
 </body>
 </html>

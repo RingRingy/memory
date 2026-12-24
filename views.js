@@ -67,17 +67,17 @@ const V = {
   // 계산기의 결론: 2027년 영업이익과 컨센서스의 차이
   // 연도별 실적과 컨센서스
   annual(box) {
-    const slim = box.clientWidth < 860, yr = D('status')[0].at.slice(0, 4), d1 = (v) => n(v, Math.abs(v) < 100 ? 1 : 0), per = (r) => (r.loss ? '적자' : n(r.per));
+    const slim = box.clientWidth < 860, per = (r) => (r.loss ? '적자' : n(r.per));
     const make = (co) => {
-      const v = yearly(co), g = E('div', ''), f = (r) => (slim ? [`${r.year}년`, n(r.rev, 0), n(r.op), n(r.ni), per(r), n(r.roe, 0)] : [`${r.year}년`, n(r.rev, 0), n(r.op), n((r.op / r.rev) * 100, 0), n(r.ni), n(r.eps, 0), per(r), n(r.pbr, 2), n(r.roe, 0)]);
+      const v = yearly(co), f = (r) => (slim ? [`${r.year}년`, n(r.rev, 0), n(r.op), n(r.ni), per(r), n(r.roe, 0)] : [`${r.year}년`, n(r.rev, 0), n(r.op), n((r.op / r.rev) * 100, 0), n(r.ni), n(r.eps, 0), per(r), n(r.pbr, 2), n(r.roe, 0)]);
       const H = slim ? ['매출', '영업이익', '순이익', 'PER', 'ROE'] : ['매출', '영업이익', '이익률', '순이익', '주당순이익', 'PER', 'PBR', 'ROE'], R0 = v.filter((r) => r.real), R1 = v.filter((r) => !r.real);
       const t = table([['연도'], ...H.map((x) => [x, R])], [{c: 'grp', k: ['발표된 실적(연말 주가 기준)']}, ...R0.map(f), {c: 'grp', k: ['컨센서스(현재 주가 기준)']}, ...R1.map(f)], {tight: true});
-      return [E('div', '', slim ? '' : E('h3', 'cap', coName(co)), E('p', 'unit', '영업이익, 단위: 조 원. 빗금은 컨센서스입니다.'), g, E('p', 'unit gap20', `매출, 영업이익, 순이익은 조 원, ${slim ? '' : '주당순이익은 원, '}PER${slim ? '은' : '과 PBR은'} 배, ${slim ? '' : '이익률과 '}ROE는 %입니다.`), t), () => cols(g, {h: 214, max: 46, noax: true, lab: 'all', c: [co === 'sec' ? C.a : C.b], fl: d1, label: `${co === 'sec' ? A : B} 연도별 영업이익`, rows: v.map((r) => ({x: `${r.year}`, v: [r.op], g: !r.real, now: `${r.year}` === yr, t: `${r.year}년 ${r.real ? '실적' : '컨센서스'}`, tip: [['영업이익', jo(r.op)], ['매출', jo(r.rev)], ['순이익', jo(r.ni)]]}))})];
+      return E('div', '', slim ? '' : E('h3', 'cap', coName(co)), E('p', 'unit', `매출, 영업이익, 순이익은 조 원, ${slim ? '' : '주당순이익은 원, '}PER${slim ? '은' : '과 PBR은'} 배, ${slim ? '' : '이익률과 '}ROE는 %입니다.`), t);
     };
     const L = (slim ? [pick.yco] : ['sec', 'hyn']).map(make), nv = (c, t) => link(t, `https://stock.naver.com/domestic/stock/${c}/info/consensus`);
-    box.replaceChildren(slim ? chooser(box, 'annual', '회사', [['sec', A], ['hyn', B]], 'yco') : '', E('div', slim ? '' : 'g2', L.map((x) => x[0])),
+    box.replaceChildren(slim ? chooser(box, 'annual', '회사', [['sec', A], ['hyn', B]], 'yco') : '', E('div', slim ? '' : 'g2', L),
       E('p', 'note', '발표된 실적은 ', link('삼성전자', 'https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter04_soi.pdf'), '와 ', link('SK하이닉스', 'https://news.skhynix.co.kr/presscenter/business-results-2024'), '의 공시입니다. 컨센서스의 매출과 영업이익은 언론에 보도된 에프앤가이드 집계이며, 순이익과 PER, ROE는 그 값으로 직접 계산했습니다. 매출 컨센서스가 보도되지 않은 해는 비워 두었습니다.'),
-      E('p', 'note', '네이버증권의 종목분석과 리서치에서 더 많은 항목과 증권사 보고서를 볼 수 있습니다: ', nv('005930', A), ', ', nv('000660', B), '.')); L.forEach((x) => x[1]());
+      E('p', 'note', '네이버증권의 종목분석과 리서치에서 더 많은 항목과 증권사 보고서를 볼 수 있습니다: ', nv('005930', A), ', ', nv('000660', B), '.'));
   },
   // 컨센서스가 끝난 뒤의 이익: 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 거꾸로 구한다
   after(box) {
@@ -127,12 +127,10 @@ const V = {
 
   // ----- 주가 -----
   mkt(box) { const k = one('mkt'), v = [[A, k.sec, C.a], [B, k.hyn, C.b], ['코스피 지수', k.kospi, C.c3], ['두 회사를 뺀 코스피 시가총액', k.ex, C.c3]], mx = Math.max(...v.map((r) => Math.abs(r[1]))); box.replaceChildren(E('h3', 'cap', `${ym(k.base)} 말부터 ${md(k.asof)}까지의 변화율`), bars(v.map(([t, x, c]) => ({name: t, w: (Math.abs(x) / mx) * 100, c, val: P(x, 0)})), {bl: box.clientWidth < 560 ? '112px' : '220px', br: '52px'}), E('p', 'note', `코스피 시가총액에서 두 회사가 차지하는 비중은 같은 기간 ${n(k.w0, 0)}%에서 ${n(k.w1, 0)}%로 ${k.w1 < k.w0 ? '낮아졌습니다' : '높아졌습니다'}.`)); },
-  // 좁은 화면에서는 기간을 고르고 두 회사를 같은 줄에 놓는다. 넓은 화면에서는 두 표의 줄을 맞춘다
+  // 본문의 표에 없는 주당 이익과 순자산, 배당수익률
   valuation(box) {
-    const v = D('valuation'), pd = [...new Set(v.map((r) => r.period))], avg = Object.fromEntries(D('valbase').map((r) => [r.id, r.per_avg])), pn = (p) => (/^\d{4}$/.test(p) ? `${p}년` : '최근 1년'), w = box.clientWidth, K = [['PER', '배', (r) => n(r.per), (co) => n(avg[co], 1)], ['PBR', '배', (r) => n(r.pbr, 2), (co) => n(one('pbr_stat', (r) => r.co === co).mean, 2)], ['ROE', '%', (r) => n(r.roe, 0), (co) => n(one('roe_avg', (r) => r.co === co).mean, 0)], ['주당순이익', '원', (r) => n(r.eps, 0)], ['주당순자산', '원', (r) => n(r.bps, 0)], ['배당수익률', '%', (r) => (num(r.dy) ? n(r.dy) : '–')]];
-    if (w >= 860) { box.replaceChildren(E('div', 'g2 val', COS.map(([co]) => { const g = pd.map((p) => v.find((r) => r.co === co && r.period === p)); return E('div', '', E('h3', 'cap', coName(co)), table([['현재 주가 기준'], ...pd.map((p) => [pn(p), 'r']), ['과거 평균', 'r']], K.map(([t, u, f, a]) => [un(t, u), ...g.map((r) => (r ? f(r) : '–')), a ? a(co) : '–']), {tight: true, w: [23, 15.4, 15.4, 15.4, 18.4, 12.4]})); }))); return; }
-    if (!pd.includes(pick.val)) pick.val = pd[0]; const g = COS.map(([co]) => v.find((r) => r.co === co && r.period === pick.val));
-    box.replaceChildren(chooser(box, 'valuation', '기간', pd.map((p) => [p, pn(p)]), 'val'), table([['현재 주가 기준'], [A, 'r'], [B, 'r']], K.map(([t, u, f, a]) => [un(t, u), ...g.map((r, i) => [r ? f(r) : '–', a ? sm(`과거 평균 ${a(COS[i][0])}`) : ''])]), {cls: 'vt', w: [32, 34, 34]}));
+    const v = D('valuation'), pd = [...new Set(v.map((r) => r.period))], K = [['주당순이익', '원', (r) => n(r.eps, 0)], ['주당순자산', '원', (r) => n(r.bps, 0)], ['배당수익률', '%', (r) => (num(r.dy) ? n(r.dy) : '–')]]; if (!pd.includes(pick.val)) pick.val = pd[0]; const g = COS.map(([co]) => v.find((r) => r.co === co && r.period === pick.val));
+    box.replaceChildren(chooser(box, 'valuation', '기간', pd.map((p) => [p, /^\d{4}$/.test(p) ? `${p}년` : '최근 1년']), 'val'), table([[''], [A, 'r'], [B, 'r']], K.map(([t, u, f]) => [un(t, u), ...g.map((r) => (r ? f(r) : '–'))]), {cls: 'vt', w: [32, 34, 34]}));
   },
   returns(box) {
     const rg = (a, c) => (a === c ? `약 ${n(a, a % 1 ? 1 : 0)}` : `${n(a, 0)}~${n(c, 0)}`), L = pair([['2026년 몫의 남은 금액', (r) => [`${rg(r.left_lo, r.left_hi)}조 원`, sm(`시가총액의 ${r.left_lo === r.left_hi ? `약 ${n(r.left_lo_pct)}` : `${n(r.left_lo_pct)}~${n(r.left_hi_pct)}`}%`)]], ['2026년 환원 규모', (r) => [`${rg(r.lo, r.hi)}조 원`, sm(`시가총액의 ${rg(r.total_lo, r.total_hi)}%`)]], ['집행했거나 확정한 금액', (r) => `${n(r.done, r.done % 1 ? 1 : 0)}조 원`], ['2026년 주당배당금 컨센서스', (r) => [won(r.dps), sm(`배당수익률 ${n(r.dy)}%`)]], ['결산배당', (r) => [won(r.dps_last), sm(`기준일 ${r.record}`)]], ['환원 정책', (r) => r.policy, null, 'txt'], ['다음에 확인할 점', (r) => r.next, null, 'txt'], ['확인한 기사', (r) => link(`${md(r.asof)} 기사`, r.url), null, 'txt']], 'return_view');
@@ -164,9 +162,9 @@ const V = {
   livepay(box) { const r = payCalc(), gap = (r.value / r.x.q.price - 1) * 100; box.replaceChildren(E('span', '', '계산한', E('br'), '주당 가치'), E('span', '', pick.payco === 'sec' ? A : B, b(won(Math.round(r.value / 100) * 100))), E('span', '', '지금 주가와 비교', b(Math.abs(gap) < .05 ? '같음' : P(gap)))); },
   // 번 현금의 사용처: 설비투자 비율의 변화, 다음 해의 쓰임새
   paycash(box) {
-    const f = one('fund_now'), wide = box.clientWidth >= 760, v = ['sec', 'hyn'].map((k) => ({...one('paycash', (r) => r.co === k), r: one('returns', (r) => r.id === k)})), T3 = [['설비투자', 'capex', 'var(--c3)'], ['주주환원', 'back', ''], ['남는 현금', 'rest', 'lt']], {r} = v[0], pc = (x) => (x.capex / x.ocf) * 100, mx = Math.max(...v.flatMap((x) => [...x.r.cx.map((y) => y[1]), pc(x)]));
+    const wide = box.clientWidth >= 760, v = ['sec', 'hyn'].map((k) => ({...one('paycash', (r) => r.co === k), r: one('returns', (r) => r.id === k)})), T3 = [['설비투자', 'capex', 'var(--c3)'], ['주주환원', 'back', ''], ['남는 현금', 'rest', 'lt']], {r} = v[0], pc = (x) => (x.capex / x.ocf) * 100, mx = Math.max(...v.flatMap((x) => [...x.r.cx.map((y) => y[1]), pc(x)]));
     box.replaceChildren(E('p', 'unit', '영업으로 번 현금 가운데 설비투자에 쓴 비율. 빗금은 전망입니다.'), E('div', wide ? 'g2' : 'stackv', v.map((x) => hbars(x.co, '', [...x.r.cx.map(([t, y]) => ({name: t, w: (y / mx) * 100, val: `${n(y)}%`})), {name: `${x.year}년`, w: (pc(x) / mx) * 100, val: `${n(pc(x))}%`, k: 'fc'}], {bl: '118px', br: '60px'}))), E('h3', 'cap gap28', `${v[0].year}년에 버는 현금을 쓰는 곳(전망)`), E('div', wide ? 'g2' : 'stackv', v.map((x) => hbars(x.co, `영업으로 버는 현금 ${n(x.ocf, 0)}조 원`, T3.map(([t, k, c]) => ({name: t, w: (x[k] / x.ocf) * 100, c: c.startsWith('var') ? c : null, lt: c === 'lt', val: [`${n((x[k] / x.ocf) * 100, 0)}%`, sm(`${n(x[k], 0)}조 원`)]})), {bl: '84px', br: '80px'}))),
-      E('p', 'note', `미국 빅테크 ${f.n}곳은 ${f.period}에 번 현금의 ${n(f.ratio, 0)}%를 설비에 썼습니다. 이 투자가 메모리 회사의 매출이 되고, 메모리 회사는 번 현금의 일부만 설비에 쓰기 때문에 남는 돈이 큽니다. 환원 비율이 ${T.ratio2()}이면 설비투자가 10조 원 늘 때 환원은 ${n(r.ratio / 10, 0)}조 원 줄어듭니다. 설비투자 전망은 ${r.capex_by}, 잉여현금흐름 전망은 `, link(r.fcf_by, r.fcf_url), `, 지난 비율은 `, link(r.cx_by, r.cx_url), ' 기사의 값입니다.'));
+      E('p', 'note', `환원 비율이 ${T.ratio2()}이면 설비투자가 10조 원 늘 때 환원은 ${n(r.ratio / 10, 0)}조 원 줄어듭니다. 설비투자 전망은 ${r.capex_by}, 잉여현금흐름 전망은 `, link(r.fcf_by, r.fcf_url), `, 지난 비율은 `, link(r.cx_by, r.cx_url), ' 기사의 값입니다.'));
   },
   // 자사주: 같은 금액으로 없앨 수 있는 주식은 주가에 따라 달라진다
   paybuy(box) {
@@ -188,11 +186,6 @@ const V = {
     box.replaceChildren(...rows(box, [['비교 대상'], ['지금 값'], ['과거와 비교'], ['출처', 'nw'], ...(slim ? [['종목별 값']] : [])], [[b(`${A}와 ${B}의 주가 비율`), `${n(r.ratio)}%`, `2010년 이후 하위 ${n(Math.max(1, r.pct), 0)}% 수준입니다. 비율이 12개월 평균보다 낮았던 달에도 6개월 뒤에는 중앙값으로 ${n(Math.abs(r.low6))}% 더 ${r.low6 < 0 ? '낮아졌으므로' : '높아졌으므로'}, 낮다는 이유만으로 되돌아온다고 보기는 어렵습니다.`, '종가로 계산'], [b(`${B} ADR과 국내 주가`), `ADR이 ${s(f.adr)}%`, `${md(f.adr_asof)} 종가 기준입니다. 국내 주식을 ADR로 바꾸는 물량과 절차에 제한이 있어 차이가 오래 이어지고 있습니다. 차이가 줄면 미국 투자자의 수요가 약해졌거나 전환이 늘었다는 뜻입니다.`, '종가로 계산'], ...v.filter((x) => !x.id.startsWith('per')).map((x) => [b(x.name), `${n(x.value, x.value % 1 ? 1 : 0)}${x.unit}`, x.note, src(x)]), [b('12개월 선행 PER'), slim ? `${n(Math.min(...pv))}~${n(Math.max(...pv))}배` : each, '네 종목 모두 이익이 크게 줄 것이라고 가정한 가격입니다. PER은 이익이 가장 많을 때 가장 낮게 보이므로 저평가의 근거로만 쓰기는 어렵습니다.', src(p[p.length - 1]), ...(slim ? [each] : [])]].map((k) => (slim && k.length < 5 ? [...k, '–'] : k)), {main: 1, min: 700, w: [20, 18, 49, 13]}));
   },
 
-  steps(box) {
-    const r = one('rdimm_now'), d5 = one('spot_now', (x) => x.key === 'ddr5'), g = one('gap'), m = pxLast('module'), done = D('earnings').filter((x) => x.kind === '실적').map((x) => x.quarter).sort().pop(), use = (q) => one('usefc', (x) => x.item === 'srv' && x.quarter === q), wk = (x) => `${Math.round((day(x.date) - day(x.ref_date)) / 7)}주 전보다`, now = use(M.step(done, 1)), nx = use(M.step(done, 2));
-    const L = [['현물가', ['서버용 RDIMM 32GB', `${n(r.price, 0)}달러, ${md(r.date)}`, P(r.chg4w), wk(r)], ['PC용 DDR5 16Gb', `${n(d5.price, 2)}달러`, P(d5.chg4w)]], ['계약가', now ? ['서버용 D램 전망', `${Q(now.quarter)}, ${now.org}`, useVal(now), '전 분기보다'] : null, ['PC용 DDR5 16Gb', `${n(g.contract, 2)}달러, ${+g.month.slice(5)}월`, P(g.mom)]], ['수출 단가', ['D램 모듈', `${pxMon(m)}, 관세청`, P(m.chg), '전 분기보다']], ['다음 분기 계약가 전망', nx ? ['서버용 D램', `${Q(nx.quarter)}, ${nx.org}`, useVal(nx), '전 분기보다'] : null]];
-    box.replaceChildren(E('ol', 'steps two2', L.filter(([, v]) => v).map(([t, v, x]) => E('li', '', E('h3', '', t), E('div', 'row', E('span', 'l', b(v[0]), sm(v[1])), E('span', 'r', b(v[2]), sm(v[3]))), x ? E('p', 'aux', E('span', '', x[0]), E('span', '', x[1], ' ', x[2])) : ''))));
-  },
   rdimm(box) { const v = [...D('spot')].filter((r) => r.rdimm).sort(by('date')); lines(box, {h: 240, zero: true, label: '서버용 D램 모듈 RDIMM 32GB 현물가', fy: (x) => n(x, 0), ft: (x) => `${n(x, 0)}달러`, series: [{name: 'RDIMM 32GB', c: C.g[0], dots: true, pts: pts(v, 'rdimm', (r) => mday(day(r.date)), (r) => md(r.date))}]}); },
   mod64(box) { box.replaceChildren(table([['시점'], ['현물가(달러)', 'r'], ['계약가(달러)', 'r'], ['괴리율', 'r']], [...D('mod64')].sort(by('order')).map((r) => [b(r.name), n(r.spot, 0), n(r.contract, 0), [b(`${s((r.spot / r.contract - 1) * 100, 0)}%`), r.one ? '' : sm('참고값')]]), {cls: 'm64'})); },
   mod64src(box) { const f = (id) => one('pxfact', (r) => r.id === id); box.replaceChildren(E('div', 'prose', [...D('mod64')].sort(by('order')).filter((r) => r.note).map((r) => E('p', '', r.note, ' 출처: ', ...cites(r.src), '.')), ['citi', 'sks'].map(f).filter(Boolean).map((r) => E('p', '', r.text, ' 출처: ', ...cites(r.src), '.')))); },
@@ -223,15 +216,15 @@ const V = {
     box.replaceChildren(table([['상승기'], ['낸드'], ['SSD'], ['D램']], W.map((w) => { const L = v.filter((r) => r.win === w); return [w === 3 ? [`${L[0].month.slice(0, 4)}년`, sm('이번 상승기')] : L[0].name, ...['nand_px', 'ssd_px', 'dram_px'].map((k) => f(L.find((r) => r.key === k)))]; }), {cls: 'pk', w: [31, 23, 23, 23]}));
   },
   ladder(box) {
-    const v = D('ladder'), mx = Math.max(...v.map((r) => Math.abs(r.chg))), W = {현물: '유통 시장의 현물가', 계약: '대형 고객과의 계약가', 수출: '수출 단가', 전망: '다음 분기 계약가 전망'}, sp = new Map(D('spot_now').map((r) => [r.item, Math.round((day(r.date) - day(r.ref_date)) / 7)])), slim = box.clientWidth < 640;
+    const v = D('ladder'), mx = Math.max(...v.map((r) => Math.abs(r.chg))), W = {현물: '유통 시장의 현물가', 계약: '대형 고객과의 계약가', 수출: '수출 단가'}, sp = new Map(D('spot_now').map((r) => [r.item, Math.round((day(r.date) - day(r.ref_date)) / 7)])), slim = box.clientWidth < 640;
     const info = (r) => (r.value ? `${n(r.value, r.d)}달러, ${r.asof.length === 7 ? `${+r.asof.slice(5)}월` : md(r.asof)}` : `${Q(r.asof)}, ${r.sub}`), chg = (r) => (r.lo !== undefined ? E('span', r.chg < 0 ? 'dn' : 'up', `${s(r.lo, 0)}~${n(r.hi, 0)}%`) : P(r.chg)), base = (r, g) => { const w = [...sp].find(([k]) => r.name.includes(k.slice(0, 8)) && g === '현물'); return w ? `${w[1]}주 전보다` : r.basis; };
     if (slim) { box.replaceChildren(E('ul', 'rl', Object.keys(W).flatMap((g) => [E('li', 'rg', W[g]), ...v.filter((r) => r.group === g).map((r) => E('li', '', E('div', 'rw', E('span', 'l', b(r.name), sm(info(r))), E('span', 'r', b(chg(r)), sm(base(r, g))))))]))); return; }
     box.replaceChildren(...Object.keys(W).map((g) => E('div', {style: 'margin-bottom:24px'}, E('h3', {style: 'border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:6px'}, W[g]), v.filter((r) => r.group === g).map((r) => { const l = E('span', {style: `position:absolute;top:0;bottom:0;border-radius:${r.chg < 0 ? '4px 0 0 4px' : '0 4px 4px 0'};background:${r.chg < 0 ? C.dn : C.up};width:${(Math.abs(r.chg) / mx) * 46}%;${r.chg < 0 ? 'right:54%' : 'left:46%'}`}); return E('div', {class: 'bar', style: '--bl:190px;--br:108px'}, E('span', '', r.name, sm(info(r))), E('div', {style: 'position:relative;height:16px'}, E('span', {style: 'position:absolute;left:46%;right:auto;top:-9px;bottom:-9px;width:1px;background:var(--line)'}), l), E('span', '', chg(r), sm(base(r, g)))); }))));
   },
-  phasetable(box) { const c = one('phase_now'); box.replaceChildren(table([['국면'], [A, 'r'], [B, 'r'], ['관측', 'r']], D('phase_stats').map((r) => ({c: r.phase === c.phase ? 'cur' : '', k: [[b(r.phase), r.phase === c.phase ? sm('지금') : ''], [P(r.sec_med), sm(`오른 비율 ${n(r.sec_win, 0)}%`)], [P(r.hyn_med), sm(`오른 비율 ${n(r.hyn_win, 0)}%`)], [`${r.months}개월`, sm(`${r.episodes}차례`)]]})))); },
+  phasetable(box) { const c = one('phase_now'); box.replaceChildren(table([['오른 비율(%)'], [A, 'r'], [B, 'r'], ['관측', 'r']], D('phase_stats').map((r) => ({c: r.phase === c.phase ? 'cur' : '', k: [[b(r.phase), r.phase === c.phase ? sm('지금') : ''], n(r.sec_win, 0), n(r.hyn_win, 0), `${r.months}개월`]})))); },
 
   // ----- 수출 -----
-  itemtable(box) { box.replaceChildren(...rows(box, [['품목'], ['수출액', 'r'], ['1년 전 대비', 'r'], ['단가(전 분기 대비)', 'r'], ['물량(전 분기 대비)', 'r']], D('cust_items').filter((r) => !r.group).map((r) => [b(r.name), `${n(r.usd, 0)}억 달러`, P(r.yoy, 0), P(r.pq, 0), P(r.wq, 0)]), {main: 1, side: 2, sidel: '1년 전보다 '})); },
+  itemtable(box) { box.replaceChildren(table([['전 분기 대비'], ['단가', 'r'], ['물량', 'r']], D('cust_items').filter((r) => !r.group).map((r) => [b(r.name), P(r.pq, 0), P(r.wq, 0)]), {cls: 'vt', w: [40, 30, 30]})); },
   check(box) {
     const v = D('cust_check'), L = [['수출 단가', 'price'], ['계산에 쓴 가격', 'price_set'], ['수출 물량', 'vol'], [`${A} 출하 전망`, 'sec'], [`${B} 출하 전망`, 'hyn']];
     box.replaceChildren(E('h3', 'cap', '실적 계산의 가정과 비교'), table([['전 분기 대비'], ...v.map((r) => [r.name, 'r'])], L.map(([t, k]) => [t, ...v.map((r) => P(r[k], 0))])), E('p', 'note', '고용량 제품의 비중이 바뀌어도 수출 단가가 움직이므로 계약가 상승률과 정확히 같지는 않습니다.'));
@@ -274,11 +267,6 @@ const V = {
     box.replaceChildren(E('div', 'leg fleg', [['p1', '건설'], ['p2', '장비 설치와 시험 생산'], ['p3', '양산 초기(9개월)'], ['p4', '수율 안정화 이후'], ['p4 gs', '양산 시점을 추정']].map(([c, t]) => E('span', '', E('i', c), t))), axis(), ...cos.map((k) => E('div', '', cos.length > 1 ? E('h3', 'fg', FAB[k] || k) : '', E('ul', 'fbs', pickd.filter((r) => r.co === k).map(row)))), wide ? '' : E('p', 'unit gap20', '오른쪽의 분기는 수율이 안정되는 시점입니다.'));
   },
   fabseg(box) { const wide = innerWidth >= 1024, L = [...(wide ? [['all', '전체']] : []), ['sec', A], ['hyn', B], ['mu', '마이크론'], ['etc', wide ? '그 외 업체' : '그 외']]; if (!L.some(([k]) => k === pick.fab)) pick.fab = 'sec'; const e = E('div', {class: 'seg', role: 'group', 'aria-label': '회사'}); box.replaceChildren(e); seg(e, L, 'fab', () => { draw('fabline'); say('fabline'); }); },
-  fabtab(box) {
-    const V0 = new Map(D('fab_view').map((r) => [r.key, r])), all = [...D('fabs')].sort(by('order')), two = (t, s2) => { if (!t) return '–'; const [x, y] = t.split('|'); return [x, s2 || y ? sm(s2 || y) : '']; };
-    const row = (r) => { const v = V0.get(r.id); return [[b(r.name), sm(r.product)], two(r.begin_t), two(r.room_t), r.start_t ? two(r.start_t) : v.from ? [Q(window.MMcust.quarter(v.from)), sm('추정')] : '–', v.quarter ? Q(v.quarter) : '–', two(r.cap_t, r.cap_n), two(r.inv_t, r.inv_n), srcs(r)]; };
-    box.replaceChildren(...rows(box, [['공장'], ['착공'], ['준공(클린룸)'], ['양산 시작'], ['수율 안정화'], ['월 생산능력'], ['투자액'], ['출처']], [...new Set(all.map((r) => r.co))].flatMap((k) => [{c: 'grp', k: [FAB[k] || k]}, ...all.filter((r) => r.co === k).map(row)]), {main: 4, min: 860, w: [17, 11, 12, 11, 11, 14, 12, 12]}));
-  },
   fabcost(box) { const v = D('fab_cost'), w = box.clientWidth < 560; box.replaceChildren(bars(v.map((r) => ({name: `${MK[r.co] || ''} ${r.name}`, sub: `${w ? '' : `${r.product}, `}${n(r.total, r.total % 1 ? 1 : 0)}조 원 ÷ ${n(r.cap, r.cap % 1 ? 2 : 0)}만 장`, w: r.cost / v[0].cost * 100, c: /^낸드/.test(r.product) ? C.g[3] : C.g[1], val: `${n(r.cost)}조 원`})), {bl: w ? '156px' : '300px', br: '66px'})); },
   fabco(box) { box.replaceChildren(...rows(box, [['설비투자'], ['2026년'], ['2027년'], ['설명'], ['출처']], [...D('fabco')].sort(by('order')).map((r) => [b(r.name), r.y2026 || (r.y2027 ? '–' : '미공개'), r.y2027 || '–', r.note || '–', srcs(r)]), {main: 1, side: 2, sidel: '2027년 ', w: [16, 16, 16, 36, 16]})); },
   process(box) {
@@ -365,7 +353,7 @@ const V = {
   bom(box) { const v = [...D('bom')].sort(by('order')); cols(box, {h: 230, max: 96, noax: true, c: [C.g[3], C.g[0]], names: ['1년 전(%)', `${per(v[0].q1)}(%)`], label: '제품 원가에서 메모리가 차지하는 비중', lab: 'all', fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}%`, rows: v.map((r) => ({x: r.short || r.item, v: [r.before, r.after], t: r.item}))}); box.append(E('p', 'note', '스마트폰, 노트북, TV는 메리츠증권, 저가형 스마트폰은 카운터포인트리서치의 추정치입니다.')); },
   inv(box) { const v = D('inventory').filter((r) => r.month >= '2015-01'); lines(box, {h: 280, zero: true, fill: 'var(--now)', label: '재고 증가율과 출하 증가율', fy: (x) => `${n(x, 0)}%`, fv: (x) => `${s(x, 0)}%`, ft: (x) => `${s(x)}%`, series: [{name: '재고', c: C.g[0], pts: pts(v, 'inv')}, {name: '출하', c: C.c3, dash: 1, pts: pts(v, 'ship')}]}); },
   equip(box) { lines(box, {h: 260, zero: true, label: '반도체 장비 수입 증가율', fy: (x) => `${n(x, 0)}%`, fv: (x) => `${s(x, 0)}%`, ref: [{v: 30, name: '기준 30%'}], series: [{name: '증가율', c: C.g[0], pts: pts(D('equipment').filter((r) => r.month >= '2012-01'), 'growth')}]}); },
-  wafer(box) { cols(box, {h: 240, max: 120, noax: true, c: [C.g[0], C.g[3]], names: ['범용 D램', 'HBM'], lab: 'all', label: 'HBM과 범용 D램의 웨이퍼당 매출', fl: (x) => n(x, 2), ft: (x) => `${n(x, 2)}달러`, rows: D('hbm_wafer').map((r, i) => ({x: `${r.year}년`, v: [r.conv, r.eq], g: i > 0, t: `${r.year}년`}))}); },
+  wafer(box) { box.replaceChildren(table([['연도'], ['범용 D램', 'r'], ['HBM', 'r']], D('hbm_wafer').map((r, k) => [b(`${r.year}년${k ? ' 전망' : ''}`), n(r.conv, 2), n(r.eq, 2)]), {cls: 'vt', w: [40, 30, 30]})); },
   hbmdemand(box) { const v = [...D('hbmdemand')].sort(by('order')); cols(box, {h: 230, max: 96, noax: true, ticks: [0, Math.max(...v.flatMap((r) => [r.y2026, r.y2027]))], c: [C.g[3], C.g[0]], names: ['2026년', '2027년 전망'], label: 'HBM 수요처별 비중', lab: 'all', fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}%`, rows: v.map((r) => ({x: r.name, v: [r.y2026, r.y2027]}))}); },
   hbmsup(box) { const f = D('sharefc').filter((r) => r.product === 'hbm' && r.sec).sort(by('period')), [x, z] = [f[f.length - 2] || f[0], last(f)]; cols(box, {h: 230, max: 96, noax: true, ticks: [0, Math.max(...['sec', 'hyn', 'mu'].flatMap((k) => [x[k], z[k]]))], c: [C.g[3], C.g[0]], names: [x.period, `${z.period} 전망`], label: 'HBM 출하량 점유율', lab: 'all', fl: (v) => n(v, 0), ft: (v) => `${n(v, 0)}%`, rows: [['hyn', B], ['sec', A], ['mu', '마이크론']].map(([k, t]) => ({x: t, v: [x[k], z[k]]}))}); },
   share3(box) {
@@ -421,12 +409,12 @@ const simDraw = () => { ['sim', 'livesim'].forEach(draw); say('sim'); }, simFill
 // ---------- 접어 둔 자료의 한 줄 답 ----------
 const ANS = {
   'hbm-econ': () => { const r = one('hbm_chg'); return `범용 D램 가격이 ${n(-r.fall, 0)}% 내려야 두 제품의 수익성이 같아집니다`; },
-  'export-tab': () => '단가와 물량이 전 분기보다 얼마나 바뀌었는지 봅니다',
-  'price-flow': () => '현물가, 계약가, 수출 단가, 실적의 순서로 움직입니다',
+  'export-tab': () => { const v = D('cust_items').filter((r) => !r.group && num(r.pq)).sort((x, y) => y.pq - x.pq)[0]; return v ? `단가가 전 분기보다 가장 많이 오른 품목은 ${v.name}입니다` : '단가와 물량을 전 분기와 비교했습니다'; },
+  'price-read': () => '칩과 모듈의 용량 단위, 장기계약의 가격 상한을 설명합니다',
   'price-gap': () => { const v = [...D('mod64')].sort(by('order')), g = (r) => n((r.spot / r.contract - 1) * 100, 0); return `현물가가 계약가보다 높은 정도가 ${v[0].name} ${g(v[0])}%에서 ${last(v).name} ${g(last(v))}%로 바뀌었습니다`; },
   'cycle-rules': () => '신호마다 지금 값과 켜지는 기준을 모았습니다',
   'payout-grid': () => '환원 비율 네 가지와 요구수익률 네 가지를 모두 비교합니다',
-  'stock-tab': () => '배당수익률과 시나리오별 PER, 2013년 이후의 월별 PBR까지 모았습니다',
+  'stock-tab': () => '주당순이익과 시나리오별 PER, 2013년 이후의 월별 PBR을 모았습니다',
   'earn-year': () => '매출과 순이익, PER, ROE까지 한 표에 모았습니다',
   'earn-model': () => { const f = (co) => one('cons_view', (r) => r.co === co && r.period === '2027').est; return `기준 가정으로 계산한 2027년 영업이익은 ${A} ${n(f('sec'), 0)}조 원, ${B} ${n(f('hyn'), 0)}조 원입니다`; },
   'earn-now': () => { const e = one('cust_est', (r) => r.co === 'hyn'); if (!e) return '이번 분기 전망이 나오면 계산합니다'; return `${B} 매출은 ${n(e.est)}조 원으로 계산되어 컨센서스보다 ${n(Math.abs(e.diff))}% ${e.diff < 0 ? '적습니다' : '많습니다'}`; },
@@ -469,7 +457,6 @@ const ANS = {
   'share-process': () => '회사가 공개하지 않아 언론에 보도된 값입니다',
   'share-move': () => { const u = window.PAGE.move(1, 0); return `세 회사의 D램 점유율 합계가 1%포인트 낮아지면 두 회사의 이익은 약 ${n(Math.abs(u.sec.share + u.hyn.share), 0)}조 원 줄어듭니다`; },
   'share-watch': () => { const v = D('sharewatch'), c = (k) => v.filter((r) => r.effect === k).length; return `변수 ${v.length}가지 가운데 두 회사에 유리한 것은 ${c('유리')}가지, 불리한 것은 ${c('불리')}가지입니다`; },
-  'fab-tab': () => '착공부터 투자액까지 모든 공장을 한 표에 모았습니다',
   'fab-now': () => { const f = (k) => one('capacity', (r) => r.id === k); return `2026년 말 D램은 ${A} 월 ${n(f('SEC').end2026, f('SEC').end2026 % 1 ? 1 : 0)}만 장, ${B} ${n(f('HYN').end2026, f('HYN').end2026 % 1 ? 1 : 0)}만 장입니다`; },
   'fab-invest': () => { const c = D('fab_cost').filter((r) => /^D램/.test(r.product)).map((r) => r.cost); return `D램 공장은 월 1만 장을 만드는 데 ${n(Math.min(...c))}조~${n(Math.max(...c))}조 원이 듭니다`; },
   'fab-equip': () => { const r = one('equipment_now'); return `12개월 수입액은 1년 전보다 ${n(Math.abs(r.growth))}% ${r.growth < 0 ? '줄었습니다' : '늘었습니다'}`; },
@@ -511,7 +498,6 @@ Object.assign(T, {
   rdimmcap: () => `RDIMM 32GB, 단위: 달러. ${md(one('rdimm_now').date)}까지 보도로 확인한 값입니다.${one('pxfact', (x) => x.id === 'rdimm') ? ` ${one('pxfact', (x) => x.id === 'rdimm').text}` : ''}`,
   dirh: () => { const k = pick.dir === 'dram' ? 'dram_px' : 'nand_px', v = pxRows(k).slice(-4), z = last(v), t = pick.dir === 'dram' ? 'D램' : '낸드', mx = Math.max(...v.map((r) => r.chg)); return z.chg > .05 ? (z.chg < mx / 2 ? `${t} 계약가 지표는 아직 오르지만, 오르는 폭이 크게 줄었습니다` : `${t} 계약가 지표가 계속 오르고 있습니다`) : z.chg < -.05 ? `${t} 계약가 지표가 내리기 시작했습니다` : `${t} 계약가 지표가 제자리입니다`; },
   dircap: () => { const z = pxLast(pick.dir === 'dram' ? 'dram_px' : 'nand_px'); return `전 분기 대비 변화율(%). ${+z.quarter[5]}분기는 ${pxMon(z)}까지의 값입니다. 서버용만 따로 집계한 지표가 아니어서 방향만 봅니다.`; },
-  dirnote: () => { if (pick.dir !== 'dram') return `${T.dirnandnote()} 출처: 한국은행 수출물가지수, 관세청 수출입무역통계.`; const m = one('module_site'); return `모듈 단가는 제품 구성에 따라 실제 판매단가와 크게 다르게 움직이므로 방향만 참고합니다. PC용 모듈이 일부 섞여 있고, ${+m.from.slice(5)}~${+m.to.slice(5)}월 모듈 수출의 ${n(m.share, 0)}%가 이천에서 나가 주로 ${B}의 가격을 보여 줍니다. 출처: 한국은행 수출물가지수, 관세청 수출입무역통계.`; },
   mixnote: () => { const [a, c] = ['sec', 'hyn'].map(pay0), k = one('rates', (r) => r.id === 'kr10'); return `${a.year + 1}년 이후 ROE는 사업에서 해마다 지금 주가에 담긴 만큼(${A} ${n(a.biz, 0)}조 원, ${B} ${n(c.biz, 0)}조 원) 벌고, 남은 현금에서는 세후 연 ${n(window.MMval.keep(D('rates')))}%의 이자가 나온다고 보고 계산했습니다. 필요한 순이익에는 과거 평균 요구수익률(${A} ${n(a.rate)}%, ${B} ${n(c.rate)}%)을 썼습니다. 국고채 10년 금리는 ${n(k.value, 2)}%입니다(${md(k.asof)}, 한국은행).`; },
   conspx: () => { if (pick.cpx === 'nand') { const t = one('spot_now', (r) => r.key === 'tlc'); return `낸드 현물가는 ${wks(t)}주 동안 ${n(Math.abs(t.chg4w), 0)}% ${t.chg4w < 0 ? '내렸습니다' : '올랐습니다'}`; } const g = one('gap'); return Math.abs(g.pct) < .05 ? 'PC용 D램의 현물가와 계약가가 같습니다' : `PC용 D램 현물가가 계약가보다 ${n(Math.abs(g.pct))}% ${g.pct < 0 ? '낮습니다' : '높습니다'}`; },
   conscap: () => (pick.cpx === 'nand' ? `512Gb 웨이퍼 현물가(${md(one('spot_now', (r) => r.key === 'tlc').date)})와 128Gb 계약가, 단위: 달러. 두 제품은 용량이 달라 방향만 비교합니다.` : `DDR5 16Gb, 단위: 달러. 현물가는 ${md(one('gap').date)}, 계약가는 ${+one('gap').month.slice(5)}월까지의 값입니다.`),
@@ -687,7 +673,7 @@ Object.assign(V, {
     box.prepend(legend([[A, C.a], [B, C.b]]));
   },
   dirbars(box) {
-    const dram = pick.dir === 'dram', K = dram ? [['module', '모듈 수출 단가(관세청)', C.g[0]], ['dram_px', 'D램 수출물가(한국은행)', C.g[2]]] : [['nand_px', '낸드 수출물가(한국은행)', C.g[0]], ['ssd', 'SSD 수출 단가(관세청)', C.g[2]]], z = K.map(([k]) => pxLast(k).quarter).sort().pop(), qs = [3, 2, 1, 0].map((i) => M.step(z, -i)), at = (k, q) => pxRows(k).find((r) => r.quarter === q), sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, [['dram', 'D램'], ['nand', '낸드']], 'dir', () => { again(box, 'dirbars')(); ['dirh', 'dircap', 'dirnote'].forEach(say); });
+    const dram = pick.dir === 'dram', K = dram ? [['module', '모듈 수출 단가(관세청)', C.g[0]], ['dram_px', 'D램 수출물가(한국은행)', C.g[2]]] : [['nand_px', '낸드 수출물가(한국은행)', C.g[0]], ['ssd', 'SSD 수출 단가(관세청)', C.g[2]]], z = K.map(([k]) => pxLast(k).quarter).sort().pop(), qs = [3, 2, 1, 0].map((i) => M.step(z, -i)), at = (k, q) => pxRows(k).find((r) => r.quarter === q), sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, [['dram', 'D램'], ['nand', '낸드']], 'dir', () => { again(box, 'dirbars')(); ['dirh', 'dircap'].forEach(say); });
     box.replaceChildren(sg, g); const all = qs.flatMap((q) => K.map(([k]) => (at(k, q) || {}).chg || 0)); cols(g, {h: 222, noax: true, ticks: [Math.min(0, ...all), Math.max(0, ...all)], lab: 'all', pad: .93, max: 120, names: K.map((k) => k[1]), c: K.map((k) => k[2]), fl: (x) => s(x, 0), ft: (x) => `${s(x)}%`, label: '분기별 계약가 지표의 변화율', rows: qs.map((q) => ({x: qx(q), v: K.map(([k]) => (at(k, q) || {}).chg), t: Q(q)}))});
   },
   conspx(box) { const sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, [['dram', 'D램'], ['nand', '낸드']], 'cpx', () => { again(box, 'conspx')(); ['conspx', 'conscap', 'consnote2'].forEach(say); }); box.replaceChildren(sg, g); V[pick.cpx === 'nand' ? 'nandpx' : 'spot'](g); },
@@ -808,7 +794,7 @@ $$('.more-of').forEach((box) => { const L = $$(`:scope>.dt[data-in="${box.datase
 const tabs = $$('.tabs [role=tab]'), groups = $$('.dock button'), id0 = (t) => t.id.slice(2), of = (t) => t.parentElement.dataset.g, was = {}, wideNav = matchMedia('(min-width:1024px)');
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 예전 주소로 들어와도 같은 내용이 있는 곳을 연다
-const MOVED = {debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'stock', 'today-duo': 'earn', 'stock-price': 'stock', 'payout-size': 'payout', 'payout-eq': 'payout-mix', 'payout-price': 'payout-mix', 'payout-rate': 'payout-mix', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'stock-tab', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-read': 'price-flow', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
+const MOVED = {debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'stock', 'today-duo': 'earn', 'stock-price': 'stock', 'payout-size': 'payout', 'payout-eq': 'payout-mix', 'payout-price': 'payout-mix', 'payout-rate': 'payout-mix', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'stock-tab', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-flow': 'price-ladder', 'fab-tab': 'fab-line', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
 $$('.ask[data-q]').forEach((e) => { e.id = `q-${e.dataset.q}`; });
 function toTop(el, quick) { const y = el.getBoundingClientRect().top + scrollY - 14, far = y - scrollY; if (!quick && Math.abs(far) > 1400) scrollTo({top: y - Math.sign(far) * 360, behavior: 'auto'}); scrollTo({top: y, behavior: quick || still() ? 'auto' : 'smooth'}); }
 let since = 0, rest = 0; const open = (hash, keep) => {
@@ -857,7 +843,8 @@ let ready = false; const start = (d) => {
   seg($('#payco'), [['sec', A], ['hyn', B]], 'payco', () => { payFill(); payDraw(); }); if (!ready || $$('[id^=p-][type=range]').every((e) => e.value === e.dataset.v0)) { payFill(); payDraw(); } if (pick.case) fill();
   if (!ready) { simFill(); $$('[id^=p-][type=range]').forEach((e) => e.addEventListener('input', payDraw)); $('#payzero').addEventListener('click', () => { payFill(); payDraw(); }); $('#fper').addEventListener('input', () => { draw('future'); say('future'); }); ['#mshare', '#mprice'].forEach((q) => $(q).addEventListener('input', () => { draw('move'); say('move'); })); ready = true; open(location.hash.slice(1), true); } else { paint(panel()); if (cur) paint(cur); }
 };
-let w = 0, tm; new ResizeObserver(() => { const x = document.documentElement.clientWidth; if (!ready || x === w) return; w = x; clearTimeout(tm); tm = setTimeout(() => { paint(panel()); if (cur) paint(cur); }, 120); }).observe(document.body);
+// 창을 열면 PC에서 스크롤 막대가 사라져 너비가 조금 바뀐다. 이때는 다시 그리지 않는다
+let w = 0, tm; new ResizeObserver(() => { const x = document.documentElement.clientWidth; if (!ready || x === w || sh.open && Math.abs(x - w) < 24) return; w = x; clearTimeout(tm); tm = setTimeout(() => { paint(panel()); if (cur) paint(cur); }, 120); }).observe(document.body);
 // 글꼴과 그림이 자리 잡은 뒤, 주소로 지정한 위치를 한 번 더 맞춘다. 읽는 사람이 이미 움직였으면 그대로 둔다
 let moved = false; ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((k) => addEventListener(k, () => { moved = true; }, {passive: true, once: true}));
 const settle = () => { if (moved || sh.open) return; if (history.state && history.state.y > 0) { scrollTo(0, history.state.y); return; } const s0 = location.hash.slice(1), x = s0.includes('-') && document.getElementById(s0); if (x && panel().contains(x)) requestAnimationFrame(() => toTop(x, true)); };
