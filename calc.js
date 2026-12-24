@@ -382,6 +382,25 @@ window.MMval = {
     for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (window.MMval.value(x, {rate: m, ni, ...o}) > x.q.price) lo = m; else hi = m; }
     return (lo + hi) / 2;
   },
+  // What a share is worth to a holder who never sells. A buyback at the calculated value changes nothing for that holder, so the price paid decides the effect.
+  // The price is taken to go from today's to the calculated value by the end of the last forecast year at one constant yearly return, the way a discount bond
+  // goes to par. With stay the yield in today's price lasts for ever instead. buy = share of the payouts after the plan year spent on buybacks (%),
+  // plain = the value when all of it is paid as dividends, cut = shares retired (%), paid = the price in each year, won.
+  hold: (x, {rate, biz, buy = 0, stay = false, ...o}) => {
+    const V = window.MMval, v = V.path(x, o), z = v[v.length - 1], T = z.t, u = 1e4 / x.b.shares, due = V.due(x), k = Math.log(1 + rate / 100), part = buy / 100, ni = biz + (z.cash * V.keep(x.rates)) / 100, end = ni / (rate / 100);
+    const late = v.filter((y) => y.t > 0 && (y.own || y.more)).map((y) => ({year: y.year, t: y.t, own: y.own * Math.min(1, y.t), more: y.more}));
+    // all that is still to be paid from time t on, valued at time t, trillion won. g is a continuous yearly return
+    const at = (g, tail, t) => late.reduce((s, y) => s + (y.t < t ? 0 : (y.own + y.more) * Math.exp(-g * (y.t - t))), 0) + tail * Math.exp(-g * (T - t));
+    let g = k, tail = end;
+    if (stay) { const r = V.irr(x, {biz, ...o}) / 100; g = Math.log(1 + r); tail = ni / r; }
+    else if (T > 0) { let lo = -50 / T, hi = 50 / T; for (let i = 0; i < 90; i++) { const m = (lo + hi) / 2; if (due + at(m, end, 0) * u > x.q.price) lo = m; else hi = m; } g = (lo + hi) / 2; }
+    let left = 1, value = due; const paid = [];
+    for (const y of late) { // the buyback comes first, then the dividend on the shares that are left
+      const all = at(g, tail, y.t); if (y.own) paid.push({year: y.year, price: (all * u) / left}); left *= 1 - Math.min(0.999999, (y.own * part) / all);
+      value += (((y.own * (1 - part) + y.more) * u) / left) * Math.exp(-k * y.t);
+    }
+    return {value: value + ((end * u) / left) * Math.exp(-k * T), plain: due + at(k, end, 0) * u, cut: (1 - left) * 100, paid};
+  },
   // how much the value moves when the required return changes by one point, with the profit after the forecasts fixed
   swing: (x, o = {}) => { const a = window.MMval.after(x, o), f = (d) => window.MMval.value(x, {...o, rate: a.rate + d, ni: a.ni}); return ((f(-0.5) - f(0.5)) / x.q.price) * 100; },
   now: (co, req = 'avg', o = {}) => window.MMval.after(window.MMval.all(co), {rate: req === 'avg' ? undefined : +req, ...o}),
