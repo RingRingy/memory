@@ -68,7 +68,7 @@ const V = {
   gapline(box) {
     const v = window.PAGE.gapdata(), x9 = last(v.px).x, l9 = last(v.op); if (l9 && l9.x < x9) v.op.push({...l9, x: x9});
     const at100 = mi(v.base) + .97, tail = v.px.filter((r) => r.x >= at100 - .01), z = [last(v.op), last(v.px)], end = (t, r) => `${t} ${s(r.v - 100, 0)}%`;
-    lines(box, {h: box.clientWidth >= 480 ? 270 : 224, label: `${v.year}년 영업이익 전망은 ${n(z[0].v, 0)}, 두 회사 평균 주가는 ${n(z[1].v, 0)}입니다. ${ym(v.base)}이 100입니다.`, ticks: [0, 50, 100, 150], names: true, fy: (x) => n(x, 0), ft: (x) => n(x, 0), area: [{pts: v.op, low: tail, c: 'var(--ink)', o: .1}],
+    lines(box, {h: box.clientWidth >= 480 ? 270 : 224, label: `${v.year}년 영업이익 전망은 ${n(z[0].v, 0)}, 두 회사 평균 주가는 ${n(z[1].v, 0)}입니다. 이익 전망은 ${v.from ? md(v.from) : ''}, 주가는 ${ym(v.base)} 말이 100입니다.`, ticks: [0, 50, 100, 150], names: true, fy: (x) => n(x, 0), ft: (x) => n(x, 0), area: [{pts: v.op, low: tail, c: 'var(--ink)', o: .1}],
       series: [{name: '이익 전망', end: end('이익 전망', z[0]), c: 'var(--ink)', w: 3.2, pts: v.op}, {name: '주가', end: end('주가', z[1]), c: z[1].v < 100 ? C.dn : C.up, w: 3.2, pts: v.px}]});
   },
   events(box, k) {
@@ -308,7 +308,7 @@ const V = {
   },
   rev(box) {
     const v = D('rev_series').filter((r) => r.target === pick.rev), k = pick.rev === '2028' ? [['sum', '두 회사 합산', C.a]] : [['sec', A, C.a], ['hyn', B, C.b]];
-    lines(box, {h: 280, label: '영업이익 컨센서스의 변화', fv: (x) => n(x, 1), series: k.map(([f, nm, c]) => ({name: nm, c, dots: true, pts: v.filter((r) => num(r[f])).sort(by('date')).map((r) => ({x: mday(day(r.date)), v: r[f], t: `${md(r.date)} 보도(조 원)`}))}))});
+    lines(box, {h: 280, label: '영업이익 컨센서스의 변화', fv: (x) => n(x, 1), series: k.map(([f, nm, c]) => ({name: nm, c, dots: true, pts: v.filter((r) => num(r[f])).sort(by('date')).map((r) => ({x: mday(day(r.date)), v: r[f], t: `${md(r.date)} 기준(조 원)`}))}))});
   },
   nowcast(box) {
     box.replaceChildren(table([['단위: 조 원'], [B, 'r'], [`${A} 메모리`, 'r']], (() => { const [h, a] = ['hyn', 'sec'].map((k) => one('cust_est', (r) => r.co === k)), row = (t, f, c) => ({c, k: [t, f(h), f(a)]}); return [row([b('이번 분기 수출'), h.est_n ? sm(`${+h.est_month.slice(5)}월은 추정`) : ''], (r) => [n(r.x), sm('전 분기보다 ', P(r.exp_chg))]), row('수출로 계산한 매출', (r) => n(r.est), 'sum'), row('평균 오차 범위', (r) => `${n(r.lo, 0)}~${n(r.hi, 0)}`), row('컨센서스', (r) => (r.cons ? [n(r.cons), sm('차이 ', P(r.diff))] : '발표되지 않음')), row('직전 분기 매출', (r) => n(r.last))]; })()));
@@ -349,7 +349,7 @@ const V = {
   tw(box) { const v = D('cust').filter((r) => r.tw); if (box.dataset.k === 'tw') cols(box, {h: 230, label: '대만으로 나간 HBM·복합칩 수출액', lab: 'last', fl: (x) => n(x, 0), ft: (x) => `${n(x)}억 달러`, name: '수출액', rows: v.slice(-18).map((r, i, a) => ({x: `${+r.month.slice(5)}월`, v: [r.tw / 100], now: i === a.length - 1, t: ym(r.month)}))}); else lines(box, {h: 230, zero: true, label: '대만으로 나간 HBM·복합칩 단가', fv: (x) => n(x, 0), ft: (x) => `${n(x, 0)}천 달러`, series: [{name: '단가', c: C.a, pts: pts(v.slice(-36), 'tw_price')}]}); },
   semi(box) { const v = D('export_est').slice(-18); cols(box, {h: innerWidth >= 1140 ? 352 : 260, label: '월별 반도체 수출액', fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}억 달러`, name: '수출액', rows: v.map((r) => ({x: `${+r.month.slice(5)}월`, v: [r.usd], g: r.est, now: r.est, t: ym(r.month), tip: [[r.est ? '추정치' : '수출액', `${n(r.usd, 0)}억 달러`], ['1년 전보다', `${s(r.yoy)}%`]]}))}); },
   ocf(box) { const v = [...D('capexocf')].sort(by('order')), mx = Math.max(...v.map((r) => r.ratio)); const e = bars(v.map((r) => ({name: r.name, w: (r.ratio / mx) * 100, c: r.id === 'total' ? C.g[0] : r.ratio > 100 ? C.g[1] : C.g[3], val: r.id === 'total' ? b(`${n(r.ratio, 0)}%`) : `${n(r.ratio, 0)}%`})), {bl: '112px', br: '52px'}); e.classList.add('ref'); e.style.setProperty('--at', 100 / mx); box.replaceChildren(e); },
-  cds(box) { const v = D('credit').filter((r) => r.name === box.dataset.k).sort(by('date')); lines(box, {h: 220, zero: true, label: `${box.dataset.k} CDS 프리미엄`, fv: (x) => n(x, 0), ft: (x) => `${n(x, 0)}bp`, series: [{name: 'CDS', c: C.a, dots: true, pts: v.map((r) => ({x: mday(day(r.date)), v: r.bp, t: md(r.date)}))}]}); },
+  cds(box) { const v = D('credit').filter((r) => r.name === box.dataset.k).sort(by('date')); lines(box, {h: 220, zero: true, label: `${box.dataset.k} CDS 프리미엄`, fv: (x) => n(x, 0), ft: (x) => `${n(x, 0)}bp`, series: [{name: 'CDS', c: C.a, dots: true, pts: v.map((r) => ({x: mday(day(r.date)), v: r.bp, t: r.label || md(r.date)}))}]}); },
   dc(box) { const v = [...D('dcspend')].sort(by('month')); cols(box, {h: 230, label: '미국 데이터센터 건설지출', lab: 'last', fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}억 달러`, name: '연율', rows: v.map((r, i) => ({x: `${+r.month.slice(5)}월`, v: [r.saar * 10], now: i === v.length - 1, t: ym(r.month)}))}); },
   tsmc(box) { const v = [...D('taiwan')].filter((r) => num(r.tsmc_yoy)).sort(by('month')).slice(-13); cols(box, {h: 230, label: 'TSMC 월매출 증가율', lab: 'last', fl: (x) => n(x, 0), ft: (x) => `${s(x)}%`, name: '전년 대비', rows: v.map((r, i) => ({x: `${+r.month.slice(5)}월`, v: [r.tsmc_yoy], now: i === v.length - 1, t: ym(r.month)}))}); },
   bom(box) { const v = [...D('bom')].sort(by('order')); cols(box, {h: 230, max: 96, noax: true, c: [C.g[3], C.g[0]], names: ['1년 전(%)', `${per(v[0].q1)}(%)`], label: '제품 원가에서 메모리가 차지하는 비중', lab: 'all', fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}%`, rows: v.map((r) => ({x: r.short || r.item, v: [r.before, r.after], t: r.item}))}); box.append(E('p', 'note', '스마트폰, 노트북, TV는 메리츠증권, 저가형 스마트폰은 카운터포인트리서치의 추정치입니다.')); },
@@ -1018,7 +1018,7 @@ let ready = false; const start = (d) => {
   // 100일이 지난 증권사 전망은 표와 계산에서 뺀다
   dash.load({...window.HIST, ...d.d, brokers: d.d.brokers.filter((r) => Date.parse(d.at) - Date.parse(r.asof) < 864e7)}); tickWhen(d.at); $('.app').classList.remove('wait'); ['when', 'foot'].forEach(say);
   kept = pxs = memo = fell = null; seg($('#simp'), [['base', '기본값'], ['ubs', 'UBS 전망'], ['jpm', 'JP모건 비관 전망']], 'sim', () => { simFill(); simDraw(); });
-  seg($('[data-co=peak]'), [['sec', A], ['hyn', B]], 'peak', () => ['peakchart', 'peaktable'].forEach(draw)); const nq = last(D('rev_series').filter((r) => r.target.includes('Q')).map((r) => r.target).sort()) || '2026Q4'; seg($('[data-co=rev]'), [[nq, `${nq[5]}분기`], ['2027', '2027년'], ['2028', '2028년 합산']], 'rev', () => { draw('rev'); say('revh'); });
+  seg($('[data-co=peak]'), [['sec', A], ['hyn', B]], 'peak', () => ['peakchart', 'peaktable'].forEach(draw)); const nq = last(D('rev_series').filter((r) => r.target.includes('Q')).map((r) => r.target).sort()) || '2026Q4'; seg($('[data-co=rev]'), [[nq, `${nq[5]}분기`], ['2027', '2027년'], ['2028', '2028년 합산']], 'rev', () => { draw('rev'); say('revh'); say('revnote'); });
   if (!pick.fab) pick.fab = wideNav.matches ? 'all' : 'sec';
   if (!ready) { simFill(); if (!readCode(kept2())) { S.from = 'base'; S.set = {}; } ['#mshare', '#mprice'].forEach((q) => $(q).addEventListener('input', () => { draw('move'); say('move'); })); ready = true; open(location.hash.slice(1), true); } else { paint(panel()); if (cur) paint(cur); }
 };
