@@ -57,7 +57,7 @@
 <div id="today" role="tabpanel" aria-labelledby="t-today">
   <section class="board"><div class="bh"><h1 data-t="today"></h1><p class="lead" data-t="todaylead"></p><div class="pips" data-v="pips"></div></div><div class="bg"><div data-v="wave"></div><p class="cap" data-t="wavecap"></p></div></section>
   <div class="bento">
-    <section class="s" id="today-brief"><header class="hr"><h2>오늘 달라진 점</h2><p data-t="briefat"></p></header><div data-v="brief3"></div></section>
+    <section class="s" id="today-brief"><header class="hr"><h2 data-t="briefh"></h2><p data-t="briefat"></p></header><div data-v="brief3"></div></section>
     <section class="s" id="today-px"><header class="hr"><h2>주가</h2><p data-t="pxat"></p></header><div data-v="stocks"></div><p class="hc hi" data-t="pxhigh"></p><p class="hc" data-t="homecalc"></p><button type="button" class="to" data-go="calc">내 이익 전망으로 주가 계산하기</button></section>
     <section class="s bare full" id="today-num"><header><h2>분야별 대표 숫자</h2></header><div class="tiles" data-v="tiles"></div></section>
     <section class="s" id="today-next"><header><h2>다음 일정</h2></header><div data-v="next3"></div></section>
@@ -102,7 +102,7 @@
   <section class="board"><div class="bh"><h1 data-t="stockh"></h1></div><div class="bg"><div data-v="gapline"></div><p class="cap" data-t="gapcap"></p></div></section>
   <div class="bento">
     <section class="s full use" data-v="use" data-k="rate,cash,pay"></section>
-    <section class="s" id="stock-val"><header><h2 data-t="valh"></h2><p class="unit" data-t="valcap"></p></header><div data-v="pxval"></div></section>
+    <section class="s" id="stock-val"><header><h2 data-t="valh"></h2><p class="unit" data-t="valcap"></p></header><div data-v="pxval"></div><details class="src"><summary>과거 평균의 기준과 출처</summary><p data-t="valnote"></p></details></section>
     <section class="s" id="payout-size"><header><h2 data-t="payhead"></h2><p class="unit" data-t="paycap"></p></header><div data-v="paybars"></div></section>
     <section class="s full" id="payout-mix"><header><h2>환원 비율을 바꾸면 이렇게 달라집니다</h2><p class="unit">잉여현금흐름(영업으로 번 현금에서 설비투자를 뺀 금액)에서 주주에게 돌려주는 비율입니다. ‘현금까지’는 쌓인 현금도 모두 돌려주는 경우입니다.</p></header><div data-v="paymix"></div><details class="src"><summary>계산 방법과 출처</summary><p data-t="mixnote"></p><p data-t="paysizenote"></p></details></section>
     <section class="ask" data-v="ask" data-q="priced"></section>
@@ -142,7 +142,7 @@
   <div class="bento">
     <section class="s full use" data-v="use" data-k="d4,n4"></section>
     <section class="s" id="export-items"><header><h2 data-t="itemh"></h2><p class="unit" data-t="itemcap"></p></header><div data-v="itembars"></div><button type="button" class="to" data-open="export-tab">품목별 단가와 물량 보기</button></section>
-    <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit">시스템반도체를 포함한 전체 반도체 수출, 단위: 억 달러. 빗금은 부분 집계로 추정한 값입니다.</p></header><div data-v="semi"></div></section>
+    <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit">시스템반도체를 포함하고 SSD를 뺀 반도체 수출, 단위: 억 달러. 빗금은 부분 집계로 추정한 값입니다.</p></header><div data-v="semi"></div></section>
     <section class="s full" id="export-pv"><header><h2 data-t="pvh"></h2><p class="unit">수출 증가율을 가격과 물량으로 나눈 값, 단위: %포인트. 막대 위의 숫자는 전 분기 대비 증가율(%)입니다.</p></header><div data-v="pv"></div><details class="src"><summary>의미와 출처</summary><p>물량의 몫이 커질수록 매출이 늘어도 이익률은 더 높아지기 어렵습니다.</p><p>한국은행의 반도체 수출금액지수와 수출물량지수로 계산했으며, 시스템반도체도 들어 있습니다.</p></details></section>
     <section class="ask full" data-v="ask" data-q="mix"></section>
     <div class="more-of" data-of="export"></div>
@@ -155,7 +155,7 @@
     <section class="s full use" data-v="use" data-k="d2,v27"></section>
     <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit">회사들이 발표한 분기 설비투자, 단위: 억 달러</p></header><div data-v="capex"></div><details class="src"><summary>스페이스X 집계 기준과 출처</summary><p data-t="spcxnote"></p></details></section>
     <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div></section>
-    <section class="s full" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p>2018년과 2021년 고점 무렵에도 재고가 출하보다 빠르게 늘었고, 2024년에는 그렇지 않았습니다.</p></details></section>
+    <section class="s full" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
     <button type="button" class="calc full" data-open="supply-sim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.6"/><rect class="f" x="7.6" y="6.4" width="8.8" height="3.8" rx=".9"/><path d="M8.4 13.6h.02M12 13.6h.02M15.6 13.6h.02M8.4 17h.02M12 17h.02M15.6 17h.02"/></svg><span><b>수급 계산기</b><small>수요와 공급의 증가율을 바꿔 D램이 모자랄지 계산합니다</small></span><i class="chev" aria-hidden="true"></i></button>
     <section class="ask" data-v="ask" data-q="fund"></section>
     <section class="ask" data-v="ask" data-q="bom"></section>
@@ -205,7 +205,7 @@
 <footer><p class="fwhen" data-t="when"></p><p data-t="foot"></p></footer>
 </div>
 <div id="store" hidden>
-<section class="dt" id="today-all" data-in="today" data-h="오늘의 해석" data-x="1">
+<section class="dt" id="today-all" data-in="today" data-h="달라진 점과 해석" data-x="1">
 <p class="unit" data-t="briefat"></p><div data-v="brief" data-all="1"></div>
 </section>
 <section class="dt" id="today-cal" data-in="today" data-h="다음 일정" data-x="1">
@@ -215,7 +215,7 @@
 <h3>중요도</h3><div class="seg" role="group" aria-label="중요도" data-v="newsstar"></div><h3>분야</h3><div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div><button type="button" class="sho"></button>
 </section>
 <section class="dt stackv" id="earn-brokers" data-in="earn" data-h="증권사별 전망">
-<div><p class="unit">2027년 영업이익, 단위: 조 원. 점 하나가 증권사 한 곳의 전망입니다.</p><div data-v="strip"></div></div><div><p class="d">최근 100일 안에 보도로 확인한 전망입니다. 날짜는 전망이 나온 날이며, 밑줄이 있는 숫자를 누르면 기사로 이동합니다.</p><div data-v="brokers"></div></div>
+<div><p class="unit">2027년 영업이익, 단위: 조 원. 점 하나가 증권사 한 곳의 전망입니다.</p><div data-v="strip"></div></div><div><p class="d">최근 100일 안에 보도로 확인한 전망입니다. 날짜는 전망이 나오거나 보도된 날이며, 밑줄이 있는 숫자를 누르면 기사로 이동합니다.</p><div data-v="brokers"></div></div>
 </section>
 <section class="dt" id="earn-year" data-in="earn" data-h="연도별 실적과 컨센서스">
 <p class="d" data-t="yearsay"></p><div data-v="annual"></div>
@@ -264,7 +264,7 @@
 <section class="dt" id="payout-peer" data-in="stock" data-h="다른 메모리 회사와 비교">
 <div data-v="paypeer"></div><p class="note" data-t="peersay"></p>
 </section>
-<section class="dt" id="stock-flow" data-in="stock" data-h="외국인과 자사주, 공매도">
+<section class="dt" id="stock-flow" data-in="stock" data-h="외국인 매매와 자사주">
 <div data-v="flows"></div>
 </section>
 <section class="dt" id="stock-rel" data-in="stock" data-h="다른 종목과 비교">
@@ -337,12 +337,12 @@
 <div><p class="d" data-t="cds"></p><div class="g2"><div><h3 class="cap">오라클 5년 CDS(bp)</h3><div data-k="오라클" data-v="cds"></div></div><div><h3 class="cap">코어위브 5년 CDS(bp)</h3><div data-k="코어위브" data-v="cds"></div></div></div></div><div data-v="aifund"></div>
 </section>
 <section class="dt" id="demand-dc" data-in="supply" data-h="미국 데이터센터와 TSMC">
-<p class="d" data-t="dc"></p><div class="g2"><div><h3 class="cap">데이터센터 건설지출(연율, 억 달러)</h3><div data-v="dc"></div></div><div><h3 class="cap">TSMC 월매출 증가율(전년 대비, %)</h3><div data-v="tsmc"></div></div></div>
+<p class="d" data-t="dc"></p><div class="g2"><div><h3 class="cap">데이터센터 건설지출(연율, 억 달러)</h3><div data-v="dc"></div></div><div><h3 class="cap">TSMC 월매출 증가율(전년 대비, %)</h3><div data-v="tsmc"></div></div></div><p class="note" data-t="dcsrc"></p>
 </section>
 <section class="dt stackv" id="demand-set" data-in="supply" data-h="완제품 업체의 부담">
 <div><p class="d">완제품 원가에서 메모리가 차지하는 비중입니다. 비중이 커질수록 용량이나 출하를 줄일 가능성이 높아집니다.</p><div data-v="bom"></div></div><div data-v="demand"></div>
 </section>
-<section class="dt" id="hbm-econ" data-in="hbm" data-h="범용 D램과 수익성이 같아지는 가격">
+<section class="dt" id="hbm-econ" data-in="hbm" data-h="범용 D램과 매출이 같아지는 가격">
 <p class="d" data-t="wafer"></p><p class="unit">같은 웨이퍼에서 나오는 매출, 범용 D램 1Gb 환산(달러)</p><div data-v="wafer"></div><p class="note" data-t="waferby"></p>
 </section>
 <section class="dt" id="hbm-cap" data-in="hbm" data-h="생산능력">
@@ -387,6 +387,7 @@
 <div><h3>이익 가정의 묶음</h3><p>기준은 트렌드포스의 2027년 D램 매출 전망과 옴디아의 평균 가격 전망에 맞췄습니다. 비관은 키움증권, 낙관은 노무라와 LS증권의 이익 전망과 비슷한 값이 나옵니다. 급락은 2027년 한 해 동안 D램 가격이 절반 넘게 내리는 경우입니다. 주가 계산 화면에서 하나씩 바꿀 수 있습니다.</p></div>
 <div><h3>순이익과 주당순자산</h3><p>순이익은 영업이익 컨센서스에 삼성전자 80%, SK하이닉스 82%를 곱해 구했습니다. 에프앤가이드가 집계한 순이익 컨센서스에 맞춘 비율입니다. 주당순자산은 지금 정책대로 잉여현금흐름의 50%를 주주에게 돌려주고 나머지가 쌓인다고 가정해 계산했습니다. 2026년 몫 가운데 아직 돌려주지 않은 금액은 2027년에 뺐습니다.</p></div>
 <div><h3>주가에 담긴 컨센서스 이후의 이익</h3><p>지금 주가를 컨센서스가 나온 해까지 받을 환원 금액과 그 뒤로 계속되는 순이익의 현재 가치로 나누고, 그 순이익을 거꾸로 구했습니다. 성장이 없다고 본 잔여이익모형과 같은 값이 나옵니다. 그 뒤로도 이익이 계속 늘어난다고 보면 주가에 담긴 이익은 계산한 값보다 작아집니다. 과거 ROE는 두 회사의 연간 재무제표로 계산했습니다.</p></div>
+<div><h3>시가총액</h3><p>자사주를 뺀 주식 수에 종가를 곱했습니다. 삼성전자 우선주도 보통주 가격으로 계산했기 때문에, 우선주 가격을 쓸 때보다 2%가량 큽니다.</p></div>
 <div><h3>환원에 따른 변화</h3><p data-t="paymethod"></p></div>
 <div><h3>회사별 수출과 HBM</h3><p>관세청은 회사별 수출과 HBM을 따로 발표하지 않습니다. 회사별 수출은 신고된 시·군으로 나눴고, HBM은 단가가 높은 대만, 말레이시아, 싱가포르, 미국, 태국으로 나간 복합구조칩을 더했습니다. 실제 판매액과 다르므로 증가 방향을 보는 데 씁니다.</p></div>
 <div><h3>주가에 담긴 수출</h3><p>2010년 이후 두 회사 주가의 6개월 변화율과 5개월 뒤 반도체 수출 증가율의 관계를 지금 주가에 적용했습니다. 코스피 하락분을 뺀 값도 함께 계산합니다.</p></div>
@@ -394,14 +395,14 @@
 <section class="dt prose" id="method-limit" data-in="method" data-h="한계">
 <p>공개된 자료만 썼습니다. 트렌드포스의 현물가와 계약가, 에프앤가이드 컨센서스, 증권사 전망은 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈과 기업용 SSD는 계약가 시세가 무료로 공개되지 않습니다. 그래서 관세청 수출 단가와 한국은행 수출물가지수로 방향을 보고, 보도로 확인한 시점의 값만 따로 적었습니다.</p>
 <p>고점 신호 가운데 D램 계약가 하락은 PC용과 구형 D램, 낸드 계약가 하락은 구형 낸드의 가격으로 판단합니다. 서버용 가격이 내려도 이 신호들은 켜지지 않을 수 있습니다.</p>
-<p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 가격 상승 폭과 주가 하락 폭이 모두 과거 범위를 벗어나 있습니다.</p>
+<p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다.</p>
 </section>
 </div>
 <dialog class="sheet" id="sheet" aria-labelledby="sh-t"><div class="shh"><i class="grab" aria-hidden="true"></i><h2 id="sh-t"></h2><button type="button" class="shx" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="shb"></div><div class="shf"><button type="button">닫기</button></div></dialog>
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
-<script src="app.js?v=72e29696"></script>
-<script src="views.js?v=3314638a"></script>
+<script src="app.js?v=d0d51bfc"></script>
+<script src="views.js?v=d35e50aa"></script>
 </body>
 </html>
