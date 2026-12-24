@@ -3,7 +3,7 @@
 const M = window.MMcust, NS = 'http://www.w3.org/2000/svg', A = '삼성전자', B = 'SK하이닉스', COS = [['sec', A, 'a'], ['hyn', B, 'b']];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // 숫자와 단위가 줄 끝에서 갈라지지 않게 붙인다
-const glue = (t) => t.replace(/(^| )(약|최대|최소) (?=\d)/g, '$1$2\u00a0').replace(/%(?=[가-힣])/g, '%\u2060').replace(/([\d조억만%])~(?=\d)/g, '$1\u2060~\u2060').replace(/([가-힣A-Za-z])·(?=[가-힣A-Za-z])/g, '$1\u2060·\u2060').replace(/([\d약]) ?(조|억|만) (원|달러|대만달러)/g, (m) => m.replace(/ (?=원|달러|대만)/, '\u00a0'));
+const glue = (t) => t.replace(/(^| )(약|최대|최소) (?=\d)/g, '$1$2\u00a0').replace(/(\d월) (?=\d+일)/g, '$1\u00a0').replace(/%(?=[가-힣])/g, '%\u2060').replace(/([\d조억만%])~(?=\d)/g, '$1\u2060~\u2060').replace(/([가-힣A-Za-z])·(?=[가-힣A-Za-z])/g, '$1\u2060·\u2060').replace(/([\d약]) ?(조|억|만) (원|달러|대만달러)/g, (m) => m.replace(/ (?=원|달러|대만)/, '\u00a0'));
 const put = (e, k) => { for (const x of k.flat(3)) if (x !== null && x !== undefined && x !== false) e.append(typeof x === 'string' ? glue(x) : x); return e; };
 const E = (t, a, ...k) => { const e = document.createElement(t); if (typeof a === 'string') { if (a) e.className = a; } else for (const n in a) if (a[n] !== null && a[n] !== undefined) e.setAttribute(n, a[n]); return put(e, k); };
 const G = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const n in a) if (a[n] !== null && a[n] !== undefined) e.setAttribute(n, a[n]); return put(e, k); };
