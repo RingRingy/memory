@@ -174,6 +174,12 @@ svg .hl{font-size:14px;fill:var(--sub)}svg .hx{font-size:14px;font-weight:700}sv
 @media(max-width:359px){#hbm-fc .vt :is(th,td):not(:last-child){padding-right:6px}#hbm-fc .vt th{font-size:13px}}
 @media(max-width:339px){.wfr li span small{display:none}}
 #hbm-next>.d{margin:0 0 6px}.wsy .term{white-space:nowrap}
+/* 확인 중인 신호와 점검한 날짜 */
+.chip.hold{color:#ecd9a6;background:repeating-linear-gradient(135deg,rgb(230 178 74/.2) 0 5px,transparent 5px 10px),var(--track);box-shadow:inset 0 0 0 1px #a98a45}.pd i.hold{background:repeating-linear-gradient(135deg,var(--gold) 0 2px,transparent 2px 4px),rgb(255 255 255/.17)}.ph{grid-column:1/-1;margin-top:-2px;font-size:12.5px;color:#ecd9a6}
+.px4 .aux b{font-size:15px;font-weight:660}.px4 .aux{margin-top:9px;padding-top:9px;border-top:1px solid rgb(255 255 255/.1)}
+.fchk{margin-bottom:8px;color:var(--ink)}.fchk:empty,.note:empty{display:none}
+.whr{list-style:none;margin-top:10px}.whr li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;padding:13px 0 14px;font-size:14.5px;line-height:1.5}.whr li>:is(b,b+span){grid-column:1/-1}.whr li+li{border-top:1px solid var(--hair)}.whr b{font-size:16px;font-weight:680}.whr .k{color:var(--sub)}
+@media(max-width:359px){.px4 b i{display:none}}
 /* 주가 계산 */
 .lnk,.un{font-size:inherit;font-weight:640;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
 .board.cx{min-height:0}.board.cx .lead{color:#dcebe4}.fitw{order:4;margin-top:12px}.st1{order:5}

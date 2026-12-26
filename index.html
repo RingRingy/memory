@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=702323bc">
+<link rel="stylesheet" href="style.css?v=4e5cb923">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -121,13 +121,13 @@
 </div>
 
 <div id="price" role="tabpanel" aria-labelledby="t-price" hidden>
-  <section class="board"><div class="bh"><h1 data-t="price"></h1></div><div class="bg"><div data-v="pxboard"></div><p class="cap" data-t="pxcap"></p></div></section>
+  <section class="board"><div class="bh"><h1 data-t="price"></h1><p class="lead" data-t="pricelead"></p></div><div class="bg"><div data-v="pxboard"></div><p class="cap" data-t="pxcap"></p></div></section>
   <div class="bento">
-    <section class="s" id="price-server"><header><h2 data-t="rdimmh"></h2><p class="unit" data-t="rdimmcap"></p></header><div data-v="rdimm"></div><details class="src"><summary>서버용 제품을 먼저 보는 이유와 출처</summary><p data-t="serversay"></p><p data-t="rdimmnote"></p></details></section>
-    <section class="s full" id="price-64"><header><h2 data-t="g64h"></h2><p class="unit">64GB RDIMM 한 개, 단위: 달러</p></header><div data-v="g64"></div><p class="note">언론에 보도된 값을 모은 것입니다. 조사한 곳과 기준이 서로 달라 선으로 잇지 않았습니다. 숫자를 누르면 기사로 이동합니다.</p></section>
-    <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
-    <section class="s" id="price-spot"><header><h2 data-t="conspx"></h2><p class="unit" data-t="conscap"></p></header><div data-v="conspx"></div><details class="src"><summary>의미와 출처</summary><p data-t="consay"></p><p data-t="consnote2"></p></details></section>
+    <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><p class="note" data-t="dirwhy"></p><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
     <section class="s" id="price-next"><header><h2 data-t="fcnow"></h2><p class="unit" data-t="fccap"></p></header><div data-v="fcnow"></div></section>
+    <section class="s" id="price-spot"><header><h2 data-t="conspx"></h2><p class="unit" data-t="conscap"></p></header><div data-v="conspx"></div><p class="note" data-t="consay"></p><details class="src"><summary>출처</summary><p data-t="consnote2"></p></details></section>
+    <section class="s" id="price-server"><header><h2 data-t="rdimmh"></h2><p class="unit" data-t="rdimmcap"></p></header><div data-v="rdimm"></div><details class="src"><summary>서버용이 중요한 이유와 출처</summary><p data-t="serversay"></p><p data-t="rdimmnote"></p></details></section>
+    <section class="s full" id="price-64"><header><h2 data-t="g64h"></h2><p class="unit">64GB RDIMM 한 개, 단위: 달러</p></header><div data-v="g64"></div><p class="note">언론에 보도된 값을 모은 것입니다. 조사한 곳과 기준이 서로 달라 선으로 잇지 않았습니다. 숫자를 누르면 기사로 이동합니다.</p></section>
     <section class="ask full" data-v="ask" data-q="spot"></section>
     <div class="more-of" data-of="price"></div>
   </div>
@@ -195,7 +195,7 @@
   </div>
 </div>
 </main>
-<footer><p class="fwhen" data-t="when"></p><p data-t="foot"></p></footer>
+<footer><p class="fwhen" data-t="when"></p><p class="fchk" data-t="checked"></p><p data-t="foot"></p></footer>
 </div>
 <div id="store" hidden>
 <section class="dt" id="today-all" data-in="today" data-h="달라진 점과 해석" data-x="1">
@@ -302,6 +302,7 @@
 <p class="d" data-t="nanya"></p><p class="unit">단위: 억 대만달러</p><div data-v="nanya"></div>
 </section>
 <section class="dt prose" id="price-read" data-in="price" data-h="가격을 볼 때 주의할 점">
+<div><h3>계약가와 수출 단가를 먼저 봅니다</h3><p>계약가는 산업통상부가 매달 1일에, 수출 단가는 관세청이 매달 15일 무렵에 발표하므로 제때 확인할 수 있습니다. 현물가는 언론에 보도된 값만 넣어서 며칠 늦고, 보도가 끊길 때도 있습니다. 그래서 보조 자료로 씁니다.</p></div>
 <div><h3>현물가가 내려도 실적이 바로 줄지는 않습니다</h3><p data-t="readspot"></p></div>
 <div><h3>장기계약의 상한 가격은 하락을 막아 주지 않습니다</h3><p data-t="readlta"></p></div>
 <div><h3>16Gb와 16GB는 다른 제품입니다</h3><p>16Gb(기가비트)는 칩 하나의 용량이며 2GB와 같습니다. 16GB(기가바이트)는 칩을 여러 개 붙인 모듈의 용량입니다. 시세표에 나오는 16GB 모듈은 PC용이고, 서버용은 32GB와 64GB를 봅니다.</p></div>
@@ -375,7 +376,7 @@
 <section class="dt" id="fab-equip" data-in="fab" data-h="반도체 장비 수입">
 <p class="d" data-t="equip"></p><div data-v="equip"></div><p class="note" data-t="semiequip"></p><div data-v="supplylist"></div>
 </section>
-<section class="dt" id="method-guide" data-in="method" data-h="지표와 출처">
+<section class="dt" id="method-guide" data-in="method" data-h="지표와 출처, 확인하는 때">
 <div data-v="guide"></div>
 </section>
 <section class="dt prose" id="method-how" data-in="method" data-h="계산 방법">
@@ -383,7 +384,7 @@
 <div><h3>자료의 성격</h3><p>회사가 공시나 실적 발표에서 밝힌 값, 관세청과 한국은행의 통계는 공식 자료입니다. 이 가운데 잠정실적과 최근에 발표된 통계는 잠정치여서 나중에 바뀔 수 있습니다. 조사업체와 증권사의 값은 추정이고, 수율은 회사가 공개하지 않아 언론에 보도된 값입니다. 자체 계산은 이 페이지에서 구한 값입니다. 앞으로의 실적과 주가를 계산한 값, 원인과 영향을 풀이한 설명은 추론이므로 실제와 다를 수 있습니다.</p></div>
 <div><h3>홈의 물결 그림</h3><p>D램 가격 국면을 정한 다음, 최근 3개월 변화율을 이번 상승기나 하락기에 가장 컸던 변화율과 비교해 구간 안의 위치를 정했습니다. 상승률이 0에 가까워질수록 고점 쪽에 놓입니다. 사이클의 모양을 단순하게 그린 그림이며, 가격 수준이나 고점과 저점의 시점을 예측하지 않습니다.</p></div>
         <div><h3>이익 전망과 주가의 비교</h3><p>주가가 가장 높았던 달을 100으로 놓고 비교합니다. 실적 전망은 두 회사 영업이익 컨센서스의 합계이고, 주가는 두 회사의 월말 주가를 각각 100으로 맞춘 뒤 평균한 값입니다.</p></div>
-<div><h3>업황 신호</h3><p>고점 신호 10개와 저점 신호 7개는 메모리 가격과 재고, 투자, 주가 자료가 정해 둔 기준에 맞으면 켜집니다. 메모리 업황에 관한 신호이며 주가의 고점이나 저점을 뜻하지 않습니다. 과거 자료가 짧거나 비교할 수 있는 고점이 적은 신호는 따로 나누었습니다.</p></div>
+<div><h3>업황 신호</h3><p>고점 신호 10개와 저점 신호 7개는 메모리 가격과 재고, 투자, 주가 자료가 정해 둔 기준에 맞으면 켜집니다. 메모리 업황에 관한 신호이며 주가의 고점이나 저점을 뜻하지 않습니다. 과거 자료가 짧거나 비교할 수 있는 고점이 적은 신호는 따로 나누었습니다. 새 현물가가 7일 넘게 보도되지 않으면 현물가로 판단하는 신호 4개는 ‘확인 중’으로 표시하고, 켜진 수에서 뺍니다.</p></div>
 <div><h3>D램 가격 국면</h3><p>한국은행 D램 수출물가지수의 최근 3개월 변화율을 그 전 3개월 변화율과 비교해 네 국면으로 나눕니다. 국면별 수익률을 구할 때는 지수가 한 달 늦게 발표된다는 점을 반영했습니다.</p></div>
 <div><h3>주가 계산</h3><p>전망이 있는 해까지는 증권사 전망대로 벌고, 그 뒤로는 해마다 같은 이익을 번다고 보고 계산합니다. 처음 값은 계산한 주가가 증권사 목표주가의 평균과 같아지도록 맞추었습니다. 자세한 방법은 계산 화면의 ‘계산 방법과 한계’에 있습니다.</p></div>
 <div><h3>순이익과 주당순자산</h3><p>순이익은 영업이익 컨센서스에 삼성전자 80%, SK하이닉스 82%를 곱해 구했습니다. 에프앤가이드가 집계한 순이익 컨센서스에 맞춘 비율입니다. 주당순자산은 지금 정책대로 잉여현금흐름의 50%를 주주에게 돌려주고 나머지가 쌓인다고 가정해 계산했습니다. 2026년 몫 가운데 아직 돌려주지 않은 금액은 2027년에 뺐습니다.</p></div>
@@ -392,7 +393,7 @@
 <div><h3>회사별 수출과 HBM</h3><p>관세청은 회사별 수출과 HBM을 따로 발표하지 않습니다. 회사별 수출은 신고된 시·군으로 나눴고, HBM은 단가가 높은 대만, 말레이시아, 싱가포르, 미국, 태국으로 나간 복합구조칩을 더했습니다. 실제 판매액과 다르므로 증가 방향을 보는 데 씁니다.</p></div>
 </section>
 <section class="dt prose" id="method-limit" data-in="method" data-h="한계">
-<p>공개된 자료만 썼습니다. 트렌드포스의 현물가와 계약가, 에프앤가이드 컨센서스, 증권사 전망은 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈과 기업용 SSD는 계약가 시세가 무료로 공개되지 않습니다. 그래서 관세청 수출 단가와 한국은행 수출물가지수로 방향을 보고, 보도로 확인한 시점의 값만 따로 적었습니다.</p>
+<p>공개된 자료만 썼습니다. 계약가는 산업통상부의 수출입 동향과 트렌드포스 집계를 보도한 기사로 확인합니다. 현물가, 에프앤가이드 컨센서스, 증권사 전망도 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈과 기업용 SSD는 계약가 시세가 무료로 공개되지 않습니다. 그래서 관세청 수출 단가와 한국은행 수출물가지수로 방향을 보고, 보도로 확인한 시점의 값만 따로 적었습니다.</p>
 <p>고점 신호 가운데 D램 계약가 하락은 PC용과 구형 D램, 낸드 계약가 하락은 구형 낸드의 가격으로 판단합니다. 서버용 가격이 내려도 이 신호들은 켜지지 않을 수 있습니다.</p>
 <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다. 화면의 숫자는 반올림한 값이어서, 더하면 합계와 1 정도 차이가 날 수 있습니다.</p>
 </section>
@@ -444,6 +445,6 @@
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
 <script src="app.js?v=76217c91"></script>
-<script src="views.js?v=32297bf4"></script>
+<script src="views.js?v=9195e99b"></script>
 </body>
 </html>
