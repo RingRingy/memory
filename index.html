@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6ec0d27f">
+<link rel="stylesheet" href="style.css?v=5ac2283d">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -37,7 +37,7 @@
   </header>
   <nav class="menu" aria-label="화면"><div class="tabs" role="tablist">
     <span role="presentation" class="solo on" data-g="home"><button role="tab" id="t-today" aria-controls="today" aria-selected="true">홈</button></span>
-    <span role="presentation" data-g="co"><b aria-hidden="true">주가 계산</b><button role="tab" id="t-calc" aria-controls="calc" aria-selected="false">계산</button><button role="tab" id="t-earn" aria-controls="earn" aria-selected="false">실적</button><button role="tab" id="t-stock" aria-controls="stock" aria-selected="false">주가와 환원</button></span>
+    <span role="presentation" data-g="co"><b aria-hidden="true">주가</b><button role="tab" id="t-calc" aria-controls="calc" aria-selected="false">계산</button><button role="tab" id="t-earn" aria-controls="earn" aria-selected="false">목표주가·실적</button><button role="tab" id="t-stock" aria-controls="stock" aria-selected="false">배당·PER</button></span>
     <span role="presentation" data-g="mkt"><b aria-hidden="true">업황</b><button role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false">사이클</button><button role="tab" id="t-price" aria-controls="price" aria-selected="false">가격</button><button role="tab" id="t-export" aria-controls="export" aria-selected="false">수출</button><button role="tab" id="t-supply" aria-controls="supply" aria-selected="false">수급</button></span>
     <span role="presentation" data-g="race"><b aria-hidden="true">경쟁</b><button role="tab" id="t-hbm" aria-controls="hbm" aria-selected="false">HBM</button><button role="tab" id="t-share" aria-controls="share" aria-selected="false">점유율</button><button role="tab" id="t-fab" aria-controls="fab" aria-selected="false">증설</button></span>
     <span role="presentation" class="solo" data-g="news"><button role="tab" id="t-news" aria-controls="news" aria-selected="false">뉴스</button></span>
@@ -47,7 +47,7 @@
 </div>
 <div class="dock" role="group" aria-label="화면 묶음">
   <button type="button" data-g="home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path class="f" d="M9.6 20.4v-5.6h4.8v5.6z"/></svg>홈</button>
-  <button type="button" data-g="co"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.6" width="14" height="16.8" rx="2.4"/><rect class="f" x="7.8" y="6.4" width="8.4" height="3.8" rx=".9"/><path d="M8.6 13.6h.02M12 13.6h.02M15.4 13.6h.02M8.6 17h.02M12 17h.02M15.4 17h.02" stroke-width="2.3"/></svg>주가 계산</button>
+  <button type="button" data-g="co"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.6" width="14" height="16.8" rx="2.4"/><rect class="f" x="7.8" y="6.4" width="8.4" height="3.8" rx=".9"/><path d="M8.6 13.6h.02M12 13.6h.02M15.4 13.6h.02M8.6 17h.02M12 17h.02M15.4 17h.02" stroke-width="2.3"/></svg>주가</button>
   <button type="button" data-g="mkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5c2.4 0 2.6-7.5 5.4-7.5s3.2 10 6.2 10c2.3 0 2.7-3.6 4-5.4"/><circle class="f" cx="19.4" cy="9.4" r="2.4"/></svg>업황</button>
   <button type="button" data-g="race"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4h17.2"/><rect x="4.6" y="12" width="4" height="8.4" rx="1"/><rect class="f" x="10" y="4.4" width="4" height="16" rx="1"/><rect x="15.4" y="9" width="4" height="11.4" rx="1"/></svg>경쟁</button>
   <button type="button" data-g="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2h12.6v13.2a1.8 1.8 0 0 0 1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4zM16.6 9.2H20v9.2a1.7 1.7 0 0 1-3.4 0"/><rect class="f" x="6.9" y="8" width="6.8" height="4.4" rx=".8"/><path d="M7 15.2h6.6M7 17.6h4.4"/></svg>뉴스</button>
@@ -55,26 +55,25 @@
 <main>
 
 <div id="today" role="tabpanel" aria-labelledby="t-today">
-  <section class="board"><div class="bh"><h1 data-t="today"></h1><p class="lead" data-t="todaylead"></p><div class="pips" data-v="pips"></div></div><div class="bg"><div data-v="wave"></div><p class="cap" data-t="wavecap"></p></div></section>
+  <section class="board"><div class="tick" data-v="tick"></div><div class="bh"><h1 data-t="today"></h1><p class="lead" data-t="todaylead"></p><div class="pips" data-v="pips"></div></div><div class="bg"><div data-v="wave"></div><p class="cap" data-t="wavecap"></p></div></section>
   <div class="bento">
+    <section class="s" id="today-px"><header class="hr"><h2 data-t="pxh"></h2><p data-t="tgat"></p></header><div class="wideonly" data-v="stocks"></div><div data-v="tdv"></div></section>
     <section class="s" id="today-brief"><header class="hr"><h2 data-t="briefh"></h2><p data-t="briefat"></p></header><div data-v="brief3"></div></section>
-    <section class="s" id="today-px"><header class="hr"><h2>주가</h2><p data-t="pxat"></p></header><div data-v="stocks"></div><p class="hc hi" data-t="pxhigh"></p><p class="hc" data-t="homecalc"></p><button type="button" class="to" data-go="calc">내 이익 전망으로 주가 계산하기</button></section>
-    <section class="s bare full" id="today-num"><header><h2>분야별 대표 숫자</h2></header><div class="tiles" data-v="tiles"></div></section>
     <section class="s" id="today-next"><header><h2>다음 일정</h2></header><div data-v="next3"></div></section>
+    <section class="s bare full" id="today-num"><header><h2>분야별 대표 숫자</h2></header><div class="tiles" data-v="tiles"></div></section>
     <section class="s" id="today-news"><header><h2>주요 뉴스</h2></header><div data-v="newstop"></div></section>
   </div>
 </div>
 
 <div id="calc" role="tabpanel" aria-labelledby="t-calc" hidden>
-  <section class="board"><div class="bh"><h1 data-t="calch"></h1><div class="cx-set" data-v="cxset"></div></div><div class="bg"><div class="ld" data-v="cxtab"></div><p class="cap" data-t="cxcap"></p></div></section>
-  <div class="cx-band" data-v="cxband" aria-hidden="true"></div>
+  <section class="board cx"><div class="bh"><h1 data-t="calch"></h1><p class="cap wideonly" data-t="cxhint"></p><div class="fitw"><p class="lab wideonly">두 회사를 한 번에 맞추기</p><div class="fit" role="group" aria-label="이 주가에 맞추기" data-v="cxfit"></div><p class="cap wideonly" data-t="cxfirst"></p></div></div>
+  <div class="bg"><div class="rc" role="group" aria-label="회사" data-v="cxco"></div><p class="nt1" data-t="cxgap"></p><div data-v="cxrul"></div><p class="c2"><span data-t="cxcap"></span> <button type="button" class="lnk" data-open="calc-ref">다른 때와 비교하기</button></p></div>
+  <div class="st1" data-v="cxst"></div></section>
+  <div class="cx-band" data-v="cxband"></div>
   <div class="bento">
-    <section class="s" id="calc-price"><header><h2>1. 이익 가정</h2><p class="unit" data-t="cxpxcap"></p></header><div data-v="cxpx"></div><p class="unit gap20" data-t="cxkey"></p><div data-v="cxs" data-k="d1,d2,d3,L"></div><details class="sub"><summary data-t="foldq"></summary><div data-v="cxs" data-k="d4,n4,n1,n2"></div></details><details class="sub"><summary>출하와 환율</summary><div data-v="cxs" data-k="v27,v28,fx"></div></details><details class="sub"><summary>다른 기준의 가격 수준</summary><div data-v="cxelse"></div></details></section>
-    <div class="col"><section class="s" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxop"></div><details class="sub"><summary>분기별 이익과 가정별 영향</summary><div data-v="model"></div><div class="gap20" data-v="msens"></div><p class="note" data-t="cxneed"></p></details></section>
-    <section class="s" id="calc-money"><header><h2>2. 주가 가정</h2><p class="unit">주주가 앞으로 받을 돈을 지금 가치로 바꿔 모두 더한 값이 계산한 주가입니다. 여기서는 그 돈을 받는 때와, 지금 가치로 바꿀 때 쓰는 수익률을 정합니다.</p></header><div id="calc-cash" data-v="cxcash"></div><div data-v="cxs" data-k="rate"></div><details class="sub"><summary>환원 비율과 자사주 비중</summary><div data-v="cxs" data-k="pay,buy"></div></details></section>
-    <section class="s" id="calc-parts"><header><h2 data-t="cxpartsh"></h2><p class="unit" data-t="cxper"></p></header><div data-v="cxparts"></div></section></div>
-    <div class="cx-end" data-v="cxend"></div>
-    <section class="s" id="calc-how"><p class="unit">가정에 따른 계산이며 목표주가나 매매 의견이 아닙니다.</p><details class="sub"><summary>계산 방법과 한계</summary><div class="prose"><div><h3>2028년까지의 이익</h3><p data-t="how1"></p></div><div><h3>2029년부터의 이익</h3><p data-t="how2"></p></div><div><h3>가격 수준</h3><p data-t="how3"></p></div><div><h3>주가</h3><p data-t="how4"></p></div><div><h3>한계</h3><p data-t="how5"></p></div></div></details></section>
+    <div class="col lf"><section class="s" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><details class="src"><summary>영업이익 전망과 기관 수</summary><p data-t="cxopsrc"></p></details><div data-v="cxg"></div><div data-v="cxrows" data-k="px"></div></section>
+    <section class="s" id="calc-more"><header><h2>더 자세히 정하고 확인하기</h2></header><div data-v="cxrows" data-k="more"></div></section></div>
+    <div class="col rt"><section class="s" id="calc-parts"><header><h2 data-t="cxpartsh"></h2><p class="unit" data-t="cxpartcap"></p></header><div data-v="cxparts"></div><p class="note" data-t="cxper"></p><div class="wideonly" data-v="cxset" data-k="all"></div></section></div>
   </div>
 </div>
 
@@ -84,15 +83,15 @@
     <div class="s filter"><div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div><label class="pick"><span>중요도</span><select id="nstar"><option value="3">별 3개 이상</option><option value="4">별 4개 이상</option><option value="5">별 5개만</option></select></label></div>
     <div class="s feed" data-v="newsall"></div>
   </div>
-  <button type="button" class="fab" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg><span></span></button>
+  <button type="button" class="fab" aria-label="뉴스 골라 보기" aria-haspopup="dialog" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg><span></span></button>
 </div>
 
 <div id="earn" role="tabpanel" aria-labelledby="t-earn" hidden>
   <section class="board"><div class="bh"><h1 data-t="earn"></h1></div><div class="bg"><div data-v="opbars"></div><p class="cap" data-t="opcap"></p></div></section>
   <div class="bento">
+    <section class="s full" id="earn-target"><header><h2 data-t="tgth"></h2><p class="unit" data-t="tgtcap"></p></header><div data-v="tgt"></div><details class="src"><summary>평균이 목록과 다른 까닭과 출처</summary><p data-t="tgtnote"></p></details></section>
     <section class="s" id="earn-cons"><header><h2 data-t="nextq"></h2><p class="unit" data-t="nextqcap"></p></header><div data-v="nextq"></div></section>
     <section class="s" id="earn-rev"><header><h2 data-t="revh"></h2><p class="unit">영업이익 전망의 변화, 단위: 조 원</p></header><div><div class="seg" data-co="rev" role="group" aria-label="기간"></div><div data-v="rev"></div><p class="note" data-t="revnote"></p></div></section>
-    <button type="button" class="calc full" data-go="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.6"/><rect class="f" x="7.6" y="6.4" width="8.8" height="3.8" rx=".9"/><path d="M8.4 13.6h.02M12 13.6h.02M15.6 13.6h.02M8.4 17h.02M12 17h.02M15.6 17h.02"/></svg><span><b>주가 계산</b><small>이익 전망을 바꿔 가며 주가를 계산합니다</small></span><i class="chev" aria-hidden="true"></i></button>
     <section class="ask full" data-v="ask" data-q="rev"></section>
     <div class="more-of" data-of="earn"></div>
   </div>
@@ -101,10 +100,9 @@
 <div id="stock" role="tabpanel" aria-labelledby="t-stock" hidden>
   <section class="board"><div class="bh"><h1 data-t="stockh"></h1></div><div class="bg"><div data-v="gapline"></div><p class="cap" data-t="gapcap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="rate,cash,pay"></section>
-    <section class="s" id="stock-val"><header><h2 data-t="valh"></h2><p class="unit" data-t="valcap"></p></header><div data-v="pxval"></div><details class="src"><summary>과거 평균의 기준과 출처</summary><p data-t="valnote"></p></details></section>
-    <section class="s" id="payout-size"><header><h2 data-t="payhead"></h2><p class="unit" data-t="paycap"></p></header><div data-v="paybars"></div></section>
-    <section class="s full" id="payout-mix"><header><h2>환원 비율을 바꾸면 이렇게 달라집니다</h2><p class="unit">잉여현금흐름(영업으로 번 현금에서 설비투자를 뺀 금액)에서 주주에게 돌려주는 비율입니다. ‘현금까지’는 쌓인 현금도 모두 돌려주는 경우입니다.</p></header><div data-v="paymix"></div><details class="src"><summary>계산 방법과 출처</summary><p data-t="mixnote"></p><p data-t="paysizenote"></p></details></section>
+    <section class="s" id="stock-div"><header><h2 data-t="divh"></h2><p class="unit" data-t="divcap"></p></header><div data-v="divs"></div><p class="note" data-t="divnote"></p></section>
+    <section class="s" id="stock-val"><header><h2 data-t="valh"></h2><p class="unit" data-t="valcap"></p></header><div data-v="pxval"></div><p class="note" data-t="valsay"></p><details class="src"><summary>과거 평균의 기준과 출처</summary><p data-t="valnote"></p></details></section>
+    <section class="s full" id="payout-size"><header><h2 data-t="payhead"></h2><p class="unit" data-t="paycap"></p></header><div data-v="paybars"></div><details class="src"><summary>계산 방법과 출처</summary><p data-t="paysizenote"></p></details></section>
     <section class="ask" data-v="ask" data-q="priced"></section>
     <section class="ask" data-v="ask" data-q="roe"></section>
     <section class="ask" data-v="payask"></section>
@@ -114,11 +112,10 @@
 </div>
 
 <div id="cycle" role="tabpanel" aria-labelledby="t-cycle" hidden>
-  <section class="board"><div class="bh"><h1 data-t="cycle"></h1></div><div class="bg"><div data-v="chips"></div></div></section>
+  <section class="board"><div class="bh"><h1 data-t="cycle"></h1></div><div class="bg"><div data-v="chips"></div><p class="cap" data-t="sigcap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="L"></section>
     <section class="s" id="cycle-phase"><header><h2 data-t="phaseh"></h2><p class="unit">월말 주가(원)와 D램 수출가격의 국면입니다. 같은 비율로 오르면 같은 높이로 보이는 눈금입니다.</p></header><div data-v="phase"></div></section>
-    <section class="s" id="cycle-after"><header><h2 data-t="phaseaft"></h2><p class="unit">국면별 6개월 뒤 주가 변화율의 중앙값(%), 2010년 이후</p></header><div data-v="phaseafter"></div><details class="src"><summary>오른 비율과 계산 방법</summary><div data-v="phasetable"></div><p data-t="phasenote"></p></details></section>
+    <section class="s" id="cycle-after"><header><h2 data-t="phaseaft"></h2><p class="unit">국면별 6개월 뒤 주가 변화율의 중앙값(%), 2010년 이후</p></header><div data-v="phaseafter"></div><p class="note" data-t="phasecut"></p><details class="src"><summary>오른 비율과 계산 방법</summary><div data-v="phasetable"></div><p data-t="phasenote"></p></details></section>
     <div class="more-of" data-of="cycle"></div>
   </div>
 </div>
@@ -126,7 +123,6 @@
 <div id="price" role="tabpanel" aria-labelledby="t-price" hidden>
   <section class="board"><div class="bh"><h1 data-t="price"></h1></div><div class="bg"><div data-v="pxboard"></div><p class="cap" data-t="pxcap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="d1,d3,n1"></section>
     <section class="s" id="price-server"><header><h2 data-t="rdimmh"></h2><p class="unit" data-t="rdimmcap"></p></header><div data-v="rdimm"></div><details class="src"><summary>서버용 제품을 먼저 보는 이유와 출처</summary><p data-t="serversay"></p><p data-t="rdimmnote"></p></details></section>
     <section class="s full" id="price-64"><header><h2 data-t="g64h"></h2><p class="unit">64GB RDIMM 한 개, 단위: 달러</p></header><div data-v="g64"></div><p class="note">언론에 보도된 값을 모은 것입니다. 조사한 곳과 기준이 서로 달라 선으로 잇지 않았습니다. 숫자를 누르면 기사로 이동합니다.</p></section>
     <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
@@ -140,7 +136,6 @@
 <div id="export" role="tabpanel" aria-labelledby="t-export" hidden>
   <section class="board"><div class="bh"><h1 data-t="export"></h1></div><div class="bg"><div data-v="items"></div><p class="cap">품목별 월 수출액, 단위: 억 달러. 관세청 통계입니다.</p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="d4,n4"></section>
     <section class="s" id="export-items"><header><h2 data-t="itemh"></h2><p class="unit" data-t="itemcap"></p></header><div data-v="itembars"></div><button type="button" class="to" data-open="export-tab">품목별 단가와 물량 보기</button></section>
     <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit">시스템반도체를 포함하고 SSD를 뺀 반도체 수출, 단위: 억 달러. 빗금은 부분 집계로 추정한 값입니다.</p></header><div data-v="semi"></div></section>
     <section class="s full" id="export-pv"><header><h2 data-t="pvh"></h2><p class="unit">수출 증가율을 가격과 물량으로 나눈 값, 단위: %포인트. 막대 위의 숫자는 전 분기 대비 증가율(%)입니다.</p></header><div data-v="pv"></div><details class="src"><summary>의미와 출처</summary><p>물량의 몫이 커질수록 매출이 늘어도 이익률은 더 높아지기 어렵습니다.</p><p>한국은행의 반도체 수출금액지수와 수출물량지수로 계산했으며, 시스템반도체도 들어 있습니다.</p></details></section>
@@ -152,11 +147,9 @@
 <div id="supply" role="tabpanel" aria-labelledby="t-supply" hidden>
   <section class="board"><div class="bh"><h1 data-t="supply"></h1></div><div class="bg"><div data-v="scales"></div><p class="cap" data-t="scalecap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="d2,v27"></section>
     <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit">회사들이 발표한 분기 설비투자, 단위: 억 달러</p></header><div data-v="capex"></div><details class="src"><summary>스페이스X 집계 기준과 출처</summary><p data-t="spcxnote"></p></details></section>
     <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div></section>
     <section class="s full" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
-    <button type="button" class="calc full" data-open="supply-sim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.6" y="3.4" width="14.8" height="17.2" rx="2.6"/><rect class="f" x="7.6" y="6.4" width="8.8" height="3.8" rx=".9"/><path d="M8.4 13.6h.02M12 13.6h.02M15.6 13.6h.02M8.4 17h.02M12 17h.02M15.6 17h.02"/></svg><span><b>수급 계산기</b><small>수요와 공급의 증가율을 바꿔 D램이 모자랄지 계산합니다</small></span><i class="chev" aria-hidden="true"></i></button>
     <section class="ask" data-v="ask" data-q="fund"></section>
     <section class="ask" data-v="ask" data-q="bom"></section>
     <div class="more-of" data-of="supply"></div>
@@ -166,7 +159,6 @@
 <div id="hbm" role="tabpanel" aria-labelledby="t-hbm" hidden>
   <section class="board"><div class="bh"><h1 data-t="hbmh"></h1></div><div class="bg"><div data-v="hbmstack"></div><p class="cap" data-t="hbmcap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="d1"></section>
     <section class="s" id="hbm-facts"><header><h2 data-t="hbmfacth"></h2></header><div data-v="hbmfacts"></div></section>
     <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmwho"></div><details class="src"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
     <section class="ask full" data-v="ask" data-q="hbm"></section>
@@ -177,7 +169,6 @@
 <div id="share" role="tabpanel" aria-labelledby="t-share" hidden>
   <section class="board"><div class="bh"><h1 data-t="share"></h1></div><div class="bg"><div data-v="wafermap"></div><p class="cap" data-t="wafercap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="v27"></section>
     <section class="s full" id="share-line"><header><h2 data-t="shareline"></h2><p class="unit" data-t="sharecap"></p></header><div data-v="sharelines"></div></section>
     <div class="more-of" data-of="share"></div>
   </div>
@@ -186,7 +177,6 @@
 <div id="fab" role="tabpanel" aria-labelledby="t-fab" hidden>
   <section class="board"><div class="bh"><h1 data-t="fabhead"></h1></div><div class="bg"><div data-v="fabmap"></div><p class="cap" data-t="fabcap"></p></div></section>
   <div class="bento">
-    <section class="s full use" data-v="use" data-k="v27,v28"></section>
     <section class="s full" id="fab-line"><header><h2 data-t="fabline"></h2><p class="unit">공장을 누르면 생산능력과 투자액, 출처가 나옵니다.</p></header><div><div data-v="fabseg"></div><div data-v="fabline"></div><details class="src"><summary>계산 방법과 넣지 않은 공장</summary><p data-t="fabnote"></p><p data-t="fabscope"></p></details></div></section>
     <section class="s" id="fab-cap"><header><h2 data-t="caph"></h2><p class="unit">1년 동안 늘어나는 월 생산능력, 단위: 만 장</p></header><div data-v="capadd"></div></section>
     <section class="ask" data-v="ask" data-q="china"></section>
@@ -197,6 +187,7 @@
 <div id="method" role="tabpanel" aria-labelledby="t-method" hidden>
   <section class="board flat"><div class="bh"><h1>용어의 뜻과 자료의 출처, 계산 방법을 정리했습니다</h1></div></section>
   <div class="bento">
+    <section class="s full" id="method-start"><header><h2>처음 오셨다면</h2></header><ol class="st3"><li>홈에서 두 회사의 주가와 오늘 달라진 점을 봅니다.</li><li>목표주가·실적과 배당·PER에서 증권사의 의견과 배당 받는 날을 확인합니다.</li><li>계산에서 막대를 좌우로 움직여, 이익이 얼마면 주가가 얼마인지 봅니다.</li></ol></section>
     <div class="more-of" data-of="method"></div>
     <section class="s full" id="method-terms"><header><h2>용어</h2><p class="unit">본문에서 점선 밑줄이 있는 말을 누르면 같은 설명이 나옵니다.</p></header><div data-v="terms"></div></section>
   </div>
@@ -208,14 +199,20 @@
 <section class="dt" id="today-all" data-in="today" data-h="달라진 점과 해석" data-x="1">
 <p class="unit" data-t="briefat"></p><div data-v="brief" data-all="1"></div>
 </section>
+<section class="dt" id="today-sec" data-in="today" data-h="삼성전자" data-x="1">
+<div data-v="co1" data-k="sec"></div>
+</section>
+<section class="dt" id="today-hyn" data-in="today" data-h="SK하이닉스" data-x="1">
+<div data-v="co1" data-k="hyn"></div>
+</section>
 <section class="dt" id="today-cal" data-in="today" data-h="다음 일정" data-x="1">
 <p class="d">발표가 나오면 오른쪽 숫자와 비교합니다. 줄을 누르면 설명이 나옵니다.</p><div data-v="events"></div>
 </section>
 <section class="dt" id="news-pick" data-in="news" data-h="뉴스 골라 보기" data-x="1">
 <h3>중요도</h3><div class="seg" role="group" aria-label="중요도" data-v="newsstar"></div><h3>분야</h3><div class="cats" role="group" aria-label="분야" data-v="newscat"></div><div class="pplrow" role="group" aria-label="인물" hidden></div><button type="button" class="sho"></button>
 </section>
-<section class="dt stackv" id="earn-brokers" data-in="earn" data-h="증권사별 전망">
-<div><p class="unit">2027년 영업이익, 단위: 조 원. 점 하나가 증권사 한 곳의 전망입니다.</p><div data-v="strip"></div></div><div><p class="d">최근 100일 안에 보도로 확인한 전망입니다. 날짜는 전망이 나오거나 보도된 날이며, 밑줄이 있는 숫자를 누르면 기사로 이동합니다.</p><div data-v="brokers"></div></div>
+<section class="dt stackv" id="earn-brokers" data-in="earn" data-h="증권사 목표주가와 이익 전망">
+<div><p class="d">최근 100일 안에 기사로 확인한 전망입니다. 연도와 분기 칸은 영업이익이며, 밑줄이 있는 숫자를 누르면 기사로 이동합니다.</p><div data-v="brokers"></div><p class="note" data-t="tgtnote"></p></div><div><h3 class="big3">2027년 영업이익 전망의 분포</h3><p class="unit">단위: 조 원. 점 하나가 증권사 한 곳의 전망입니다.</p><div data-v="strip"></div></div>
 </section>
 <section class="dt" id="earn-year" data-in="earn" data-h="연도별 실적과 컨센서스">
 <p class="d" data-t="yearsay"></p><div data-v="annual"></div>
@@ -226,6 +223,9 @@
 <section class="dt" id="earn-lta" data-in="earn" data-h="장기공급계약">
 <p class="d">여러 해 동안의 물량과 가격 범위를 미리 정한 계약입니다. 계약 물량이 많고 하한 가격이 높을수록 이익이 덜 흔들립니다. 고객이 재협상을 요구할 수 있어 이익을 완전히 보장하지는 않습니다.</p><div data-v="lta"></div>
 </section>
+<section class="dt" id="stock-agency" data-in="earn" data-h="신용평가사 시나리오와 비교">
+<p class="d" data-t="agencysay"></p><div data-v="agency"></div><p class="note" data-t="agencynote"></p>
+</section>
 <section class="dt stackv" id="earn-peers" data-in="earn" data-h="메모리 업체의 최근 실적">
 <div class="stackv"><h3 class="big3">업체별 비교</h3>
 <div><p class="d" data-t="peers"></p><div data-v="peers"></div></div><div><h3 class="cap">회사가 밝힌 출하와 가격(전 분기 대비)</h3><div data-v="asp"></div></div></div><div class=""><h3 class="big3">마이크론 실적에서 볼 숫자</h3>
@@ -234,23 +234,20 @@
 <section class="dt" id="earn-track" data-in="earn" data-h="예측 기록장">
 <p class="d">발표 전에 적어 둔 숫자를 실제 실적과 비교해 채점합니다. 기록은 2026년 12월 22일에 시작했습니다.</p><div data-v="track"></div>
 </section>
+<section class="dt" id="payout-now" data-in="stock" data-h="배당금과 배당 받는 날">
+<div data-v="returns"></div><p class="note" data-t="divnote"></p>
+</section>
+<section class="dt stackv" id="stock-mkt" data-in="stock" data-h="시장 전체와 비교">
+<div data-v="mktsum"></div><div><div data-v="mkth" data-k="mkt"></div><div data-v="mkt"></div></div><div data-v="sigwhen"></div><div><div data-v="mkth" data-k="gap"></div><p class="unit" data-t="gapcap"></p><div data-v="gapline"></div></div><div><div data-v="flowsum"></div><p class="unit">외국인의 월별 코스피 순매수, 단위: 조 원</p><div data-v="flow"></div></div><div><div data-v="mkth" data-k="us"></div><p class="unit">미국 10년 국채 금리의 월평균, 단위: %. 금리가 오르면 회사가 나중에 벌 돈의 지금 가치가 줄어 주가에 부담이 됩니다.</p><div data-v="us10"></div></div>
+<button type="button" class="more" data-hop="news">최근 소식 보기</button>
+</section>
 <section class="dt stackv" id="stock-tab" data-in="stock" data-h="PER과 PBR 자세히 보기">
 <div class=""><h3 class="big3">주당 이익과 배당</h3>
-<div data-v="valuation"></div></div><div class=""><h3 class="big3">시나리오별</h3>
-<p class="d">현재 주가를 주가 계산 화면의 비관, 기준, 낙관 이익으로 나눈 값입니다.</p><div data-v="scenario"></div></div><div class="stackv"><h3 class="big3">월별 PBR</h3>
+<div data-v="valuation"></div></div><div class="stackv"><h3 class="big3">월별 PBR</h3>
 <div><p class="d" data-t="pbr"></p><p class="unit">단위: 배</p><div data-v="pbr"></div></div><p class="note">월말 주가를 주당순자산으로 나눈 값입니다. 결산하지 않은 달의 순자산은 앞뒤 결산일의 값을 이어서 구했습니다. 2026년 3월과 6월 말의 주당순자산은 언론에 보도된 값이고, SK하이닉스의 3월 말 값은 회사가 공개한 자본총계를 배당받은 주식 수로 나누어 계산했습니다.</p><div data-v="pbrtable"></div></div>
 </section>
-<section class="dt" id="stock-after" data-in="stock" data-h="요구수익률별로 필요한 이익">
-<p class="d" data-t="after"></p><div data-v="after"></div><p class="note" data-t="afternote"></p>
-</section>
-<section class="dt" id="stock-agency" data-in="stock" data-h="신용평가사 시나리오와 비교">
-<p class="d" data-t="agencysay"></p><div data-v="agency"></div><p class="note" data-t="agencynote"></p>
-</section>
-<section class="dt" id="payout-now" data-in="stock" data-h="2026년 환원 현황과 일정">
-<div data-v="returns"></div>
-</section>
-<section class="dt stackv" id="payout-grid" data-in="stock" data-h="환원 비율별 자세한 표">
-<div><h3 class="big3">자기자본</h3><p class="d" data-t="payeq"></p><p class="unit">단위: 조 원</p><div data-v="payeq"></div></div><div><h3 class="big3">ROE</h3><div data-v="payroe"></div><p class="note" data-t="payeqnote"></p></div><div><h3 class="big3">지금 주가에 필요한 연간 순이익</h3><p class="d" data-t="payprice"></p><p class="unit">단위: 조 원. 왼쪽은 요구수익률입니다.</p><div data-v="paygrid"></div></div><div><h3 class="big3">지금 주가에서 얻는 연 수익률</h3><p class="d" data-t="payirrsay"></p><div data-v="payirr"></div><p class="note" data-t="payirrnote"></p></div>
+<section class="dt stackv" id="payout-grid" data-in="stock" data-h="환원 비율에 따른 자기자본과 ROE">
+<div><h3 class="big3">자기자본</h3><p class="d" data-t="payeq"></p><p class="unit">단위: 조 원</p><div data-v="payeq"></div></div><div><h3 class="big3">ROE</h3><div data-v="payroe"></div><p class="note" data-t="payeqnote"></p></div><div><h3 class="big3">과거와 같은 ROE를 지키려면</h3><p class="d" data-t="roeh"></p><div data-v="roecmp"></div></div>
 </section>
 <section class="dt" id="payout-buy" data-in="stock" data-h="자사주 소각의 효과">
 <p class="d" data-t="paybuysay"></p><div data-v="paybuy"></div>
@@ -270,20 +267,14 @@
 <section class="dt" id="stock-rel" data-in="stock" data-h="다른 종목과 비교">
 <div data-v="rel"></div>
 </section>
-<section class="dt stackv" id="stock-mkt" data-in="stock" data-h="시장 전체와 비교">
-<div><p class="d" data-t="mkt"></p><div data-v="mkt"></div></div><div class="g2"><div><h3 class="cap">외국인 코스피 순매수(조 원)</h3><div data-v="flow"></div></div><div><h3 class="cap">미국 10년 국채 금리(월평균, %)</h3><div data-v="us10"></div></div></div>
-</section>
 <section class="dt" id="cycle-rules" data-in="cycle" data-h="신호 17개와 켜지는 기준">
-<p class="d">정해 둔 규칙에 맞으면 켜집니다. 사이클의 위치를 정리하는 도구이며, 고점과 저점의 시점을 정확히 알려 주지는 않습니다.</p><div data-v="rules"></div>
+<p class="d">정해 둔 규칙에 맞으면 켜집니다. 메모리 업황의 위치를 정리하는 도구이며, 주가의 고점이나 저점, 업황이 바뀌는 시점을 알려 주지는 않습니다.</p><div data-v="rules"></div>
 </section>
 <section class="dt" id="cycle-past" data-in="cycle" data-h="과거 사이클과 비교">
 <p class="d" data-t="past"></p><div aria-label="회사" class="seg" data-co="peak" role="group"></div><div class="stackv"><div><p class="unit">월말 종가의 고점을 100으로 놓은 지수</p><div data-v="peakchart"></div></div><div data-v="peaktable"></div></div>
 </section>
 <section class="dt" id="cycle-lead" data-in="cycle" data-h="먼저 움직인 지표">
 <p class="d" data-t="lead1"></p><div data-v="lead"></div><p class="note">6개월 뒤 주가 변화율은 지표가 지금과 같은 3분의 1 구간에 있었던 달의 중앙값입니다. 독립된 사이클은 네다섯 번뿐이므로 확률이 아니라 과거의 경향으로 보셔야 합니다.</p>
-</section>
-<section class="dt" id="cycle-implied" data-in="cycle" data-h="주가로 계산한 수출 증가율">
-<p class="d" data-t="implied"></p><div data-v="implied"></div><p class="note" data-t="impliednote"></p>
 </section>
 <section class="dt" id="cycle-map" data-in="cycle" data-h="17년 동안의 가격과 주가">
 <p class="d" data-t="matrix"></p><div class="g2"><figure><figcaption>D램 수출가격</figcaption><div class="mx" data-kind="px" data-v="matrix"></div></figure><figure><figcaption>두 회사 평균 주가</figcaption><div class="mx" data-kind="stock" data-v="matrix"></div></figure></div><div class="key"><span>3개월 동안의 변화율</span><span class="sc"><span>−30%</span><span aria-hidden="true" class="scale"><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i></span><span>+30%</span></span></div>
@@ -322,8 +313,8 @@
 <section class="dt" id="export-cty" data-in="export" data-h="나라별 메모리 수출">
 <p class="d" data-t="cty"></p><div data-v="cty"></div><p class="note">중국, 홍콩, 베트남, 필리핀으로 나간 칩에는 두 회사의 현지 공장이나, 포장과 검사를 맡은 협력사로 보낸 물량이 포함될 수 있습니다.</p>
 </section>
-<section class="dt" id="supply-sim" data-in="supply" data-h="수급 계산기" data-x="1">
-<p class="d">공급과 수요의 증가율을 바꾸면 그해 D램이 얼마나 부족하거나 남는지 계산합니다. 처음 값은 기관 전망의 중앙값에 맞췄습니다.</p><div aria-label="전망 묶음" class="seg" id="simp" role="group"></div><div data-v="sim"></div><div class="gap20"><div class="live" data-v="livesim"></div><div class="g2 tool"><div id="sim27"></div><div id="sim28"></div></div></div><p class="note" data-t="sim"></p>
+<section class="dt" id="supply-sim" data-in="supply" data-h="수급 계산기">
+<p class="d">공급과 수요의 증가율을 바꾸면 그해 D램이 얼마나 부족하거나 남는지 계산합니다. 처음 값은 기관 전망의 중앙값에 맞췄습니다. 이 결과는 주가 계산에 들어가지 않습니다.</p><div aria-label="전망 묶음" class="seg" id="simp" role="group"></div><div data-v="sim"></div><div class="gap20"><div class="live" data-v="livesim"></div><div class="g2 tool"><div id="sim27"></div><div id="sim28"></div></div></div><p class="note" data-t="sim"></p>
 </section>
 <section class="dt" id="supply-house" data-in="supply" data-h="기관별 수급 전망">
 <div data-v="houses"></div>
@@ -362,7 +353,7 @@
 <p class="d" data-t="process"></p><div data-v="process"></div>
 </section>
 <section class="dt" id="share-move" data-in="share" data-h="점유율과 가격에 따른 2027년 이익">
-<p class="d" data-t="move"></p><div class="tool"><div class="g2 mv"><label class="sl" for="mshare"><span>메모리 3사의 D램 점유율 합계 하락 폭</span><output for="mshare" id="v-mshare"></output><input id="mshare" max="10" min="0" step="1" type="range" value="3"/></label><label class="sl" for="mprice"><span>D램 평균 가격 하락 폭</span><output for="mprice" id="v-mprice"></output><input id="mprice" max="30" min="0" step="1" type="range" value="0"/></label></div></div><div class="gap20" data-v="move"></div><p class="note">점유율 하락분은 삼성전자, SK하이닉스, 마이크론이 지금 점유율에 비례해 나누는 것으로 가정하고, 주가 계산 화면의 기준 가정에서 2027년 D램 출하를 줄여 계산했습니다. 처음 값 3%포인트는 카운터포인트리서치가 집계한 CXMT의 연간 점유율 변화(2025년 6%, 2026년 9%)와 같습니다.</p>
+<p class="d" data-t="move"></p><div class="tool"><div class="g2 mv" id="mv0"></div></div><div class="gap20" data-v="move"></div><p class="note">점유율 하락분은 삼성전자, SK하이닉스, 마이크론이 지금 점유율에 비례해 나누는 것으로 가정하고, 2027년 D램 출하를 줄여 계산했습니다. 이 결과는 주가 계산에 들어가지 않습니다. 처음 값 3%포인트는 카운터포인트리서치가 집계한 CXMT의 연간 점유율 변화(2025년 6%, 2026년 9%)와 같습니다.</p>
 </section>
 <section class="dt" id="share-watch" data-in="share" data-h="점유율에 영향을 주는 변수">
 <p class="d">유리와 불리는 삼성전자와 SK하이닉스의 점유율 기준입니다.</p><div data-v="sharewatch"></div>
@@ -384,26 +375,67 @@
 <div><h3>자료의 성격</h3><p>회사가 공시나 실적 발표에서 밝힌 값, 관세청과 한국은행의 통계는 공식 자료입니다. 이 가운데 잠정실적과 최근에 발표된 통계는 잠정치여서 나중에 바뀔 수 있습니다. 조사업체와 증권사의 값은 추정이고, 수율은 회사가 공개하지 않아 언론에 보도된 값입니다. 자체 계산은 이 페이지에서 구한 값입니다. 앞으로의 실적과 주가를 계산한 값, 원인과 영향을 풀이한 설명은 추론이므로 실제와 다를 수 있습니다.</p></div>
 <div><h3>홈의 물결 그림</h3><p>D램 가격 국면을 정한 다음, 최근 3개월 변화율을 이번 상승기나 하락기에 가장 컸던 변화율과 비교해 구간 안의 위치를 정했습니다. 상승률이 0에 가까워질수록 고점 쪽에 놓입니다. 사이클의 모양을 단순하게 그린 그림이며, 가격 수준이나 고점과 저점의 시점을 예측하지 않습니다.</p></div>
         <div><h3>이익 전망과 주가의 비교</h3><p>주가가 가장 높았던 달을 100으로 놓고 비교합니다. 실적 전망은 두 회사 영업이익 컨센서스의 합계이고, 주가는 두 회사의 월말 주가를 각각 100으로 맞춘 뒤 평균한 값입니다.</p></div>
+<div><h3>업황 신호</h3><p>고점 신호 10개와 저점 신호 7개는 메모리 가격과 재고, 투자, 주가 자료가 정해 둔 기준에 맞으면 켜집니다. 메모리 업황에 관한 신호이며 주가의 고점이나 저점을 뜻하지 않습니다. 과거 자료가 짧거나 비교할 수 있는 고점이 적은 신호는 따로 나누었습니다.</p></div>
 <div><h3>D램 가격 국면</h3><p>한국은행 D램 수출물가지수의 최근 3개월 변화율을 그 전 3개월 변화율과 비교해 네 국면으로 나눕니다. 국면별 수익률을 구할 때는 지수가 한 달 늦게 발표된다는 점을 반영했습니다.</p></div>
-<div><h3>이익 가정의 묶음</h3><p>기준은 트렌드포스의 2027년 D램 매출 전망과 옴디아의 평균 가격 전망에 맞췄습니다. 비관은 키움증권, 낙관은 노무라와 LS증권의 이익 전망과 비슷한 값이 나옵니다. 급락은 2027년 한 해 동안 D램 가격이 절반 넘게 내리는 경우입니다. 주가 계산 화면에서 하나씩 바꿀 수 있습니다.</p></div>
+<div><h3>주가 계산</h3><p>전망이 있는 해까지는 증권사 전망대로 벌고, 그 뒤로는 해마다 같은 이익을 번다고 보고 계산합니다. 처음 값은 계산한 주가가 증권사 목표주가의 평균과 같아지도록 맞추었습니다. 자세한 방법은 계산 화면의 ‘계산 방법과 한계’에 있습니다.</p></div>
 <div><h3>순이익과 주당순자산</h3><p>순이익은 영업이익 컨센서스에 삼성전자 80%, SK하이닉스 82%를 곱해 구했습니다. 에프앤가이드가 집계한 순이익 컨센서스에 맞춘 비율입니다. 주당순자산은 지금 정책대로 잉여현금흐름의 50%를 주주에게 돌려주고 나머지가 쌓인다고 가정해 계산했습니다. 2026년 몫 가운데 아직 돌려주지 않은 금액은 2027년에 뺐습니다.</p></div>
-<div><h3>주가에 담긴 컨센서스 이후의 이익</h3><p>지금 주가를 컨센서스가 나온 해까지 받을 환원 금액과 그 뒤로 계속되는 순이익의 현재 가치로 나누고, 그 순이익을 거꾸로 구했습니다. 성장이 없다고 본 잔여이익모형과 같은 값이 나옵니다. 그 뒤로도 이익이 계속 늘어난다고 보면 주가에 담긴 이익은 계산한 값보다 작아집니다. 과거 ROE는 두 회사의 연간 재무제표로 계산했습니다.</p></div>
 <div><h3>시가총액</h3><p>자사주를 뺀 주식 수에 종가를 곱했습니다. 삼성전자 우선주도 보통주 가격으로 계산했기 때문에, 우선주 가격을 쓸 때보다 2%가량 큽니다.</p></div>
 <div><h3>환원에 따른 변화</h3><p data-t="paymethod"></p></div>
 <div><h3>회사별 수출과 HBM</h3><p>관세청은 회사별 수출과 HBM을 따로 발표하지 않습니다. 회사별 수출은 신고된 시·군으로 나눴고, HBM은 단가가 높은 대만, 말레이시아, 싱가포르, 미국, 태국으로 나간 복합구조칩을 더했습니다. 실제 판매액과 다르므로 증가 방향을 보는 데 씁니다.</p></div>
-<div><h3>주가에 담긴 수출</h3><p>2010년 이후 두 회사 주가의 6개월 변화율과 5개월 뒤 반도체 수출 증가율의 관계를 지금 주가에 적용했습니다. 코스피 하락분을 뺀 값도 함께 계산합니다.</p></div>
 </section>
 <section class="dt prose" id="method-limit" data-in="method" data-h="한계">
 <p>공개된 자료만 썼습니다. 트렌드포스의 현물가와 계약가, 에프앤가이드 컨센서스, 증권사 전망은 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈과 기업용 SSD는 계약가 시세가 무료로 공개되지 않습니다. 그래서 관세청 수출 단가와 한국은행 수출물가지수로 방향을 보고, 보도로 확인한 시점의 값만 따로 적었습니다.</p>
 <p>고점 신호 가운데 D램 계약가 하락은 PC용과 구형 D램, 낸드 계약가 하락은 구형 낸드의 가격으로 판단합니다. 서버용 가격이 내려도 이 신호들은 켜지지 않을 수 있습니다.</p>
 <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다. 화면의 숫자는 반올림한 값이어서, 더하면 합계와 1 정도 차이가 날 수 있습니다.</p>
 </section>
+<section class="dt" id="calc-ref" data-in="calc" data-h="다른 때와 비교하기" data-x="1">
+<div class="lv0" data-v="cxlive"></div><p class="d">해마다 버는 순이익이 이만큼일 때의 주가입니다. 줄을 누르면 두 회사 모두 그 이익으로 계산합니다.</p><div data-v="cxref"></div><p class="note">큰 숫자는 계산한 주가(원)이고, 작은 숫자는 해마다 버는 순이익(원)입니다.</p>
+</section>
+<section class="dt" id="calc-price" data-in="calc" data-h="메모리 가격으로 정하기" data-x="1">
+<div class="lv0" data-v="cxlive"></div><p class="d">증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다.</p>
+<div class="way" role="group" aria-label="가격의 흐름" data-v="cxway"></div><p class="unit" data-t="cxwaysay"></p>
+<div data-v="cxs" data-k="d1,d2,d3"></div><div class="gap20" data-v="cxpxr"></div>
+<details class="sub"><summary>낸드와 2026년 4분기 가격</summary><div data-v="cxs" data-k="d4,n4,n1,n2"></div></details>
+<details class="sub" id="cx-ship"><summary>출하와 환율</summary><div data-v="cxs" data-k="v27,v28,fx"></div></details>
+<details class="sub"><summary>과거의 가격과 비교하기</summary><p class="unit" data-t="cxpxsay"></p><div data-v="cxpx"></div></details>
+<details class="sub"><summary>가격, 출하, 환율에 따라 달라지는 이익</summary><div data-v="msens"></div></details>
+</section>
+<section class="dt" id="calc-rate" data-in="calc" data-h="요구수익률" data-x="1">
+<div class="lv0" data-v="cxlive"></div><p class="d">주주가 위험을 감수하는 대신 한 해에 바라는 수익률입니다. 높게 잡을수록 나중에 벌 돈을 더 적은 금액으로 바꾸므로 계산한 주가가 내려갑니다. 이만큼의 수익을 보장한다는 뜻이 아닙니다.</p>
+<div data-v="cxs" data-k="ks,kh"></div><p class="note" data-t="cxratesrc"></p>
+<details class="sub"><summary>요구수익률과 이익에 따른 주가</summary><p class="unit">계산한 주가, 단위: 만 원. 위쪽의 %는 해마다 버는 순이익이 전망이 있는 두 해 평균의 몇 %인지를 뜻합니다.</p><div data-v="cxgrid"></div></details>
+</section>
+<section class="dt" id="calc-cash" data-in="calc" data-h="쌓인 현금과 환원 비율" data-x="1">
+<div class="lv0" data-v="cxlive"></div><p class="d" data-t="cxcashsay"></p><div data-v="cxcash"></div><p class="note">일찍 받는다고 볼수록 계산한 주가가 높아집니다. 배당·PER 화면의 계산은 ‘회사에 남겨 둔다’를 기준으로 합니다.</p>
+<div class="gap20" data-v="cxs" data-k="pay"></div>
+</section>
+<section class="dt" id="calc-check" data-in="calc" data-h="계산 과정 확인하기" data-x="1">
+<p class="d">줄마다의 주당 금액을 더하면 계산한 주가가 됩니다. 나중에 받는 돈은 요구수익률만큼 줄여 지금 가치로 바꾸었습니다.</p><div data-v="cxcheck"></div>
+</section>
+<section class="dt prose" id="calc-how" data-in="calc" data-h="계산 방법과 한계" data-x="1">
+<div><h3>주가</h3><p data-t="how4"></p></div>
+<div><h3>해마다 버는 순이익의 처음 값</h3><p data-t="how2"></p></div>
+<div><h3>목표주가와 계산한 주가의 시점</h3><p data-t="how5"></p></div>
+<div><h3>메모리 가격을 직접 바꿀 때</h3><p data-t="how1"></p></div>
+<div><h3>정한 순이익을 메모리 가격과 비교할 때</h3><p data-t="how3"></p></div>
+<div><h3>넣지 않은 것</h3><p data-t="how6"></p></div>
+</section>
+<section class="dt" id="calc-mine" data-in="calc" data-h="가격 직접 넣기" data-x="1">
+<p class="d">주가를 적으면 그 주가가 되는 데 필요한 순이익을 보여 드립니다. 칸에는 증권사 목표주가의 평균이 먼저 들어 있습니다.</p><div data-v="cxbuy"></div>
+</section>
+<section class="dt" id="calc-set" data-in="calc" data-h="바꾼 값" data-x="1">
+<div class="lv0" data-v="cxlive"></div><div data-v="cxset"></div>
+</section>
+<section class="dt" id="calc-got" data-in="calc" data-h="받은 계산" data-x="1">
+<div data-v="cxgot"></div>
+</section>
+
 </div>
-<dialog class="sheet" id="sheet" aria-labelledby="sh-t"><div class="shh"><i class="grab" aria-hidden="true"></i><h2 id="sh-t"></h2><button type="button" class="shx" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="shb"></div><div class="shf"><button type="button">닫기</button></div></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sh-t"><div class="shh"><i class="grab" aria-hidden="true"></i><h2 id="sh-t" tabindex="-1"></h2><button type="button" class="shx" aria-label="닫기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="shb"></div><div class="shf"><button type="button">닫기</button></div></dialog>
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
-<script src="app.js?v=2276a514"></script>
-<script src="views.js?v=ffe7a9ac"></script>
+<script src="app.js?v=a571ecde"></script>
+<script src="views.js?v=084c087c"></script>
 </body>
 </html>
