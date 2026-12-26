@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5ac2283d">
+<link rel="stylesheet" href="style.css?v=fba56100">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -66,7 +66,7 @@
 </div>
 
 <div id="calc" role="tabpanel" aria-labelledby="t-calc" hidden>
-  <section class="board cx"><div class="bh"><h1 data-t="calch"></h1><p class="cap wideonly" data-t="cxhint"></p><div class="fitw"><p class="lab wideonly">두 회사를 한 번에 맞추기</p><div class="fit" role="group" aria-label="이 주가에 맞추기" data-v="cxfit"></div><p class="cap wideonly" data-t="cxfirst"></p></div></div>
+  <section class="board cx"><div class="bh"><h1 data-t="calch"></h1><p class="lead" data-t="cxlead"></p><p class="cap wideonly" data-t="cxhint"></p><div class="fitw"><p class="lab wideonly">두 회사를 한 번에 맞추기</p><div class="fit" role="group" aria-label="이 주가에 맞추기" data-v="cxfit"></div><p class="cap wideonly" data-t="cxfirst"></p></div></div>
   <div class="bg"><div class="rc" role="group" aria-label="회사" data-v="cxco"></div><p class="nt1" data-t="cxgap"></p><div data-v="cxrul"></div><p class="c2"><span data-t="cxcap"></span> <button type="button" class="lnk" data-open="calc-ref">다른 때와 비교하기</button></p></div>
   <div class="st1" data-v="cxst"></div></section>
   <div class="cx-band" data-v="cxband"></div>
@@ -389,7 +389,7 @@
 <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다. 화면의 숫자는 반올림한 값이어서, 더하면 합계와 1 정도 차이가 날 수 있습니다.</p>
 </section>
 <section class="dt" id="calc-ref" data-in="calc" data-h="다른 때와 비교하기" data-x="1">
-<div class="lv0" data-v="cxlive"></div><p class="d">해마다 버는 순이익이 이만큼일 때의 주가입니다. 줄을 누르면 두 회사 모두 그 이익으로 계산합니다.</p><div data-v="cxref"></div><p class="note">큰 숫자는 계산한 주가(원)이고, 작은 숫자는 해마다 버는 순이익(원)입니다.</p>
+<div class="lv0" data-v="cxlive"></div><p class="d" data-t="cxrefsay"></p><div data-v="cxref"></div><p class="note">큰 숫자는 계산한 주가(원)이고, 작은 숫자는 해마다 버는 순이익(원)입니다.</p>
 </section>
 <section class="dt" id="calc-price" data-in="calc" data-h="메모리 가격으로 정하기" data-x="1">
 <div class="lv0" data-v="cxlive"></div><p class="d">증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다.</p>
@@ -421,7 +421,7 @@
 <div><h3>넣지 않은 것</h3><p data-t="how6"></p></div>
 </section>
 <section class="dt" id="calc-mine" data-in="calc" data-h="가격 직접 넣기" data-x="1">
-<p class="d">주가를 적으면 그 주가가 되는 데 필요한 순이익을 보여 드립니다. 칸에는 증권사 목표주가의 평균이 먼저 들어 있습니다.</p><div data-v="cxbuy"></div>
+<p class="d" data-t="cxminesay"></p><div data-v="cxbuy"></div>
 </section>
 <section class="dt" id="calc-set" data-in="calc" data-h="바꾼 값" data-x="1">
 <div class="lv0" data-v="cxlive"></div><div data-v="cxset"></div>
@@ -436,6 +436,6 @@
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
 <script src="app.js?v=a571ecde"></script>
-<script src="views.js?v=084c087c"></script>
+<script src="views.js?v=45aaae6d"></script>
 </body>
 </html>
