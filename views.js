@@ -242,7 +242,7 @@ const V = {
   supplylist(box) { const v = D('supply').filter((r) => r.kind !== '재고' && !['04', '05', '06', '08', '09'].includes(r.id)).sort(by('order')); box.replaceChildren(...(v.length ? [E('h3', 'cap gap28', '새로 나온 증설 소식'), ...rows(box, [['항목'], ['내용'], ['출처', 'nw']], v.map((r) => [b(r.item), r.detail, src(r)]), {say: 1})] : [])); },
 
   // ----- HBM -----
-  hbmfacts(box) { const k = D('brokers').find((r) => r.co === 'sec' && r.house === '키움증권' && r.y2028), c = (one('cons', (r) => r.co === 'sec' && r.period === '2028') || {}).op; box.replaceChildren(facts([...D('hbmfacts')].sort(by('order')).map((r) => (/영업이익에서/.test(r.item) && r.source === '키움증권' && k && c ? {...r, note: `${r.note} 이 증권사의 2028년 영업이익 전망은 ${n(k.y2028, 0)}조 원으로, 증권사 평균 ${n(c, 0)}조 원의 ${n((k.y2028 / c) * 100, 0)}%입니다.`} : r)), true, box.clientWidth >= 700, (r) => (/영업이익에서/.test(r.item) ? '다른 이익이 크게 줄어든다고 보아 커진 비중입니다.' : ''))); },
+  hbmfacts(box) { const k = D('brokers').find((r) => r.co === 'sec' && r.house === '키움증권' && r.y2028), c = (one('cons', (r) => r.co === 'sec' && r.period === '2028') || {}).op; box.replaceChildren(facts([...D('hbmfacts')].filter((r) => r.id !== '7' || !hbmrev()).sort(by('order')).map((r) => (/영업이익에서/.test(r.item) && r.source === '키움증권' && k && c ? {...r, note: `${r.note} 이 증권사의 2028년 영업이익 전망은 ${n(k.y2028, 0)}조 원으로, 증권사 평균 ${n(c, 0)}조 원의 ${n((k.y2028 / c) * 100, 0)}%입니다.`} : r)), true, box.clientWidth >= 700, (r) => (/영업이익에서/.test(r.item) ? 'HBM의 이익은 늘고 다른 이익은 크게 줄어든다고 보아 커진 비중입니다.' : r.id === '2' && hbmpx() ? `약 ${n(hbmpx())}배로 오르는 전망입니다.` : ''))); },
 
   // 증설 공장: 한 줄이 공장 하나, 가로가 2025~2031년. 누르면 일정과 금액이 나온다
   fabline(box) {
@@ -333,17 +333,17 @@ const V = {
   hbmsup(box) { const f = D('sharefc').filter((r) => r.product === 'hbm' && r.sec).sort(by('period')), [x, z] = [f[f.length - 2] || f[0], last(f)]; cols(box, {h: 230, max: 96, noax: true, ticks: [0, Math.max(...['sec', 'hyn', 'mu'].flatMap((k) => [x[k], z[k]]))], c: [C.g[3], C.g[0]], names: [x.period, `${z.period} 전망`], label: 'HBM 출하량 점유율', lab: 'all', all: true, fl: (v) => n(v, 0), ft: (v) => `${n(v, 0)}%`, rows: [['hyn', B], ['sec', A], ['mu', '마이크론']].map(([k, t]) => ({x: t, v: [x[k], z[k]]}))}); },
   share3(box) {
     const p = box.dataset.k, v = D('share').filter((r) => r.product === p).sort(by('quarter')), L = [['sec', A, C.a], ['hyn', B, C.b], ...(p === 'nand' ? [['kiox', '키옥시아', C.c3, 1]] : [['mu', '마이크론', C.c3, 1]]), ...(p === 'dram' ? [['cxmt', 'CXMT', C.c3, '2 3']] : p === 'nand' ? [['ymtc', 'YMTC', C.c3, '2 3']] : [])];
-    lines(box, {h: 300, names: true, ticks: [0, 20, 40, 60], x0: 0, x1: v.length - 1, xt: v.map((r, i) => [i, qx(r.quarter)]).filter(([i]) => box.clientWidth >= 420 || (v.length - 1 - i) % 2 === 0), fv: (x) => n(x, 0), ft: (x) => `${n(x, 0)}%`, label: `${{dram: 'D램', nand: '낸드', hbm: 'HBM'}[p]} 매출 점유율`, series: L.map(([k, nm, c, dash]) => ({name: nm, end: nm, c, dash, pts: v.map((r, i) => ({x: i, v: r[k], t: Q(r.quarter)})).filter((r) => num(r.v))}))});
+    lines(box, {h: box.clientWidth < 480 ? 240 : 280, names: true, brk: 1, ticks: Array.from({length: Math.ceil(Math.max(...v.flatMap((r) => L.map(([k]) => r[k] || 0))) / 20) + 1}, (_, i) => i * 20), x0: 0, x1: v.length - 1, xt: v.map((r, i) => [i, Q(r.quarter).slice(2)]).filter(([i]) => box.clientWidth >= 520 || (v.length - 1 - i) % 2 === 0), fv: (x) => n(x, 0), ft: (x) => `${n(x, 0)}%`, label: `${{dram: 'D램', nand: '낸드', hbm: 'HBM'}[p]} 매출 점유율`, series: L.map(([k, nm, c, dash]) => ({name: nm, c, dash, dots: 1, pts: v.map((r, i) => ({x: i, v: r[k], t: Q(r.quarter)})).filter((r) => num(r.v))}))});
   },
   sharetab(box) {
-    const g = (p, k) => one('share_now', (r) => r.key === `${p}-${k}`), cell = (p, k) => { const r = g(p, k); return r ? [`${n(r.value, 0)}%`, sm(r.chg === null ? '' : r.chg === 0 ? '같음' : P(r.chg, 0, box.clientWidth < 560 ? '%p' : '%포인트'))] : '–'; };
+    const g = (p, k) => one('share_now', (r) => r.key === `${p}-${k}`), cell = (p, k) => { const r = g(p, k); return r ? [`${n(r.value, 0)}%`, sm(r.chg === null ? '' : r.chg === 0 ? '같음' : P(r.chg, 0, box.clientWidth < 560 ? '%p' : '%포인트'))] : ({dram: 'cxmt', nand: 'kiox ymtc', nandbit: 'kiox ymtc', hbm: 'cxmt'}[p] + ' sec hyn mu').includes(k) ? sm('미확인') : '–'; };
     const qs = ['dram', 'nand', 'nandbit', 'hbm'].map((p) => one('share_now', (r) => r.product === p).quarter), same = qs.every((q) => q === qs[0]), hd = (t, i) => [same ? t : [t, sm(qx(qs[i]))], 'r'];
     box.replaceChildren(table([[same ? `${Q(qs[0])} 점유율` : '점유율'], hd('D램 매출', 0), hd('낸드 매출', 1), hd('낸드 출하량', 2), hd('HBM 매출', 3)], ['sec', 'hyn', 'mu', 'kiox', 'cxmt', 'ymtc'].map((k) => [b(MK[k]), ...['dram', 'nand', 'nandbit', 'hbm'].map((p) => cell(p, k))]), {tight: box.clientWidth < 560}));
   },
   caps(box) {
-    const w = box.clientWidth < 560, cap = new Map(D('capacity').map((r) => [{SEC: 'sec', HYN: 'hyn', CXMT: 'cxmt'}[r.id], r])), L = D('caps').filter((r) => box.dataset.p.split(',').includes(r.product)).sort(by('order')), solo = box.dataset.p === 'HBM', num2 = (v) => `${n(v, v % 1 ? 1 : 0)}만 장`, short = (t) => (w ? t.replace('만 장', '만') : t);
-    const row = (r) => { const c = r.product === 'D램' ? cap.get(r.co) : null, S = [...(c ? [[c.source, c.url]] : []), ...(r.src || [])].flatMap(([t, u], i) => [i ? ', ' : '', link(t, u)]), v = [c ? num2(c.end2026) : r.y2026, c ? num2(c.end2027) : r.y2027, r.y2028].map((x) => (x ? short(x) : '–')); return w ? [[b(r.maker), sm(S)], ...v] : [b(r.maker), ...v, S]; };
-    box.replaceChildren(table([[w ? '월 웨이퍼(장)' : '월 생산능력'], ['2026년 말', 'r'], ['2027년 말', 'r'], ['2028년', 'r'], ...(w ? [] : [['출처', 'pl']])], box.dataset.p.split(',').flatMap((p) => [...(solo ? [] : [{c: 'grp', k: [p]}]), ...L.filter((r) => r.product === p).map(row)]), w ? {tight: true} : {w: [22, 16, 16, 18, 28]}), L.some((r) => r.note) ? E('p', 'note', L.filter((r) => r.note).map((r) => `${r.maker}${r.product === 'D램' ? '' : ` ${r.product}`}: ${r.note}`).join(' ')) : '');
+    const w = box.clientWidth < 560, cap = new Map(D('capacity').map((r) => [{SEC: 'sec', HYN: 'hyn', CXMT: 'cxmt'}[r.id], r])), L = D('caps').filter((r) => box.dataset.p.split(',').includes(r.product)).sort(by('order')), solo = box.dataset.p === 'HBM', num2 = (v) => `${n(v, v % 1 ? 1 : 0)}만 장`, short = (t) => (w ? t.replace('만 장', '만') : t), has = L.filter((r) => r.y2028).length > L.length / 3;
+    const row = (r) => { const c = r.product === 'D램' ? cap.get(r.co) : null, S = [...(c ? [[c.source, c.url]] : []), ...(r.src || [])].flatMap(([t, u], i) => [i ? ', ' : '', link(t, u)]).concat(solo ? [`, ${md(r.asof)}`] : []), v = [c ? num2(c.end2026) : r.y2026, c ? num2(c.end2027) : r.y2027, ...(has ? [r.y2028] : [])].map((x) => (x ? short(x) : '–')); return w ? [[b(r.maker), sm(S)], ...v] : [b(r.maker), ...v, S]; };
+    box.replaceChildren(table([[solo ? (w ? 'HBM용 월 웨이퍼(장)' : 'HBM용 월 생산능력') : w ? '월 웨이퍼(장)' : '월 생산능력'], ['2026년 말', 'r'], ['2027년 말', 'r'], ...(has ? [['2028년', 'r']] : []), ...(w ? [] : [['출처', 'pl']])], box.dataset.p.split(',').flatMap((p) => [...(solo ? [] : [{c: 'grp', k: [p]}]), ...L.filter((r) => r.product === p).map(row)]), w ? {tight: true} : {w: has ? [22, 16, 16, 18, 28] : [26, 20, 20, 34]}), L.some((r) => r.note) || !has ? E('p', 'note', [...L.filter((r) => r.note).map((r) => `${r.maker}${r.product === 'D램' ? '' : ` ${r.product}`}: ${r.note}`), ...(has ? [] : L.filter((r) => r.y2028).map((r) => `${r.maker}의 2028년 값은 ${r.y2028}입니다.`))].join(' ')) : '');
   },
   move(box) {
     const x = +$('#mshare').value, p = +$('#mprice').value, m = window.PAGE.move(x, p); $('#v-mshare').textContent = `${x}%포인트`; $('#v-mprice').textContent = p ? `−${p}%` : '0%';
@@ -379,7 +379,7 @@ const glide = (i, keepState, putBack) => {
   const end = (e) => { if (d && e.type === 'pointercancel' && d.moved) { if (putBack) putBack(d.was); else { i.value = d.was; fire(); } } d = null; l.parentElement.classList.remove('hold'); }; ['pointerup', 'pointercancel'].forEach((k) => l.addEventListener(k, end)); return l;
 };
 const slider = (id, t, lo, hi, st, on, f) => { const o = E('output', {for: id, id: id.replace(/^m-/, 'o-').replace(/^(?!o-)/, 'v-')}), i = E('input', {type: 'range', id, min: lo, max: hi, step: st}); const step = (z) => { const v = Math.min(hi, Math.max(lo, +(+i.value + z * st).toFixed(2))); if (v === +i.value) return; i.value = v; i.dispatchEvent(new Event('input', {bubbles: true})); }; i.addEventListener('input', () => { o.textContent = f(+i.value); on(+i.value); }); return E('div', 'sl', E('label', {for: id}, t), o, E('div', 'rul', press('−', `${t} 낮추기`, () => step(-1)), E('div', 'cx-w', i, glide(i)), press('+', `${t} 높이기`, () => step(1)))); };
-$('#mv0').replaceChildren(slider('mshare', '메모리 3사의 D램 점유율 하락 폭', 0, 10, 1, () => {}, (v) => `${v}%포인트`), slider('mprice', 'D램 평균 가격 하락 폭', 0, 30, 1, () => {}, (v) => (v ? `−${v}%` : '0%'))); $('#mshare').value = 3; $('#mprice').value = 0;
+$('#mv0').replaceChildren(slider('mshare', '옮겨 가는 D램 점유율', 0, 10, 1, () => {}, (v) => `${v}%포인트`), slider('mprice', 'D램 평균 가격 하락 폭', 0, 60, 1, () => {}, (v) => `${v}%`)); $('#mshare').value = 3; $('#mprice').value = 0;
 
 // ---------- 수급 계산기 ----------
 const SIM = {base: [22, 50, 2, 23, 33, 2], ubs: [24.5, 79, 2, 23, 33, 2], jpm: [22, 50, 2, 27, 23, 2]}, sv = [...SIM.base], SN = ['D램 공급 증가율', '서버·AI 수요 증가율', '그 외 수요 증가율(PC, 스마트폰 등)'], LIM = [[5, 40, .5], [0, 100, 1], [-20, 20, 1]];
@@ -673,7 +673,7 @@ Object.assign(V, {
     const L = changed(); box.replaceChildren(L.length ? E('ul', 'chg', L.map((x) => { const e = E('button', {type: 'button', class: 'un', 'aria-label': `${x.t} 처음 값으로`}, '처음 값으로'); e.addEventListener('click', () => change(() => { delete S.set[x.k]; })); return E('li', '', E('span', '', x.t, b(x.v), sm(`처음 ${x.was}`)), e); })) : E('p', 'chg0', COS.every(([co]) => goalOk(co)) ? `바꾼 값이 없습니다. 증권사 이익 전망과 목표주가 평균(${md(targets('sec').at)} 집계)을 그대로 쓰고 있습니다.` : '바꾼 값이 없습니다. 증권사 이익 전망과 지금 주가를 그대로 쓰고 있습니다.'));
   },
   // 창 안에서 값을 바꾸는 동안에도 결과가 보이게 맨 위에 붙인다
-  cxlive(box) { const {r} = cur2(); box.replaceChildren(E('p', '', '계산한', E('br'), '주가'), ...COS.map(([co, nm, c]) => E('p', '', dot(`var(--${c})`), nm, b(about(r[co].value))))); },
+  cxlive(box) { const {r} = cur2(); box.replaceChildren(E('p', '', '계산한', E('br'), '주가'), ...COS.map(([co, nm, c]) => E('p', '', dot(`var(--${c})`), nm, b(about(r[co].value)), num(r[co].now) ? E('small', 'nowp', `지금 ${man(r[co].now)} 원`) : ''))); },
   // 2029년 이후의 이익이 많은지 적은지 견주어 볼 금액. 줄을 누르면 두 회사 모두 그 이익으로 계산한다
   cxref(box) {
     const {o, r} = cur2(), y = YR(), keep = VM.keep(D('rates')), last1 = (co) => [...D('annual')].filter((q) => q.co === co).sort(by('year')).pop(), roe = (co) => one('roe_avg', (q) => q.co === co), avgq = (co, a, z) => { const v = D('histq').filter((q) => +q.quarter.slice(0, 4) >= a && +q.quarter.slice(0, 4) <= z).map((q) => q[`${co}_op`]).filter(num); return sum(v) / v.length; }, after5 = (co) => avgq(co, 2019, 2023) / avgq(co, 2017, 2018), w30 = one('omdia', (q) => +q.year === 2030), w26 = one('omdia', (q) => +q.year === 2026), lv = w30 && w26 ? (w30.asp / w26.asp) * avgOf(base0(), 2026) : null, yy = last1('sec').year;
@@ -850,17 +850,17 @@ Object.assign(V, {
   },
   // 웨이퍼 한 장의 매출을 칩을 쌓은 높이로 그린다
   hbmstack(box) {
-    const h = one('hbm_chg'), v = [['범용 D램', `${h.year}년 전망`, 100, 'c'], ['HBM', `${h.year - 1}년`, h.ratio0, 'h'], ['HBM', `${h.year}년 전망`, h.ratio1, 'h n']], wide = box.clientWidth >= 480, f = frame(box, wide ? 286 : 244, v.map((x) => `${x[0]} ${x[1]} ${n(x[2], 0)}`).join(', ')), W = f.w / 3, u = 5, H = (f.h - 92) / (Math.max(...v.map((x) => x[2])) / u), w = Math.min(92, W * .62), dx = 13, dy = 9, base = f.h - 46;
+    const h = one('hbm_chg'), v = [['범용 D램', `${h.year}년 전망`, 100, 'c'], ['HBM', `${h.year}년 전망`, h.ratio1, 'h n']], wide = box.clientWidth >= 480, f = frame(box, wide ? 286 : 244, v.map((x) => `${x[0]} ${x[1]} ${n(x[2], 0)}`).join(', ')), W = f.w / v.length, u = 5, H = (f.h - 92) / (Math.max(...v.map((x) => x[2])) / u), w = Math.min(92, W * .62), dx = 13, dy = 9, base = f.h - 46;
     v.forEach(([t, y, x, c], i) => { const k = Math.max(1, Math.round(x / u)), x0 = W * (i + .5) - (w + dx) / 2, top = base - k * H; f.g.append(G('path', {d: `M${x0} ${top}l${dx} ${-dy}h${w}l${-dx} ${dy}z`, class: `st ${c}`}), G('path', {d: `M${x0 + w} ${top}l${dx} ${-dy}v${k * H}l${-dx} ${dy}z`, class: `ss ${c}`}));
       for (let j = 0; j < k; j++) f.g.append(G('rect', {x: x0, y: base - (j + 1) * H, width: w, height: H - 1.6, class: `sd ${c}`})); f.g.append(text(x0 + (w + dx) / 2, top - dy - 9, n(x, 0), 'middle', 'big'), text(W * (i + .5), base + 21, t, 'middle', 'k'), text(W * (i + .5), base + 39, y, 'middle')); });
   },
   // 웨이퍼 한 장에 칩 100개를 놓고 회사별 점유율만큼 색을 칠한다
   wafermap(box) {
-    const P3 = [['dram', 'D램'], ['nand', '낸드'], ['hbm', 'HBM']], v = D('share_now').filter((r) => r.product === pick.prod).sort((x, y) => y.value - x.value), col = {sec: 'w1', hyn: 'w2', mu: 'w3', kiox: 'w3'}, rest = Math.round(100 - v.reduce((t, r) => t + r.value, 0)), L = [...v.map((r) => [MK[r.maker], Math.round(r.value), col[r.maker] || 'w4', r.chg]), ...(rest > 0 ? [['그 외', rest, 'w5', null]] : [])];
-    const sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}); seg(sg, P3, 'prod', () => { again(box, 'wafermap')(); ['shareline', 'sharecap', 'wafercap'].forEach(say); draw('sharelines'); });
+    const P3 = [['dram', 'D램'], ['nand', '낸드'], ['hbm', 'HBM']], v = D('share_now').filter((r) => r.product === pick.prod).sort((x, y) => y.value - x.value), col = {sec: 'w1', hyn: 'w2', mu: 'w3', kiox: 'w6'}, rest = Math.round(100 - v.reduce((t, r) => t + r.value, 0)), L = [...v.map((r) => [MK[r.maker], Math.round(r.value), col[r.maker] || 'w4', r.chg, LAND[r.maker]]), ...(rest > 0 ? [['그 외', rest, D('share').some((r) => r.product === pick.prod && num(r.mu)) && !v.some((r) => r.maker === 'mu') ? 'w3' : 'w5', null, D('share').some((r) => r.product === pick.prod && num(r.mu)) && !v.some((r) => r.maker === 'mu') ? '마이크론 포함' : '']] : [])];
+    const sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}); seg(sg, P3, 'prod', () => { again(box, 'wafermap')(); ['sharelead', 'shareline', 'sharecap', 'wafercap', 'sharewhy', 'sharewhysrc'].forEach(say); draw('sharelines'); });
     const NX = 11, NY = 12, cells = []; for (let x = 0; x < NX; x++) for (let y = 0; y < NY; y++) cells.push([x, y, ((x - 5) * 1.1) ** 2 + (y - 5.5) ** 2]); const use = cells.sort((p, q) => p[2] - q[2]).slice(0, 100).sort((p, q) => p[0] - q[0] || p[1] - q[1]), cw = 15.4, ch = 14, S = 200, g = G('svg', {viewBox: `0 0 ${S} ${S}`, role: 'img', 'aria-label': L.map(([t, x]) => `${t} ${x}%`).join(', ')}); let i = 0;
     g.append(G('path', {d: `M${S / 2 - 6} ${S - 4.2}a96 96 0 1 1 12 0l-6 -5z`, class: 'wb'})); L.forEach(([t, k, c]) => { for (let j = 0; j < k && i < 100; j++, i++) { const [x, y] = use[i]; g.append(G('rect', {x: S / 2 + (x - 5) * cw - cw / 2 + .9, y: S / 2 + (y - 5.5) * ch - ch / 2 + .9, width: cw - 1.8, height: ch - 1.8, rx: 1.6, class: c})); } });
-    box.replaceChildren(sg, E('div', 'wfr', g, E('ul', '', L.map(([t, x, c, d]) => E('li', '', E('i', {class: c, 'aria-hidden': 'true'}), E('span', '', t), b(`${x}%`), num(d) ? sm(d === 0 ? '같음' : P(d, 0, '%p')) : sm(''))))));
+    box.replaceChildren(sg, E('div', 'wfr', g, E('ul', '', L.map(([t, x, c, d, l]) => E('li', '', E('i', {class: c, 'aria-hidden': 'true'}), E('span', '', t, l ? sm(l) : ''), b(`${x}%`), num(d) ? sm(d === 0 ? '같음' : P(d, 0, '%p')) : sm(''))))));
   },
   // 공장 그림 하나가 새 공장 한 곳이다. 수율이 안정되는 해에 놓는다
   fabmap(box) {
@@ -961,7 +961,7 @@ const asking = (t) => String(t).replace(/이끄는지, 물량이 이끄는지$/,
 const first = (x) => { const t = String(x), m = /^.{12,}?[다요]\.(?=\s)/.exec(t); return m ? [m[0], t.slice(m[0].length).trim()] : [t, '']; };
 const askCard = (box, q, now, L, next) => {
   const open = box.dataset.all === '1', bt = E('button', {type: 'button', class: 'aq', 'aria-expanded': String(open)}, E('span', '', b(q), now ? sm(now) : ''), E('i', {class: 'chev', 'aria-hidden': 'true'})), body = E('div', 'two', L.map(([t, x, c]) => { const [p, r] = first(x); return E('div', '', E('h3', c, t), E('p', '', p, r ? E('span', 'rest', ` ${r}`) : '')); })), nx = next ? E('p', 'nx', b('다음에 확인할 자료'), ' ', next) : '';
-  const flip = () => { const on = box.dataset.all !== '1'; box.dataset.all = on ? '1' : ''; box.classList.toggle('open', on); bt.setAttribute('aria-expanded', String(on)); gloss(); }; bt.addEventListener('click', flip); body.addEventListener('click', (e) => { if (!e.target.closest('a') && !String(getSelection())) flip(); }); box.classList.toggle('open', open); box.replaceChildren(bt, body, nx);
+  const flip = () => { const on = box.dataset.all !== '1'; box.dataset.all = on ? '1' : ''; box.classList.toggle('open', on); bt.setAttribute('aria-expanded', String(on)); gloss(); }; bt.addEventListener('click', flip); body.addEventListener('click', (e) => { if (!e.target.closest('a,.term') && !String(getSelection())) flip(); }); box.classList.toggle('open', open); box.replaceChildren(bt, body, nx);
 };
 
 // ---------- 두 종목의 주가와 목표주가, 배당 ----------
@@ -1083,6 +1083,203 @@ Object.assign(V, {
 });
 // 창에서 다른 화면으로 건너간다. 뒤로 가면 창이 아니라 창을 열기 전의 화면으로 돌아온다
 const hop = (id) => { popping = true; sh.close(); since = Date.now(); open(id); };
+// ---------- HBM과 점유율: 시장이 커지는 영향과 점유율이 바뀌는 영향을 나누어 보여 준다 ----------
+const TIMES = {두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6}, NM3 = [['sec', A], ['hyn', B], ['mu', '마이크론']], LAND = {mu: '미국', kiox: '일본', cxmt: '중국', ymtc: '중국'};
+const times = (v) => { const k = Math.round(v), w = Object.keys(TIMES).find((x) => TIMES[x] === k); return w && Math.abs(v - k) < .25 ? `약 ${w} 배` : `약 ${n(v)}배`; }, pp = (v) => `${n(Math.abs(v), 0)}%포인트`;
+// 짧은 제목 뒤에 설명을 한두 문장씩 적는다. 내용이 없는 줄은 뺀다
+const why = (...L) => L.filter((x) => x && x[1]).map(([h, ...k]) => E('p', '', b(h), ...k));
+// HBM 시장 규모(회사 발표)에 업체별 매출 점유율(조사업체 전망)을 곱한다. 문장에서 숫자를 읽지 못하면 null을 돌려주고, 화면은 다른 문장과 그림을 쓴다
+const hbmrev = () => {
+  const a = one('hbmfacts', (r) => r.id === '1'), c = one('hbmfacts', (r) => r.id === '7'); if (!a || !c) return null;
+  const m = /(\d{4})년 약 ([\d,.]+)억 달러/.exec(a.value), k = /(\d{4})년의 약 (\S+?) ?배/.exec(a.note || ''), x = k && (TIMES[k[2]] || +k[2]); if (!m || !x || +k[1] !== +m[1] - 1) return null;
+  const y1 = +m[1], y0 = y1 - 1, sen = String(c.note || '').split(/(?<=다)\. ?/), read = (t) => Object.fromEntries(NM3.map(([q, nm]) => { const r = new RegExp(`${nm}[은는]? (\\d+(?:\\.\\d+)?)%`).exec(t); return [q, r ? +r[1] : null]; })), all3 = (v) => NM3.reduce((t, [q]) => t + v[q], 0);
+  const z = read(`${c.value}, ${sen.find((t) => !t.includes(`${y0}년`) && /마이크론/.test(t)) || ''}`), p = read(sen.find((t) => t.startsWith(`${y0}년`)) || ''), ok = (v) => NM3.every(([q]) => v[q] > 0) && all3(v) <= 101; if (!c.value.startsWith(`${y1}년`) || !ok(z) || !ok(p)) return null;
+  const T1 = +m[2].replace(/,/g, ''), T0 = T1 / x, fx = one('usdkrw').fx, mk = (T, v) => ({usd: T, all: T * fx / 1e4, sh: v, ...Object.fromEntries(NM3.map(([q]) => [q, T * v[q] / 100 * fx / 1e4]))}), A0 = mk(T0, p), A1 = mk(T1, z);
+  return {y0, y1, x, fx, a: A0, z: A1, up: Object.fromEntries(NM3.map(([q]) => [q, A1[q] / A0[q]])), src: [a, c], etc: 100 - all3(z)};
+};
+// 100일이 지난 증권사 전망은 쓰지 않는다(다른 화면과 같은 기준)
+const fresh = (d) => Date.parse(asof()) - Date.parse(d) <= 100 * 864e5;
+// 이익 카드에 쓰는 증권사 추정: SK하이닉스의 직전 해 비중(유진투자증권), 두 회사의 HBM 영업이익 합계(키움증권). 이익 비중의 연도가 같을 때만 쓴다
+const PROFIT = {y: '2026', was: 37, op: [39, 132], on: '2026-11-16', src: [['SBS Biz, 12월 21일', 'https://biz.sbs.co.kr/article_hub/20000353961?division=NAVER'], ['파이낸셜포스트, 11월 16일', 'https://www.financialpost.co.kr/news/articleView.html?idxno=301309']]};
+const hbmfc = () => D('sharefc').filter((r) => r.product === 'hbm' && r.sec).sort(by('period')), hbmh0 = T.hbmh, hbmcap0 = T.hbmcap;
+// 이익에서 HBM이 차지하는 비중은 보도된 문장에서 읽는다
+const hbmpart = () => {
+  const r = one('durable', (x) => x.id === '04'); if (!r) return null; const a = /(\d{4})년 영업이익의 약? ?(\d+)%/.exec(r.sec), c = /약 (\d+)%는[^.]*범용 D램/.exec(r.sec), z = /(\d{4})년 영업이익 가운데 [\d.,]+조 원\(약 (\d+)%\)/.exec(r.hyn);
+  return a && z && a[1] === z[1] ? {year: a[1], sec: +a[2], hyn: +z[2], conv: c ? +c[1] : null, r} : null;
+};
+// 100%를 나눈 가로 막대. L: [이름, 값, 색, 안에 적을 말]
+const b100 = (t, L) => E('div', {class: 'b100', role: 'img', 'aria-label': `${t}: ${L.map((x) => `${x[0]} ${n(x[1], 0)}%`).join(', ')}`}, E('b', '', t), E('div', '', L.filter((x) => x[1] > 0).map(([, v, c, w]) => E('span', {class: c, style: `flex:${v} 1 0`}, w ? E('i', '', w) : ''))));
+// D램 점유율이 x%포인트 바뀔 때 한 회사의 2027년 영업이익이 달라지는 금액(점유율만큼 출하가 바뀐다고 본다)
+const swing = (co, x) => { const g = (k) => one('share_now', (r) => r.key === `dram-${k}`).value; return window.PAGE.move(-x * (g('sec') + g('hyn') + g('mu')) / g(co), 0)[co].share; };
+const MKT = {q: '2026Q3', x: 4.7, src: ['아주경제, 12월 18일', 'https://www.ajunews.com/view/20261218150443163']};
+// 점유율 x%포인트를 한 회사가 다른 회사에서 가져오거나, 메모리 3사가 지금 점유율에 비례해 다른 업체에 내준다
+const shift = (to, x, p) => { const g = (k) => one('share_now', (r) => r.key === `dram-${k}`).value, all = g('sec') + g('hyn') + g('mu'), z = to === 'etc' ? window.PAGE.move(x, p) : null; return Object.fromEntries(COS.map(([k]) => [k, z ? z[k] : window.PAGE.move((k === to ? -x : x) * all / g(k), p)[k]])); };
+let mvok = false;
+const mvset = () => { const d = duel(); pick.mvd = d.w; $('#mshare').value = Math.min(10, Math.round(d.x)); $('#mprice').value = 0; $$('#mv0 input').forEach(range); };
+const mv0 = () => {
+  if (mvok) return; mvok = true; mvset(); const sg = E('div', {class: 'seg', role: 'group', 'aria-label': '점유율을 가져가는 쪽'}), draw2 = () => { draw('move'); say('move'); }, put1 = () => seg(sg, [['sec', A], ['hyn', B], ['etc', '다른 업체']], 'mvd', draw2), un1 = E('button', {type: 'button', class: 'un'}, '처음 값으로');
+  un1.addEventListener('click', () => { mvset(); put1(); draw2(); }); put1(); $('#mv0').before(E('div', 'mvw', E('div', 'mvh', b('D램 점유율을 누가 가져가나요?'), un1), sg));
+};
+const duel = () => { const g = (k) => one('share_now', (r) => r.key === `dram-${k}`), [a, c] = [g('sec'), g('hyn')], lose = (num(a.chg) ? a.chg : 0) < (num(c.chg) ? c.chg : 0) ? a : c, x = num(lose.chg) && lose.chg <= -1 ? -lose.chg : 3, l = lose === a ? 'sec' : 'hyn', w = l === 'sec' ? 'hyn' : 'sec'; return {x, l, w, real: num(lose.chg) && lose.chg <= -1, row: lose}; };
+Object.assign(T, {
+  hbmh: () => {
+    const r = hbmrev(); if (!r) return hbmh0(); const top = (v) => NM3.reduce((p, q) => (v.sh[q[0]] > v.sh[p[0]] ? q : p))[0], ch = top(r.a) !== top(r.z), g = [r.up.sec, r.up.hyn], lo = Math.min(...g), hi = Math.max(...g);
+    const end = lo >= 1.1 ? '두 회사 모두 더 많이 팔 전망입니다' : hi <= .9 ? '두 회사 모두 덜 팔 전망입니다' : hi >= 1.1 && lo <= .9 ? `${r.up.sec > r.up.hyn ? A : B}만 더 많이 팔 전망입니다` : '두 회사의 판매는 크게 바뀌지 않을 전망입니다';
+    return ch ? `${r.y1}년 HBM 1위가 바뀌${hi <= .9 ? '고' : '어도'}, ${end}` : `${r.y1}년 HBM 시장에서, ${end}`;
+  },
+  hbmlead: () => {
+    const r = hbmrev(); if (!r) return ''; const top = (v) => NM3.reduce((p, q) => (v.sh[q[0]] > v.sh[p[0]] ? q : p)), p = top(r.a), z = top(r.z), d = (q) => r.z.sh[q] - r.a.sh[q], dn = NM3.slice(0, 2).filter(([q]) => d(q) <= -1 && r.up[q] >= 1.1).sort((x, y) => d(x[0]) - d(y[0]))[0], mk = `HBM 시장은 ${r.y0}년의 ${times(r.x)}가 될 전망입니다.`, both = r.x >= 1.1 && r.up.sec >= 1.1 && r.up.hyn >= 1.1;
+    if (p !== z) return both ? `1위는 ${p[1]}에서 ${josa(z[1], '으로', '로')} 바뀔 전망이지만, HBM 시장이 ${times(r.x)}로 커져 둘 다 매출이 늘어납니다.` : `1위는 ${p[1]}에서 ${josa(z[1], '으로', '로')} 바뀔 전망입니다. ${mk}`;
+    return dn ? `HBM 시장이 ${times(r.x)}로 커지기 때문입니다. ${josa(dn[1], '은', '는')} 점유율이 ${n(r.a.sh[dn[0]], 0)}%에서 ${n(r.z.sh[dn[0]], 0)}%로 내려가도 매출이 늘어납니다.` : mk;
+  },
+  hbmcap: () => { const r = hbmrev(); if (!r) return hbmcap0(); const [a, c] = r.src; return [link(`${a.source} 발표`, a.url), `로는 ${r.y1}년 시장이 약 ${n(r.z.usd, 0)}억 달러로, ${r.y0}년의 ${times(r.x)}입니다. 여기에 `, link(`${c.source} 전망`, c.url), `의 매출 점유율을 곱하고, 1달러를 ${n(r.fx, 0)}원으로 바꾸어 계산했습니다.`]; },
+  hbmparth: () => { const p = hbmpart(); if (!p) return '이익에서 HBM이 차지하는 비중입니다'; const m = 100 - Math.max(p.sec, p.hyn), k = Math.floor(m / 10) * 10; return k >= 60 ? `두 회사 이익의 ${k}% 이상은 HBM이 아닌 곳에서 나옵니다` : `두 회사 이익에서 HBM은 ${range2(Math.min(p.sec, p.hyn), Math.max(p.sec, p.hyn), '%')}를 차지합니다`; },
+  hbmpartcap: () => { const p = hbmpart(); return p ? `${p.year}년 영업이익에서 차지하는 비중(%), 증권사 추정` : ''; },
+  hbmpartsay: () => {
+    const p = hbmpart(); if (!p) return ''; const same = p.year === PROFIT.y, c = (co) => one('cons', (x) => x.co === co && x.period === String(+p.year + 1)), all = c('sec') && c('hyn') ? c('sec').op + c('hyn').op : 0;
+    return why(same && PROFIT.was > p.hyn + 5 ? [`${+p.year - 1}년`, `${josa(B, '은', '는')} 이익의 ${PROFIT.was}%를 HBM에서 번 것으로 추정됩니다. 그 뒤 범용 D램의 이익이 훨씬 많이 늘어, HBM의 비중은 ${n(p.hyn, 0)}%로 낮아졌습니다.`] : null, Math.max(p.sec, p.hyn) < 30 ? ['지금', '가격이 같은 폭으로 움직이면, HBM보다 범용 D램 쪽이 이익을 더 크게 바꿉니다.'] : null, same && fresh(PROFIT.on) ? [`${+p.year + 1}년`, `키움증권은 11월에 두 회사의 HBM 영업이익을 ${PROFIT.op[1]}조 원으로, ${p.year}년의 약 ${n(PROFIT.op[1] / PROFIT.op[0])}배로 전망했습니다.${all ? ` 증권사들이 보는 두 회사 영업이익 합계의 약 ${n(PROFIT.op[1] / all * 100, 0)}%입니다.` : ''}`] : null);
+  },
+  hbmpartsrc: () => {
+    const p = hbmpart(); if (!p) return ''; const same = p.year === PROFIT.y;
+    return [/idxno=56218/.test(p.r.url) ? `${A}는 키움증권, ${josa(B, '은', '는')} 유진투자증권의 추정을 보도한 ` : '증권사의 추정을 보도한 ', link(p.r.source, p.r.url), `(${md(p.r.asof)})의 값입니다.`, ...(same ? [` ${B}의 ${+p.year - 1}년 비중은 유진투자증권의 추정입니다(`, link(...PROFIT.src[0]), ').'] : []), ...(same && fresh(PROFIT.on) ? [' HBM 영업이익 전망은 ', link(...PROFIT.src[1]), ' 보도이며, 증권사들의 2027년 영업이익 전망 평균과 비교했습니다.'] : []), ' 위 그림의 매출과 이 비중은 추정한 곳이 달라, 둘을 나누어 이익률을 구할 수 없습니다.'];
+  },
+  hbmwho: () => { const [a, c] = buyers(), k = Math.floor((a.y2027 + c.y2027) / 10) * 10; return `HBM의 ${k}% 이상을 ${josa(a.name, '과', '와')} ${josa(c.name, '이', '가')} 삽니다`; },
+  hbmwhocap: () => `전체 HBM 수요(용량)에서 차지하는 비중(%), ${one('hbmdemand').source}`,
+  hbmwhosay: () => {
+    const [a, c] = buyers(), x = buyup(), g = hbmpx(), up = c.y2027 > c.y2026 + 3, s1 = one('hbmdemand').source;
+    return why(x > 1.02 ? ['양과 가격', `${s1}의 전망대로라면 2027년 HBM 수요는 용량으로 ${n(SELL.grow.v, 0)}% 늘어, 비중이 낮아지는 ${a.name}도 약 ${n((x - 1) * 100, 0)}% 더 삽니다.${g ? ` 매출이 그보다 많이 느는 것은 가격도 ${n((g - 1) * 100, 0)}% 오를 전망이기 때문입니다(트렌드포스).` : ''}`] : null, sellok() ? ['파는 회사', `2026년 엔비디아에는 ${josa(B, '이', '가')} 더 많이 파는 것으로 추정됩니다. 구글에는 ${josa(A, '이', '가')} 더 많이 판다는 추정이 있${up ? `어, 구글의 비중이 커지면 점유율은 ${A}에 유리합니다.` : '습니다.'}`] : null, ['주의할 점', `빅테크가 AI 투자를 줄이${g ? '거나 HBM 가격이 예상만큼 오르지 않으' : ''}면, HBM 매출도 전망보다 줄어들 수 있습니다.`]);
+  },
+  hbmbuynote: () => {
+    const v = one('hbmdemand'), [a, c] = buyers(), r = hbmrev(), g = hbmpx(), k = 1 + SELL.grow.v / 100, rest = [...D('hbmdemand')].filter((q) => q !== a && q !== c).sort((x, y) => (x.name === '그 외' ? 1 : y.name === '그 외' ? -1 : y.y2027 - x.y2027)), p = one('hbmfacts', (q) => q.id === '2');
+    return [`2027년의 나머지는 ${rest.map((q) => `${q.name} ${n(q.y2027, 0)}%`).join(', ')}입니다. 출처: `, link(`${v.outlet || v.source}, ${md(v.asof)}`, v.url), ...(g ? [', 가격은 ', link(`${p.source}, ${md(p.asof)}`, p.url)] : []), '.', buyup() && r && g ? ` 용량과 가격의 증가율을 곱하면 약 ${n(k * g)}배인데, 조사한 곳이 달라 위 그림에 쓴 시장의 증가 폭(${times(r.x)})과 딱 맞지는 않습니다.` : ''];
+  },
+  hbmsell: () => {
+    const v = [...D('hbmsup')].sort(by('order')), z = v[0], ok = sellok(); if (!z) return '';
+    return [...(z.asof === '2026-11-13' ? [`엔비디아 값은 ${z.source}이 2026년 3월 보고서에서 추정했습니다(`, link(...SELL.more[3])] : [`엔비디아 값은 ${z.source}의 추정입니다(`, link(`${z.outlet || '기사'}, ${md(z.asof)}`, z.url)]), ').', ...(ok ? [' 10월에는 SK하이닉스의 비중이 약 70%라는 업계 추정이 보도되었습니다(', link(...SELL.more[0]), '). 구글 값은 삼성증권의 추정이며(', link(...SELL.more[0]), '), 두 회사가 비슷하다는 업계 추정도 있습니다(', link(...SELL.more[1]), '). 트렌드포스는 구글의 수요가 늘면 SK하이닉스의 출하량도 늘어난다고 봅니다(', link(...SELL.more[2]), '). 구글 값에서 두 회사를 뺀 나머지는 보도에 없습니다.'] : [])];
+  },
+  hbmfc: () => { const f = hbmfc(), z = last(f), r = hbmrev(); if (!z || !r) return ''; const p = r.src[1], w = (o) => NM3.reduce((x, y) => (o[y[0]] > o[x[0]] ? y : x))[1], a = w(z), c = w(r.z.sh), q = /HBM4의 가격은 SK하이닉스가 경쟁사보다 낮다/.test(p.note || ''); return `${a === c ? `두 조사업체 모두 ${r.y1}년 1위를 ${josa(a, '으로', '로')} 봅니다.` : `조사업체마다 ${r.y1}년 1위를 다르게 봅니다.`} 매출과 출하량은 재는 기준이 달라 숫자가 다릅니다.${z.hyn > r.z.sh.hyn + 2 && q ? ` ${josa(B, '은', '는')} 출하량 점유율보다 매출 점유율이 낮습니다. 트렌드포스는 ${josa(B, '이', '가')} 엔비디아에 파는 HBM4의 가격이 경쟁사보다 조금 낮다고 봅니다.` : ''}${r.etc >= 3 ? ` ${p.source}의 ${r.y1}년 값은 세 회사를 더해 ${n(100 - r.etc, 0)}%이며, 나머지가 어느 회사인지는 보도에 없습니다.` : ''}`; },
+});
+const HBMBROK = {y: 2027, v: [['골드만삭스', null, null, [['시장 규모(11월 23일)', 'https://www.hankyung.com/article/2026112350571'], ['점유율(12월 14일)', 'https://www.sedaily.com/article/20126548']], [860, 640], '2026-11-23'], ['하나증권', 91, 91, [['뉴스핌, 11월 12일', 'https://www.newspim.com/news/view/20261112001134']], null, '2026-11-12']]};
+// 누가 어디에 더 많이 파는지(2026년 추정). 날짜를 밝히고 2026년과 2027년을 비교하는 동안에만 쓴다
+const SELL = {y: 2027, google: [['sec', A, 59], ['hyn', B, 34]], more: [['뉴스핌, 10월 27일', 'https://www.newspim.com/news/view/20261027000694'], ['조선비즈, 10월 30일', 'https://biz.chosun.com/it-science/ict/2026/10/30/JXNTSV72ZVHNZNP3EKP7OJ4YNE/'], ['지디넷코리아, 12월 25일', 'https://zdnet.co.kr/view/?no=20261225180934'], ['더투데이, 11월 26일', 'https://www.the-today.com/news/articleView.html?idxno=94120']], grow: {asof: '2026-12-24', v: 76.7}};
+const sellok = () => { const r = hbmrev(), v = [...D('hbmsup')].sort((x, y) => y.v - x.v)[0], [a, c] = buyers(); return !!(r && r.y1 === SELL.y && v && v.co === 'hyn' && a.name === '엔비디아' && c.name === '구글'); };
+// HBM 평균 가격이 다음 해에 몇 배가 되는지(트렌드포스 보도 값에서 읽는다)
+const hbmpx = () => { const r = one('hbmfacts', (x) => x.id === '2'), h = hbmrev(), m = r && /([\d.]+)달러에서 ([\d.]+)달러로/.exec(r.value); return m && h && String(r.note || '').startsWith(`${h.y1}년 전망`) && +m[2] > +m[1] ? +m[2] / +m[1] : null; };
+const buyup = () => { const v = one('hbmdemand'), [a] = buyers(); return v && SELL.grow.asof === v.asof && a.y2027 < a.y2026 ? a.y2027 * (1 + SELL.grow.v / 100) / a.y2026 : null; };
+// 앞으로 확인할 일: 점유율 변수 가운데 HBM에 관한 것
+const hbmwatch = () => [...D('sharewatch')].sort(by('order')).find((r) => /^HBM/.test(r.item));
+const buyers = () => [...D('hbmdemand')].filter((r) => r.name !== '그 외').sort((x, y) => y.y2027 - x.y2027).slice(0, 2);
+Object.assign(V, {
+  // 칩 한 장이 5조 원이다. 회사마다 올해와 다음 해의 HBM 매출만큼 칩을 쌓는다
+  hbmgrow(box) {
+    const r = hbmrev(); if (!r) { V.hbmstack(box); return; }
+    const f = frame(box, box.clientWidth >= 440 ? 296 : 274, `HBM 매출 ${NM3.map(([q, nm]) => `${nm} ${r.y0}년 ${n(r.a[q], 0)}조 원, ${r.y1}년 ${n(r.z[q], 0)}조 원`).join('. ')}`), mx = Math.max(...NM3.flatMap(([q]) => [r.a[q], r.z[q]])), u = [5, 10, 20, 50, 100].find((q) => mx / q <= 24) || 200, dx = 9, dy = 7, base = f.h - 82, W = f.w / 3, w = Math.min(52, (W - 2 * dx - 12) / 2), H = (base - 32) / (mx / u);
+    NM3.forEach(([q, nm], i) => { const x0 = W * i + (W - 2 * w - 2 * dx - 4) / 2; [r.a, r.z].forEach((v, j) => {
+      const x = x0 + j * (w + dx + 4), k = v[q] / u, top = base - k * H, c = `hb${i + 1}${j ? '' : ' old'}`; for (let g = 0; g < k; g++) { const h = Math.min(1, k - g) * H; f.g.append(G('rect', {x, y: base - g * H - h, width: w, height: Math.max(1, h - 1.4), class: `sd ${c}`})); }
+      f.g.append(G('path', {d: `M${x + w} ${top}l${dx} ${-dy}v${k * H}l${-dx} ${dy}z`, class: `ss ${c}`}), G('path', {d: `M${x} ${top}l${dx} ${-dy}h${w}l${-dx} ${dy}z`, class: `st ${c}`}), text(x + (w + dx) / 2, top - dy - 8, `${n(v[q], 0)}조`, 'middle', j ? 'big' : 'hl'), text(x + w / 2, base + 17, `${String(j ? r.y1 : r.y0).slice(2)}년`, 'middle', 'yr')); });
+      const cx = W * (i + .5); f.g.append(text(cx, base + 40, nm, 'middle', 'k'), text(cx, base + 58, `${W >= 104 ? 'HBM ' : ''}매출 ${n(r.up[q])}배`, 'middle', `hx hb${i + 1}`), text(cx, base + 75, `${W < 104 ? '몫' : '점유율'} ${n(r.a.sh[q], 0)}→${n(r.z.sh[q], 0)}%`, 'middle')); });
+  },
+  hbmpart(box) { const p = hbmpart(); if (!p) { box.replaceChildren(); return; } box.replaceChildren(...[[A, p.sec, 'bxa', p.conv], [B, p.hyn, 'bxb', null]].map(([nm, v, c, k]) => b100(nm, [['HBM', v, c, ''], ...(k ? [['범용 D램', k, 'bx2', `범용 D램 ${n(k, 0)}`], ['낸드 등', 100 - v - k, 'bx3', `낸드 등 ${n(100 - v - k, 0)}`]] : [['범용 D램과 낸드 등', 100 - v, 'bx6', `범용 D램, 낸드 등 ${n(100 - v, 0)}`]])]))); $$('.b100>b', box).forEach((e, i) => e.append(sm(`HBM ${n([p.sec, p.hyn][i], 0)}%`))); },
+  // 질문 상자 안에 웨이퍼 증가율 두 개를 막대로 넣는다
+  hbmask(box) {
+    const d = one('debates', (x) => x.id === box.dataset.q), r = one('wafer'), c = one('capacity'), h = one('hbmshare'), e = one('hbm_chg'); box.hidden = !d; box.classList.remove('aqon'); if (!d) return;
+    const [f, z] = first(d.bear), more = e && e.fall < -5 && e.year === 2027 ? `같은 웨이퍼로 버는 돈은 범용 D램이 더 많아서, 범용 D램 가격이 ${n(-e.fall, 0)}% 내려야 HBM과 같아집니다. ` : '';
+    askCard(box, asking(d.topic), '', [['막아 준다고 보는 근거', d.bull, 'up'], ['막지 못한다고 보는 근거', `${f} ${more}${z}`.trim(), 'dn']], d.next);
+    if (!r || !num(r.rest) || !(r.total > 0) || r.rest >= r.total) return; const w = (t, v) => ({name: t, w: Math.max(0, v) / r.total * 100, c: C.g[1], val: `${s(v)}%`}), few = r.rest <= r.total * .4;
+    box.classList.add('aqon'); $('.two', box).before(E('div', 'aqp', E('p', '', few ? '공급이 느는 속도는 늦추지만, 가격 하락을 막는다고 장담할 수는 없습니다.' : '공급을 줄이는 효과가 크지 않아, 가격 하락을 막기는 어렵습니다.'), E('p', 'aqn', `HBM에 웨이퍼를 더 쓰느라, 두 회사가 범용 D램에 쓰는 웨이퍼는 2027년 한 해 동안 ${r.rest >= 0 ? `${n(r.rest)}%${few ? '만' : ''} 늘어나는` : `${n(-r.rest)}% 줄어드는`} 것으로 계산됩니다.`), bars([w('D램 전체 웨이퍼', r.total), w('범용 D램 웨이퍼', r.rest)], {bl: '118px', br: '58px'}), E('p', 'note', '웨이퍼 한 장에서 나오는 용량도 늘어나므로, 공급량은 이보다 많이 늘어납니다.', ...(c && h ? [` ${c.source}의 전망으로 계산했습니다(`, link(`생산능력 ${md(c.asof)}`, c.url), ', ', link(`HBM 비중 ${md(h.asof)}`, h.url), ').'] : []))));
+  },
+  hbmnext(box) {
+    const r = hbmwatch(), e = [...D('calendar')].filter((x) => /SK하이닉스.*확정실적/.test(x.event) && x.date >= kstDay()).sort(by('date'))[0]; box.hidden = !r; if (!r) return;
+    box.replaceChildren(E('header', '', E('h2', '', `다음에 확인할 것은 ${r.item}입니다`)), E('div', 'd wsy', E('p', '', r.detail), e ? E('p', '', b('확인할 때'), `${md(e.date)}에 ${/삼성전자/.test(e.event) ? '두 회사의' : `${B}의`} 분기 확정실적이 나옵니다. 이때 새 일정이 나올 수 있습니다.`) : ''), E('p', 'src sm', '출처: ', link(`${r.source}, ${md(r.asof)}`, r.url), '.'));
+  },
+  hbmbuy(box) { const [a, c] = buyers(); box.replaceChildren(...[['2026년', 'y2026'], ['2027년 전망', 'y2027']].map(([t, k]) => b100(t, [[a.name, a[k], 'bx4', `${a.name} ${n(a[k], 0)}`], [c.name, c[k], 'bx5', `${c.name} ${n(c[k], 0)}`], ['그 외', 100 - a[k] - c[k], 'bx3', `그 외 ${n(100 - a[k] - c[k], 0)}`]]))); },
+  hbmfc(box) {
+    const f = hbmfc(), r = hbmrev(), [x, z] = [f[f.length - 2], last(f)], go1 = (p, q) => E('span', 'nw', `${n(p, 0)}→${n(q, 0)}%`), d2 = one('durable', (q) => q.id === '02');
+    box.replaceChildren(table([[`${r ? r.y0 : ''}→${r ? r.y1 : ''}년`], ...(r ? [[['매출', sm(r.src[1].source)], 'r']] : []), ...(x && z ? [[['출하량', sm(z.source)], 'r']] : [])], NM3.map(([q, nm]) => [b(nm), ...(r ? [go1(r.a.sh[q], r.z.sh[q])] : []), ...(x && z ? [go1(x[q], z[q])] : [])]), {cls: 'vt', w: [30, 35, 35]}),
+      ...(r || z ? [E('p', 'src sm', '출처: ', ...(r ? [link(`${r.src[1].source}(${md(r.src[1].asof)})`, r.src[1].url)] : []), r && z ? ', ' : '', z ? link(`${z.source}(${md(z.asof)})`, z.url) : '', '.')] : []),
+      ...(r && r.y1 === HBMBROK.y ? [E('h3', 'cap gap28', `${r.y1}년 HBM 매출 전망(조 원)`), table([['전망한 곳'], [A, 'r'], [B, 'r']], [[b('이 사이트의 계산'), n(r.z.sec, 0), n(r.z.hyn, 0)], ...HBMBROK.v.filter((q) => fresh(q[5])).map(([t, x1, x2, L, u]) => [[b(t), sm(L.flatMap(([w, k], i) => [i ? '와 ' : '', link(w, k)]), u ? '로 계산' : '')], n(u ? u[0] * r.fx / 1e4 : x1, 0), n(u ? u[1] * r.fx / 1e4 : x2, 0)])], {cls: 'vt', w: [46, 27, 27]}), fresh('2026-11-12') ? E('p', 'note', `${r.y0}년 매출을 얼마로 보느냐에 따라 늘어나는 폭이 다릅니다. 하나증권은 ${A}의 HBM 매출이 한 해에 7배 가까이로 늘어난다고 봅니다.`) : ''] : []),
+      ...(d2 ? [E('h3', 'cap gap28', `${d2.item}`), ...pairs(box, [[b('판매 상황'), d2.sec, d2.hyn, 'txt', ['출처: ', link(`${d2.source}, ${md(d2.asof)}`, d2.url)]]])] : []));
+  },
+  hbmsell(box) { const v = [...D('hbmsup')].sort(by('order')), g = (h, L, k = '') => [E('h3', `cap${k}`, h), bars(L.map(([co, nm, x]) => ({name: nm, w: x / 60 * 100, c: {sec: C.a, hyn: C.b}[co] || C.c3, val: b(n(x, 0))})), {bl: '92px', br: '44px'})]; box.replaceChildren(...(v.length ? g('엔비디아가 사는 HBM4', v.map((q) => [q.co, q.name, q.v])) : []), ...(sellok() ? g('구글이 사는 HBM', SELL.google, ' gap28') : [])); },
+  // 해마다 범용 D램과 HBM을 같은 달러 눈금에 놓는다
+  waferpair(box) { const v = D('hbm_wafer'); cols(box, {h: 230, max: 110, noax: true, c: [C.g[3], C.g[0]], names: ['범용 D램', 'HBM'], label: '같은 웨이퍼에서 나오는 매출', lab: 'all', all: true, fl: (x) => n(x, 2), ft: (x) => `${n(x, 2)}달러`, rows: v.map((r, i) => ({x: `${r.year}년${i ? ' 전망' : ''}`, v: [r.conv, r.eq]}))}); },
+  hbmex(box) { const v = D('cust').filter((r) => r.hbm); cols(box, {h: 230, label: 'HBM 수출 추정액', lab: 'last', fl: (x) => n(x, 0), ft: (x) => `${n(x)}억 달러`, name: 'HBM 수출(추정)', rows: v.slice(-18).map((r, i, a) => ({x: `${+r.month.slice(5)}월`, v: [r.hbm / 100], now: i === a.length - 1, t: ym(r.month)}))}); },
+});
+// ---------- 점유율 ----------
+// '20%대 후반 상승'처럼 말로 적힌 증감률을 숫자로 읽는다(초반 2, 초중반 4, 중반 5, 중후반 7, 후반 8)
+const STEP = {초반: 2, 초중반: 4, 중반: 5, 중후반: 7, 후반: 8}, spoken = (t) => { const g = /감소|하락/.test(t) ? -1 : 1, w = '(초중반|중후반|초반|중반|후반)?', m = new RegExp(`(\\d+)%대 ?${w}`).exec(t), k = new RegExp(`한 자릿수 ?${w}`).exec(t), d = /(\d+(?:\.\d+)?)%/.exec(t); return m ? g * (+m[1] + (STEP[m[2]] || 5)) : k ? g * (STEP[k[1]] || 5) : d ? g * +d[1] : /소폭/.test(t) ? g : null; };
+// 한 분기에만 맞는 설명은 그 분기의 점유율이 화면에 있을 때만 쓴다
+const SAID = [
+  {p: 'dram', q: '2026Q3', ok: (z, y) => z.sec > y.sec && z.hyn < y.hyn, t: 'D램 점유율에는 HBM도 들어 있습니다. 세계 HBM 매출은 두 배 가까이, 서버와 PC용 D램(DDR) 매출은 여섯 배로 늘었습니다. 그래서 HBM 비중이 가장 큰 SK하이닉스의 몫이 줄었습니다. 삼성전자는 범용 D램이 많고 HBM 점유율도 높아져 몫이 늘었습니다.', src: [['블로터, 12월 18일', 'https://www.bloter.net/news/articleView.html?idxno=681816'], ['대한경제, 12월 18일', 'https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612181505360600972']]},
+  {p: 'hbm', q: '2026Q3', ok: (z, y) => z.sec > y.sec, t: '삼성전자는 3분기 HBM 매출의 약 60%를 6세대 제품인 HBM4에서 냈습니다. HBM4 매출은 한 분기 만에 세 배 이상이 되었습니다.', next: '카운터포인트리서치는 주력 제품이 HBM4로 바뀌고 시장이 커지면서, 삼성전자의 점유율이 계속 높아질 것으로 봅니다.', src: [['디지털데일리, 12월 23일', 'https://www.ddaily.co.kr/page/view/2026122313481658666'], ['한국경제, 12월 13일', 'https://www.hankyung.com/article/2026121368677']]},
+  {p: 'nand', q: '2026Q3', t: 'YMTC는 서버용 제품의 비중이 작아 매출 점유율이 낮다고 카운터포인트리서치는 설명합니다.', src: [['전자신문, 12월 4일', 'https://www.etnews.com/20261204000199']]},
+];
+const PN = {dram: 'D램', nand: '낸드', hbm: 'HBM'};
+const shareq = (p) => D('share').filter((r) => r.product === p).sort(by('quarter')), said = (p) => { const v = shareq(p), z = last(v), y = v.find((r) => r.quarter === M.step(z.quarter, -4)); return SAID.find((x) => x.p === p && x.q === z.quarter && (!x.ok || (y && x.ok(z, y)))); };
+// 그림에서 값이 빠진 분기를 밝힌다
+const gaps = (p) => { const v = shareq(p), L = {dram: ['sec', 'hyn', 'mu', 'cxmt'], nand: ['sec', 'hyn', 'kiox', 'ymtc'], hbm: ['sec', 'hyn', 'mu']}[p].map((k) => { const h = v.map((r) => num(r[k])), a = h.indexOf(true), z = h.lastIndexOf(true), miss = v.filter((r, i) => i > a && i < z && !h[i]).map((r) => Q(r.quarter)); return miss.length ? `${MK[k]}의 ${miss.join(', ')} 값은 보도에서 찾지 못해 선을 잇지 않았습니다.` : ''; }).filter(Boolean); return L.join(' '); };
+const dramwhy = () => {
+  const v = shareq('dram'), z = last(v), y = v[v.length - 2], f = (co) => { const r = D('asp').find((x) => x.id.endsWith(`-${co}`) && x.product === 'D램'), k = D('shipments').filter((x) => x.co === co && x.kind === '실적').map((x) => x.quarter).sort().pop(); return r && k === z.quarter ? {b: spoken(r.bit), p: spoken(r.price), r} : null; }, a = f('sec'), c = f('hyn');
+  if (!y || M.step(y.quarter, 1) !== z.quarter || !a || !c || [a.b, a.p, c.b, c.p].some((x) => x === null)) return null; const g = (x) => (1 + x.b / 100) * (1 + x.p / 100), up = g(c) > g(a) * 1.03 && z.hyn > y.hyn ? ['hyn', B, A, c, a] : g(a) > g(c) * 1.03 && z.sec > y.sec ? ['sec', A, B, a, c] : null; if (!up) return null;
+  const [k, w, l, x, o] = up; return {t: `${z.quarter[5]}분기에는 ${w}의 ${x.b > o.b && x.p > o.p ? `출하가 ${l}보다 많이 늘고 가격도 더 많이 올라` : `매출이 ${l}보다 많이 늘어`}, 점유율이 ${n(y[k], 0)}%에서 ${n(z[k], 0)}%로 올랐습니다.`, src: [[w, x.r], [l, o.r]]};
+};
+Object.assign(T, {
+  sharelead: () => {
+    const g = (k) => one('share_now', (r) => r.key === `${pick.prod}-${k}`), a = g('sec'), c = g('hyn'); if (!a || !c) return ''; const now = a.value + c.value, has = num(a.prev) && num(c.prev), d = has ? now - a.prev - c.prev : 0, x1 = has ? a.prev - c.prev : 0, x2 = a.value - c.value, w = x2 >= 0 ? A : B, head = `두 회사의 ${PN[pick.prod]} 점유율 합계는 ${n(now, 0)}%`;
+    return !has ? `${head}입니다.` : `${head}로 1년 전${Math.abs(d) < .5 ? '과 같고' : Math.abs(d) < 1.5 ? '과 비슷하고' : `보다 ${pp(d)} ${d < 0 ? '낮고' : '높고'}`}, ${Math.sign(x1) * Math.sign(x2) < 0 ? `순서가 바뀌어 지금은 ${josa(w, '이', '가')} ${pp(x2)} 높습니다.` : Math.abs(Math.abs(x1) - Math.abs(x2)) < .5 ? `차이도 ${pp(x2)}로 그대로입니다.` : `차이는 ${Math.abs(d) < 1.5 ? `${n(Math.abs(x1), 0)}에서 ` : ''}${pp(x2)}로 ${Math.abs(x2) < Math.abs(x1) ? '줄었습니다' : '벌어졌습니다'}.`}`;
+  },
+  sharewhy: () => {
+    const x = said(pick.prod), p = hbmpart(), go2 = E('button', {type: 'button', class: 'lnk', 'data-go': 'hbm'}, `${(hbmrev() || {y1: nextY()}).y1}년 전망 보기`), m = one('modelbase', (r) => r.id === 'hyn'), own = m && m.dram > 0 ? m.dram / (m.dram + m.nand + (m.other || 0) + (m.rest_rev || 0)) * 100 : null;
+    if (pick.prod === 'dram') { const w = dramwhy(); return why(x ? ['1년 동안', x.t] : null, w ? ['최근 한 분기', w.t] : null, p && p.conv ? ['이익 비중', `${josa(A, '은', '는')} ${p.year}년 영업이익의 약 ${n(p.sec + p.conv, 0)}%를 D램(HBM 포함)에서 벌 것으로 추정됩니다.${own > 50 ? ` ${B}도 ${m.quarter[5]}분기 매출의 약 ${n(own, 0)}%가 D램입니다.` : ''} 그래서 세 탭 가운데 D램이 이익에 가장 중요합니다.`] : null); }
+    if (pick.prod === 'hbm') return why(x ? ['최근 한 분기', x.t] : null, ['앞으로', x ? `${x.next} ` : '', go2], p ? ['이익 비중', `HBM은 두 회사 ${p.year}년 영업이익의 ${range2(Math.min(p.sec, p.hyn), Math.max(p.sec, p.hyn), '%')}로 추정됩니다.`] : null);
+    const L = nandpx(), hi = L[0], lo = last(L), k = hi && lo && hi !== lo && hi.x > 1.05 && lo.x < .95 ? `같은 용량을 팔아도 매출이 다릅니다. ${josa(hi.t, '은', '는')} 저장용량의 ${n(hi.b, 0)}%를 팔아 매출의 ${n(hi.v, 0)}%를, ${josa(lo.t, '은', '는')} ${n(lo.b, 0)}%를 팔아 ${n(lo.v, 0)}%를 차지했습니다.` : '', y = x && (!k || lo.k === 'ymtc') ? x.t : '';
+    return why(k || y ? ['매출과 출하량', `${k}${k && y ? ' ' : ''}${y}`] : null, p && p.conv ? ['이익 비중', `${A}의 ${p.year}년 영업이익에서 낸드 등의 비중은 약 ${n(100 - p.sec - p.conv, 0)}%로 추정됩니다. D램보다 이익에 주는 영향이 작습니다.`] : null);
+  },
+  sharewhysrc: () => {
+    const x = said(pick.prod), z = last(shareq(pick.prod)), p = hbmpart(), w = pick.prod === 'dram' ? dramwhy() : null, q = pick.prod === 'nand' ? last(shareq('nandbit')) : null, r = pick.prod === 'hbm' ? hbmrev() : null, hold = gaps(pick.prod);
+    return ['점유율: ', link(z.outlet || z.source, z.url), ...(q ? [', 출하량: ', link(q.outlet || q.source, q.url)] : []), '.', ...(x ? [' 설명: ', ...x.src.flatMap((k, i) => [i ? ', ' : '', link(...k)]), '.'] : []), ...(p && (pick.prod === 'hbm' || p.conv) ? [' 이익 비중: ', link(`${p.r.source}, ${md(p.r.asof)}`, p.r.url), '.'] : []),
+      ...(w ? [` 직전 분기와 비교해 ${w.src.map(([t1, k]) => `${josa(t1, '은', '는')} 출하가 ${k.bit}, 가격이 ${k.price}`).join(', ').replace(/ 증가/g, ' 증가하고').replace(/ 상승/g, ' 상승했습니다').replace('했습니다, ', '했고, ')}. 회사가 실적 발표에서 밝힌 값입니다(`, ...w.src.flatMap(([t1, k], i) => [i ? ', ' : '', link(t1, k.url)]), ').'] : []), hold ? ` ${hold}` : '',
+      r && Math.abs(r.a.sh.hyn - z.hyn) >= .5 ? ` HBM 화면의 ${r.y0}년 값(${B} ${n(r.a.sh.hyn, 0)}%)은 ${josa(r.src[1].source, '이', '가')} 본 한 해의 점유율이어서, 여기의 분기 값과 조금 다릅니다.` : ''];
+  },
+  sharecap: () => { const q = M.step(last(shareq(pick.prod)).quarter, 1), dr = pick.prod === 'dram', m = [5, 8, 11, 14][q[5] - 1] + (dr ? 0 : 1); return `${PN[pick.prod]} 분기별 매출 점유율(%), 다음 발표는 ${(m - 1) % 12 + 1}월${dr ? ' 초' : ''}쯤`; },
+  watchsay: () => { const h = hbmwatch(); return ['유리와 불리는 삼성전자와 SK하이닉스의 점유율 기준입니다.', ...(h ? [` ${josa(h.item, '은', '는')} `, E('button', {type: 'button', class: 'lnk', 'data-hop': 'hbm'}, 'HBM 화면'), '에 있습니다.'] : [])]; },
+  sharepxh: () => '가격은 두 회사 이익을 함께 바꾸고, 둘 사이의 점유율은 한쪽만 늘립니다',
+  sharepxcap: () => 'D램의 가격이나 점유율만 바꾸어 계산한 2027년 영업이익의 변화',
+  sharepxsay: () => {
+    const d = duel(), q = d.row.quarter, p = `${+q.slice(0, 4) - 1}${q.slice(4)}`, e = (x) => one('earnings', (r) => r.quarter === x && r.kind === '실적'), k = `${d.l}_op`, a = e(p), z = e(q), nm = nameOf2(d.l), v = a && z && a[k] > 0 && z[k] > 0 ? z[k] / a[k] : null;
+    return why(['가격', `D램 가격은 한 해에 수십 %씩 움직여 두 회사의 이익을 함께 바꿉니다.${d.real && v ? (v >= 1.1 ? ` ${josa(nm, '은', '는')} 1년 동안 D램 점유율이 ${n(d.row.prev, 0)}%에서 ${n(d.row.value, 0)}%로 내려갔지만, ${MKT.q === q ? `D램 시장이 ${n(MKT.x)}배로 커져` : '메모리 가격이 올라'} ${q[5]}분기 영업이익은 1년 전의 ${n(v)}배가 되었습니다.` : v < .95 ? ` ${josa(nm, '은', '는')} 1년 동안 D램 점유율과 영업이익이 함께 줄었습니다.` : '') : ''}`], ['점유율', 'D램 점유율은 1년에 몇 %포인트만 바뀌지만, 한쪽의 이익을 늘리고 다른 쪽의 이익을 줄여 둘의 차이를 크게 바꿉니다. 다른 업체가 가져가면 두 회사의 이익이 함께 줄어듭니다.']);
+  },
+  sharepxsrc: () => { const d = duel(), m = window.PAGE.move(0, 0); return [`바꾸기 전의 이익은 ${A} ${n(m.sec.base, 0)}조 원, ${B} ${n(m.hyn.base, 0)}조 원으로, 이 사이트가 계산한 값입니다. 가격 30%는 2010~2025년에 D램 수출물가가 1년 동안 오르거나 내린 폭의 중앙값(31%)에 맞추었고, HBM을 포함한 D램 전체의 평균 가격이 내린다고 보았습니다. ${d.real ? `점유율 ${n(d.x, 0)}%포인트는 ${nameOf2(d.l)}의 D램 점유율이 지난 1년 동안 내린 폭입니다.` : `점유율 ${n(d.x, 0)}%포인트는 비교하려고 정한 값입니다.`} 점유율이 바뀐 만큼 2027년 D램 출하가 옮겨 가고 가격은 그대로라고 보고 계산했습니다.`, ...(MKT.q === d.row.quarter ? [' 시장이 커진 폭은 카운터포인트리서치의 집계입니다(', link(MKT.src[0], MKT.src[1]), ').'] : [])]; },
+  // 점유율과 가격을 함께 바꿔 보는 창
+  move: () => { mv0(); const x = +$('#mshare').value, p = +$('#mprice').value, m = shift(pick.mvd, x, p), f = (k) => { const v = m[k].share + m[k].price; return `${josa(nameOf2(k), '이', '가')} ${n(Math.abs(v), 0)}조 원 ${v < 0 ? '줄어듭니다' : '늘어납니다'}`; }; return x || p ? `이렇게 되면 2027년 영업이익은 ${f('sec').replace(/듭니다$/, '들고').replace(/납니다$/, '나고')}, ${f('hyn')}.` : '점유율이나 가격을 바꾸면 두 회사의 2027년 이익이 얼마나 달라지는지 보여 줍니다.'; },
+  sharenote: () => {
+    const S1 = D('share'), L = [['dram', 'D램'], ['nand', '낸드 매출'], ['nandbit', '낸드 출하량'], ['hbm', 'HBM']].map(([p, t]) => [t, last(S1.filter((r) => r.product === p).sort(by('quarter')))]), x = nandpx(), hi = x[0], lo = last(x);
+    return [`작은 글씨는 1년 전과의 차이(%포인트)입니다. 낸드 출하량은 저장용량 기준입니다. ${hi && lo && hi !== lo ? `낸드에서 매출 점유율을 출하량 점유율로 나누면 ${hi.t} ${n(hi.x, 2)}, ${lo.t} ${n(lo.x, 2)}입니다. 1보다 크면 같은 용량을 시장 평균보다 비싸게 팔았다는 뜻입니다. ` : ''}‘–’는 그 제품을 팔지 않는다는 뜻이고, ‘미확인’은 보도에서 값을 찾지 못했다는 뜻입니다. 출처: `, ...L.flatMap(([t, r], i) => [i ? ', ' : '', link(r.outlet || r.source, r.url), `(${t})`]), '.'];
+  },
+  hbmex: () => { const r = one('cust_now'); if (!num(r.hbm_usd)) return ''; const y = r.month.slice(0, 4), v = D('cust').filter((x) => x.month.startsWith(y) && x.hbm), t = v.reduce((a, x) => a + x.hbm, 0) / 100; return `전망이 아니라 관세청에 신고된 실제 수출로 추정한 값입니다. ${+r.month.slice(5)}월 HBM 수출은 약 ${n(r.hbm_usd, 0)}억 달러로 1년 전의 ${n(1 + r.hbm_yoy / 100)}배입니다.${y === '2026' ? ` ${y}년 1~${+r.month.slice(5)}월 합계는 ${n(t, 0)}억 달러로, 골드만삭스와 키움증권의 추정, 마이크론의 발표로 본 ${y}년 세계 HBM 시장 전체(600억~670억 달러)와 비슷합니다.${hbmrev() && hbmrev().y0 === 2026 ? ` 두 회사의 몫은 그 ${n(hbmrev().a.sh.sec + hbmrev().a.sh.hyn, 0)}%로 전망되므로,` : ''} HBM이 아닌 칩이 섞여 실제보다 크게 추정된 것으로 보입니다. 금액보다 방향을 보셔야 합니다.` : ' 금액보다 방향을 보셔야 합니다.'}`; },
+});
+const nandpx = () => { const m = last(shareq('nand')), q = last(shareq('nandbit')); return !m || !q || m.quarter !== q.quarter ? [] : ['sec', 'hyn', 'mu', 'kiox', 'cxmt', 'ymtc'].filter((k) => num(m[k]) && num(q[k]) && q[k] > 0).map((k) => ({k, t: MK[k], v: m[k], b: q[k], x: m[k] / q[k]})).sort((p, q1) => q1.x - p.x); };
+Object.assign(V, {
+  // 가운데 선에서 왼쪽은 줄어드는 금액, 오른쪽은 늘어나는 금액이다
+  sharepx(box) {
+    const d = duel(), p = window.PAGE.move(0, 30), wl = nameOf2(d.l), ww = nameOf2(d.w), G2 = [['D램 가격이 30% 내리면', COS.map(([k]) => [k, p[k].price])], [`D램 점유율 ${n(d.x, 0)}%포인트가 ${wl}에서 ${josa(ww, '으로', '로')} 옮겨 가면`, COS.map(([k]) => [k, k === d.l ? swing(k, -d.x) : swing(k, d.x)])]].map(([t, v]) => [t, v.map(([k, x]) => [k, x, x / p[k].base * 100])]), all = G2.flatMap(([, v]) => v.map((x) => x[2])), lo = Math.min(0, ...all), hi = Math.max(0, ...all), z = -lo / (hi - lo) * 100;
+    box.replaceChildren(E('div', 'dvg', G2.map(([t, v]) => E('div', '', E('h3', '', t), v.map(([k, x, q]) => { const u = E('u', k === 'sec' ? 'bxa' : 'bxb'), i = E('i', ''); u.style.width = `${Math.abs(q) / (hi - lo) * 100}%`; if (q < 0) u.style.right = `${100 - z}%`; else u.style.left = `${z}%`; i.style.left = `${z}%`; return E('div', 'dv', E('span', '', nameOf2(k)), E('div', '', i, u), b(P(q, 0, '%'), sm(P(x, 0, '조 원')))); })))));
+  },
+  // 점유율과 가격을 함께 바꿔 보는 창: 카드와 같은 가정에서 시작한다
+  move(box) {
+    mv0(); const x = +$('#mshare').value, p = +$('#mprice').value, m = shift(pick.mvd, x, p), row = (t, f, c) => ({c, k: [t, f(m.sec), f(m.hyn)]}); $('#v-mshare').textContent = `${x}%포인트`; $('#v-mprice').textContent = `${p}%`; const c = (co) => one('cons', (r) => r.co === co && r.period === '2027');
+    box.replaceChildren(table([['2027년 영업이익(조 원)'], [A, 'r'], [B, 'r']], [row('바꾸기 전', (r) => n(r.base, 0)), row('점유율의 영향', (r) => (x ? P(r.share, 0, '') : '0')), row('가격의 영향', (r) => (p ? P(r.price, 0, '') : '0')), row('바꾼 뒤', (r) => [n(r.base + r.share + r.price, 0), sm(P((r.share + r.price) / r.base * 100, 0))], 'sum')]), E('p', 'note', `바꾸기 전의 이익은 이 사이트가 계산한 값이어서${c('sec') && c('hyn') ? ` 증권사 평균(${A} ${n(c('sec').op, 0)}조 원, ${B} ${n(c('hyn').op, 0)}조 원)과 다릅니다` : ' 증권사 평균과 다를 수 있습니다'}. 반올림 때문에 합계가 1조 원 다를 수 있습니다.`));
+  },
+  sharewatch(box) { const h = hbmwatch(); box.replaceChildren(...rows(box, [['변수'], ['내용'], ['두 회사에', 'nw'], ['출처', 'nw']], [...D('sharewatch')].filter((r) => r !== h).sort(by('order')).map((r) => [b(r.item), r.detail, {유리: E('span', 'up', '유리'), 불리: E('span', 'dn', '불리')}[r.effect] || '중립', src(r)]), {main: 2, w: [20, 55, 11, 14]})); },
+});
+Object.assign(ANS, {
+  'hbm-fc': () => { const f = hbmfc(), z = last(f), r = hbmrev(), w = (o) => NM3.reduce((x, y) => (o[y[0]] > o[x[0]] ? y : x))[1]; return r && z && w(z) === w(r.z.sh) ? `두 조사업체 모두 ${r.y1}년 1위를 ${josa(w(z), '으로', '로')} 봅니다` : '조사업체마다 다른 점유율 전망과 판매 상황을 모았습니다'; },
+  'hbm-sell': () => (sellok() ? `엔비디아는 ${B}에서, 구글은 ${A}에서 더 많이 사는 것으로 추정됩니다` : '엔비디아가 사는 HBM4의 공급사별 비중입니다'),
+  'hbm-num': () => '시장 규모, 가격, 세대별 비중, 웨이퍼 사용량을 모았습니다',
+  'hbm-econ': () => { const r = one('hbm_chg'); return r.ratio1 < 97 ? `${r.year}년에도 같은 웨이퍼로 버는 돈은 범용 D램이 더 많습니다` : `${r.year}년에는 같은 웨이퍼로 HBM이 범용 D램만큼 법니다`; },
+  'hbm-tw': () => { const r = one('cust_now'); return num(r.hbm_usd) ? `${+r.month.slice(5)}월 HBM 수출은 약 ${n(r.hbm_usd, 0)}억 달러로 1년 전의 ${n(1 + r.hbm_yoy / 100)}배로 추정합니다` : 'HBM과 복합칩의 월별 수출입니다'; },
+  'share-watch': () => { const v = [...D('sharewatch')].filter((r) => r !== hbmwatch()).sort(by('order')), f = (k) => v.filter((r) => r.effect === k), t = (L) => `${L[0].item}${L.length > 1 ? ` 등 ${L.length}가지` : ''}`, u = f('유리'), d = f('불리'); return u.length && d.length ? `유리한 일은 ${t(u)}, 불리한 일은 ${t(d)}입니다` : `앞으로 점유율을 바꿀 수 있는 일 ${v.length}가지입니다`; },
+});
 // ---------- 뉴스 ----------
 const feed = () => (pick.news === 'voice' ? voiced(pick.nstar) : [...starred(pick.nstar), ...voiced(pick.nstar, 8)].sort(newest));
 const voice0 = () => D('voices').map((r) => r.date).sort()[0] || asof().slice(0, 10); // 모아 둔 발언 가운데 가장 이른 날
@@ -1139,7 +1336,7 @@ const note = (t, why) => { const e = $('#tip'); clearTimeout(e.t); lift(); e.rep
 function gloss() { cancelAnimationFrame(glossed); glossed = requestAnimationFrame(() => {
   const root = sh.open ? cur : panel(); if (!root || root.id === 'method') return;
   $$('.term', root).forEach((e) => { const u = e.parentNode; e.replaceWith(...e.childNodes); u.normalize(); });
-  const left = new Map(TERMS), spots = $$('.lead, .unit, .cap, .d, .note, .src p, .b3 dd, .brief p, .brief li, .two p, .nx', root).filter((e) => !e.closest('.tool') && !shutIn(e) && e.clientWidth && !(e.closest('.ask') && !e.closest('.open')));
+  const left = new Map(TERMS.filter(([, , at]) => !at || at === root.id)), spots = $$('.lead, .unit, .cap, .d, .note, .src p, .b3 dd, .brief p, .brief li, .two p, .nx, .aqp p', root).filter((e) => !e.closest('.tool') && !shutIn(e) && e.clientWidth && !(e.closest('.ask') && !e.closest('.open') && !e.closest('.aqp')));
   for (const e of spots) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentElement.closest('a,button')) list.push(w.currentNode);
     for (let node of list) for (let go = true; go;) { go = false; let hit = null; for (const [t] of left) { const m = new RegExp(`(^|[^A-Za-z가-힣])(${t})(?![A-Za-z0-9]|격|율표)`).exec(node.data); if (m && (!hit || m.index + m[1].length < hit.at)) hit = {t, at: m.index + m[1].length}; }
       if (hit) { const mid = node.splitText(hit.at), rest = mid.splitText(hit.t.length), k = E('span', {class: 'term', role: 'button', tabindex: '0', 'aria-label': `${hit.t}: ${left.get(hit.t)}`}), why = left.get(hit.t); mid.replaceWith(k); k.append(mid); left.delete(hit.t); const say1 = () => { if (!wideNav.matches) { note(hit.t, why); return; } const r = k.getBoundingClientRect(); showTip(r.left + r.width / 2 + scrollX, r.bottom + scrollY - 6, hit.t, why); }; ['pointerenter', 'focus', 'click'].forEach((ev) => k.addEventListener(ev, say1)); ['pointerleave', 'blur'].forEach((ev) => k.addEventListener(ev, hideTip)); node = rest; go = true; } } }
@@ -1167,7 +1364,7 @@ $$('.more-of').forEach((box) => { const L = $$(`:scope>.dt[data-in="${box.datase
 const tabs = $$('.tabs [role=tab]'), groups = $$('.dock button'), id0 = (t) => t.id.slice(2), of = (t) => t.parentElement.dataset.g, was = {}, wideNav = matchMedia('(min-width:1024px)');
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 예전 주소로 들어와도 같은 내용이 있는 곳을 연다
-const MOVED = {payout: 'payout-size', 'earn-model': 'calc', 'payout-try': 'calc', 'stock-future': 'calc', 'stock-imp': 'earn-brokers', 'stock-px': 'calc', 'stock-late': 'calc', 'stock-after': 'calc', 'cycle-implied': 'cycle', 'payout-mix': 'payout-grid', 'calc-L': 'calc', 'calc-money': 'calc', 'calc-pay': 'calc-cash', 'calc-buy': 'payout-buy', ...Object.fromEntries(['d1', 'd2', 'd3', 'd4', 'n1', 'n2', 'n4', 'v27', 'v28', 'fx'].map((k) => [`calc-${k}`, 'calc-price'])), 'price-gap': 'price-64', debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'stock', 'today-duo': 'earn', 'stock-price': 'stock', 'payout-eq': 'payout-grid', 'payout-price': 'payout-grid', 'payout-rate': 'payout-grid', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'calc', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-flow': 'price-ladder', 'fab-tab': 'fab-line', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
+const MOVED = {payout: 'payout-size', 'hbm-co': 'hbm-fc', 'earn-model': 'calc', 'payout-try': 'calc', 'stock-future': 'calc', 'stock-imp': 'earn-brokers', 'stock-px': 'calc', 'stock-late': 'calc', 'stock-after': 'calc', 'cycle-implied': 'cycle', 'payout-mix': 'payout-grid', 'calc-L': 'calc', 'calc-money': 'calc', 'calc-pay': 'calc-cash', 'calc-buy': 'payout-buy', ...Object.fromEntries(['d1', 'd2', 'd3', 'd4', 'n1', 'n2', 'n4', 'v27', 'v28', 'fx'].map((k) => [`calc-${k}`, 'calc-price'])), 'price-gap': 'price-64', debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'stock', 'today-duo': 'earn', 'stock-price': 'stock', 'payout-eq': 'payout-grid', 'payout-price': 'payout-grid', 'payout-rate': 'payout-grid', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'calc', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-flow': 'price-ladder', 'fab-tab': 'fab-line', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
 $$('.ask[data-q]').forEach((e) => { e.id = `q-${e.dataset.q}`; });
 function toTop(el, quick) { const y = el.getBoundingClientRect().top + scrollY - (el.closest('#calc') && !wideNav.matches ? 78 : 14), far = y - scrollY; if (!quick && Math.abs(far) > 1400) scrollTo({top: y - Math.sign(far) * 360, behavior: 'auto'}); scrollTo({top: y, behavior: quick || still() ? 'auto' : 'smooth'}); }
 let since = 0, rest = 0; const open = (hash, keep) => {

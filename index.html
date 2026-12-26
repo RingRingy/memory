@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0c4234" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=fba56100">
+<link rel="stylesheet" href="style.css?v=702323bc">
 </head>
 <body>
 <div class="app wait" data-g="home">
@@ -157,19 +157,21 @@
 </div>
 
 <div id="hbm" role="tabpanel" aria-labelledby="t-hbm" hidden>
-  <section class="board"><div class="bh"><h1 data-t="hbmh"></h1></div><div class="bg"><div data-v="hbmstack"></div><p class="cap" data-t="hbmcap"></p></div></section>
+  <section class="board"><div class="bh"><h1 data-t="hbmh"></h1><p class="lead" data-t="hbmlead"></p></div><div class="bg"><div data-v="hbmgrow"></div><p class="cap" data-t="hbmcap"></p></div></section>
   <div class="bento">
-    <section class="s" id="hbm-facts"><header><h2 data-t="hbmfacth"></h2></header><div data-v="hbmfacts"></div></section>
-    <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmwho"></div><details class="src"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
-    <section class="ask full" data-v="ask" data-q="hbm"></section>
+    <section class="s" id="hbm-part"><header><h2 data-t="hbmparth"></h2><p class="unit" data-t="hbmpartcap"></p></header><div data-v="hbmpart"></div><div class="d wsy" data-t="hbmpartsay"></div><details class="src"><summary>출처</summary><p data-t="hbmpartsrc"></p></details></section>
+    <section class="ask full" data-v="hbmask" data-q="hbm"></section>
+    <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmbuy"></div><div class="d wsy" data-t="hbmwhosay"></div><details class="src"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
+    <section class="s full" id="hbm-next" data-v="hbmnext"></section>
     <div class="more-of" data-of="hbm"></div>
   </div>
 </div>
 
 <div id="share" role="tabpanel" aria-labelledby="t-share" hidden>
-  <section class="board"><div class="bh"><h1 data-t="share"></h1></div><div class="bg"><div data-v="wafermap"></div><p class="cap" data-t="wafercap"></p></div></section>
+  <section class="board"><div class="bh"><h1 data-t="share"></h1><p class="lead" data-t="sharelead"></p></div><div class="bg"><div data-v="wafermap"></div><p class="cap" data-t="wafercap"></p></div></section>
   <div class="bento">
-    <section class="s full" id="share-line"><header><h2 data-t="shareline"></h2><p class="unit" data-t="sharecap"></p></header><div data-v="sharelines"></div></section>
+    <section class="s" id="share-line"><header><h2 data-t="shareline"></h2><p class="unit" data-t="sharecap"></p></header><div data-v="sharelines"></div><div class="d wsy" data-t="sharewhy"></div><details class="src"><summary>출처</summary><p data-t="sharewhysrc"></p></details></section>
+    <section class="s" id="share-px"><header><h2 data-t="sharepxh"></h2><p class="unit" data-t="sharepxcap"></p></header><div data-v="sharepx"></div><div class="d wsy" data-t="sharepxsay"></div><button type="button" class="to" data-open="share-move">직접 바꿔 보기</button><details class="src"><summary>계산 방법</summary><p data-t="sharepxsrc"></p></details></section>
     <div class="more-of" data-of="share"></div>
   </div>
 </div>
@@ -334,17 +336,23 @@
 <section class="dt stackv" id="demand-set" data-in="supply" data-h="완제품 업체의 부담">
 <div><p class="d">완제품 원가에서 메모리가 차지하는 비중입니다. 비중이 커질수록 용량이나 출하를 줄일 가능성이 높아집니다.</p><div data-v="bom"></div></div><div data-v="demand"></div>
 </section>
-<section class="dt" id="hbm-econ" data-in="hbm" data-h="범용 D램과 매출이 같아지는 가격">
-<p class="d" data-t="wafer"></p><p class="unit">같은 웨이퍼에서 나오는 매출, 범용 D램 1Gb 환산(달러)</p><div data-v="wafer"></div><p class="note" data-t="waferby"></p>
+<section class="dt" id="hbm-fc" data-in="hbm" data-h="2027년 전망 비교">
+<p class="d" data-t="hbmfc"></p><div data-v="hbmfc"></div>
+</section>
+<section class="dt" id="hbm-sell" data-in="hbm" data-h="고객별 HBM 공급사">
+<p class="unit">2026년 공급사별 비중(%)</p><div data-v="hbmsell"></div><p class="note" data-t="hbmsell"></p>
+</section>
+<section class="dt" id="hbm-num" data-in="hbm" data-h="HBM 시장의 숫자">
+<div data-v="hbmfacts"></div>
+</section>
+<section class="dt" id="hbm-econ" data-in="hbm" data-h="같은 웨이퍼로 버는 돈">
+<p class="d" data-t="wafer"></p><p class="unit">같은 웨이퍼에서 나오는 매출, 범용 D램 1Gb 환산(달러)</p><div data-v="waferpair"></div><p class="note" data-t="waferby"></p>
 </section>
 <section class="dt" id="hbm-cap" data-in="hbm" data-h="생산능력">
 <p class="d" data-t="cap"></p><div data-p="HBM" data-v="caps"></div><p class="note">한 달에 투입할 수 있는 300mm 웨이퍼의 수입니다. 삼성전자와 SK하이닉스는 D램을 연결하는 구멍을 뚫는 공정(TSV) 기준이고, 마이크론과 CXMT는 웨이퍼 투입량 기준입니다.</p>
 </section>
-<section class="dt" id="hbm-tw" data-in="hbm" data-h="대만으로 나간 HBM·복합칩">
-<p class="d" data-t="tw"></p><div class="g2"><div><h3 class="cap">수출액(억 달러)</h3><div data-k="tw" data-v="tw"></div></div><div><h3 class="cap">단가(1kg당 천 달러)</h3><div data-k="price" data-v="tw"></div></div></div>
-</section>
-<section class="dt" id="hbm-co" data-in="hbm" data-h="두 회사의 HBM 판매와 이익">
-<div data-k="02,04" data-v="durable"></div>
+<section class="dt" id="hbm-tw" data-in="hbm" data-h="HBM 수출">
+<p class="d" data-t="hbmex"></p><h3 class="cap">HBM 수출 추정액(억 달러)</h3><div data-v="hbmex"></div><h3 class="cap gap28">대만으로 나간 HBM·복합칩</h3><p class="d" data-t="tw"></p><div class="g2"><div><h3 class="cap">수출액(억 달러)</h3><div data-k="tw" data-v="tw"></div></div><div><h3 class="cap">단가(1kg당 천 달러)</h3><div data-k="price" data-v="tw"></div></div></div>
 </section>
 <section class="dt" id="share-tab" data-in="share" data-h="표로 보기">
 <p class="d" data-t="sharesub"></p><div data-v="sharetab"></div><p class="note" data-t="sharenote"></p>
@@ -352,11 +360,11 @@
 <section class="dt" id="share-process" data-in="share" data-h="공정과 수율">
 <p class="d" data-t="process"></p><div data-v="process"></div>
 </section>
-<section class="dt" id="share-move" data-in="share" data-h="점유율과 가격에 따른 2027년 이익">
-<p class="d" data-t="move"></p><div class="tool"><div class="g2 mv" id="mv0"></div></div><div class="gap20" data-v="move"></div><p class="note">점유율 하락분은 삼성전자, SK하이닉스, 마이크론이 지금 점유율에 비례해 나누는 것으로 가정하고, 2027년 D램 출하를 줄여 계산했습니다. 이 결과는 주가 계산에 들어가지 않습니다. 처음 값 3%포인트는 카운터포인트리서치가 집계한 CXMT의 연간 점유율 변화(2025년 6%, 2026년 9%)와 같습니다.</p>
+<section class="dt" id="share-move" data-in="share" data-h="점유율과 가격에 따른 2027년 이익" data-x="1">
+<p class="d" data-t="move"></p><div class="tool"><div class="g2 mv" id="mv0"></div></div><div class="gap20" data-v="move"></div><p class="note">점유율이 바뀐 만큼 2027년 D램 출하가 늘거나 줄고, 그 때문에 가격이 바뀌지는 않는다고 보았습니다. ‘다른 업체’를 고르면 삼성전자, SK하이닉스, 마이크론이 지금 점유율에 비례해 나누어 잃습니다. 이 결과는 주가 계산에 들어가지 않습니다.</p>
 </section>
 <section class="dt" id="share-watch" data-in="share" data-h="점유율에 영향을 주는 변수">
-<p class="d">유리와 불리는 삼성전자와 SK하이닉스의 점유율 기준입니다.</p><div data-v="sharewatch"></div>
+<p class="d" data-t="watchsay"></p><div data-v="sharewatch"></div>
 </section>
 <section class="dt" id="fab-now" data-in="fab" data-h="업체별 월 생산능력">
 <div data-p="D램,낸드" data-v="caps"></div><p class="note">300mm 웨이퍼 기준입니다. HBM 생산능력은 HBM 화면에 있습니다.</p>
@@ -392,7 +400,7 @@
 <div class="lv0" data-v="cxlive"></div><p class="d" data-t="cxrefsay"></p><div data-v="cxref"></div><p class="note">큰 숫자는 계산한 주가(원)이고, 작은 숫자는 해마다 버는 순이익(원)입니다.</p>
 </section>
 <section class="dt" id="calc-price" data-in="calc" data-h="메모리 가격으로 정하기" data-x="1">
-<div class="lv0" data-v="cxlive"></div><p class="d">증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다.</p>
+<div class="lv0" data-v="cxlive"></div><p class="d">위의 주가는 고른 가정이 모두 맞을 때의 값이며 예측이 아닙니다. 증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다.</p>
 <div class="way" role="group" aria-label="가격의 흐름" data-v="cxway"></div><p class="unit" data-t="cxwaysay"></p>
 <div data-v="cxs" data-k="d1,d2,d3"></div><div class="gap20" data-v="cxpxr"></div>
 <details class="sub"><summary>낸드와 2026년 4분기 가격</summary><div data-v="cxs" data-k="d4,n4,n1,n2"></div></details>
@@ -435,7 +443,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=a16731a3"></script>
-<script src="app.js?v=a571ecde"></script>
-<script src="views.js?v=45aaae6d"></script>
+<script src="app.js?v=76217c91"></script>
+<script src="views.js?v=32297bf4"></script>
 </body>
 </html>
