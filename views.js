@@ -1339,7 +1339,7 @@ Object.assign(T, {
     return [why, ...(cs.length ? [' 계약가 출처: ', ...srcsOf(cs), '.'] : []), ' 현물가 출처: ', ...srcsOf(ss), '.', ...(k === 'dram' && old ? [` ${old.text} 출처: `, ...cites(old.src), '.'] : [])];
   },
   // 서버용 D램은 용량별 차이, 서버용 낸드는 계약가의 변동률을 그림 옆에 더한다
-  caph: () => { const e = pick.cpx === 'essd' && ssdOf(), c = e ? e.c : [], z = last(c), y = c[c.length - 2]; return !e ? '용량별 차이' : !y ? '계약가의 변동률' : z.chg < -.5 ? '계약가도 내렸습니다' : z.chg < y.chg ? '계약가의 오름폭은 줄었습니다' : '계약가의 오름폭은 커졌습니다'; },
+  pcaph: () => { const e = pick.cpx === 'essd' && ssdOf(), c = e ? e.c : [], z = last(c), y = c[c.length - 2]; return !e ? '용량별 차이' : !y ? '계약가의 변동률' : z.chg < -.5 ? '계약가도 내렸습니다' : z.chg < y.chg ? '계약가의 오름폭은 줄었습니다' : '계약가의 오름폭은 커졌습니다'; },
   capunit: () => (pick.cpx === 'essd' ? '7.68TB 제품의 계약가, 전 분기보다' : '단위: 달러'),
   capsay: () => { const e = pick.cpx === 'essd' && ssdOf(); if (e) return `계약가의 달러 값은 회원만 볼 수 있어, 누구나 볼 수 있는 7.68TB 제품의 변동률을 적었습니다.${e.chg < 0 && e.c.length && last(e.c).chg >= 0 ? ` 다음에 발표될 ${qn({quarter: M.step(last(e.c).quarter, 1)})} 계약가까지 내리면, 시세의 하락이 계약가로 이어진 것입니다.` : ''}`; const v = capRows().filter((r) => r.gb > 32), lo = v.filter((r) => r.z < -.5), hi = v.filter((r) => r.a > .5), nm = (L) => L.map((r) => `${r.gb}GB`).join('와 '); return !v.length ? '' : lo.length && hi.length ? `${nm(lo)}는 현물가가 이미 계약가보다 낮고, ${nm(hi)}는 아직 높습니다. 용량이 큰 모듈부터 값이 약해졌습니다.` : lo.length ? '용량이 큰 모듈은 현물가가 모두 계약가보다 낮습니다.' : '용량이 큰 모듈도 현물가가 계약가보다 높습니다.'; },
 });
@@ -1355,7 +1355,7 @@ Object.assign(V, {
     box.replaceChildren(E('div', 'quad', pair('srv'), ssd, pair('dram'), pair('nand')));
   },
   conspx(box) {
-    const sg = E('div', {class: 'seg s4', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, Object.keys(PAIR).filter((k) => k !== 'essd' || ssdOf()).map((k) => [k, PAIR[k].t]), 'cpx', () => { again(box, 'conspx')(); ['conspx', 'conscap', 'consay', 'consnote2', 'caph', 'capsay', 'capunit'].forEach(say); });
+    const sg = E('div', {class: 'seg s4', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, Object.keys(PAIR).filter((k) => k !== 'essd' || ssdOf()).map((k) => [k, PAIR[k].t]), 'cpx', () => { again(box, 'conspx')(); ['conspx', 'conscap', 'consay', 'consnote2', 'pcaph', 'capsay', 'capunit'].forEach(say); });
     box.replaceChildren(sg, g); const cap = $('#price-cap'), e = ssdOf(); if (cap) { cap.hidden = pick.cpx === 'srv' ? capRows().length < 2 : pick.cpx !== 'essd' || !e || !e.c.length; V.paircap($('[data-v]', cap)); } V.pairpx(g);
   },
   // 굵은 선이 계약가, 점선이 현물가. 계약가를 확인한 달에는 동그라미를 넣는다
