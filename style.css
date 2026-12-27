@@ -401,3 +401,7 @@ footer{grid-column:2;padding:30px 6px 46px}.narrow{max-width:440px}}
 .mxs{display:grid;gap:12px;margin-top:16px}.mx{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 10px;align-items:center}.mxl{font-size:13px;line-height:1.4;color:var(--sub);word-break:keep-all}.mx .mod{grid-template-columns:repeat(3,minmax(0,1fr))}.mx .chip{min-height:48px;padding:3px 2px;line-height:1.36}
 .sigc{order:4}.cr+.cr{margin-top:5px}.pst td small{white-space:nowrap}
 @media(min-width:1024px){.mx{grid-template-columns:46px minmax(0,1fr);gap:0 14px}.mxs{gap:11px}.board .sigc{margin-top:18px;font-size:14.5px;line-height:1.7;max-width:400px}}
+/* 홈: 그림이 무엇의 사이클인지 적는 줄 */
+.wvh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}.wvh h2{font-size:15.5px;line-height:1.5;font-weight:690;color:#fff}.wvh p{font-size:13.5px;line-height:1.5;color:var(--sub)}
+@media(max-width:1023px){.board:has(.wvh) .cap{margin-top:9px}}
+@media(min-width:1140px) and (max-width:1179px){#today h1{font-size:29px}}
