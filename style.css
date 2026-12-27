@@ -397,3 +397,7 @@ footer{grid-column:2;padding:30px 6px 46px}.narrow{max-width:440px}}
 .vote{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:150px;margin:13px auto 0}.vote i{aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.3)}.vote i.on{background:var(--gold)}
 .vk{list-style:none;max-width:150px;margin:9px auto 0;font-size:13.5px;line-height:1.55;text-align:left}.vk li::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:rgb(255 255 255/.3)}.vk .on{color:#fff;font-weight:640}.vk .on::before{background:var(--gold)}
 .board .cap .un{color:#fff}.hk{margin-bottom:6px}.hk :is(td,th){padding-right:8px}.hk td:nth-child(n+2){font-size:14.5px;line-height:1.5}.hk td span{white-space:nowrap}
+/* 신호판: 왼쪽에 분야, 오른쪽에 신호 */
+.mxs{display:grid;gap:12px;margin-top:16px}.mx{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 10px;align-items:center}.mxl{font-size:13px;line-height:1.4;color:var(--sub);word-break:keep-all}.mx .mod{grid-template-columns:repeat(3,minmax(0,1fr))}.mx .chip{min-height:48px;padding:3px 2px;line-height:1.36}
+.sigc{order:4}.cr+.cr{margin-top:5px}.pst td small{white-space:nowrap}
+@media(min-width:1024px){.mx{grid-template-columns:46px minmax(0,1fr);gap:0 14px}.mxs{gap:11px}.board .sigc{margin-top:18px;font-size:14.5px;line-height:1.7;max-width:400px}}
