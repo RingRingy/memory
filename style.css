@@ -447,7 +447,7 @@ svg .demt{fill:#0c4234}.sup{fill:#2f7560}svg .supt{fill:#fff}
 .chev,details>summary::after{border-color:var(--c3)}.board .chev{border-color:rgb(255 255 255/.7)}
 @media(max-width:1023px){.fb>summary{padding-right:22px;position:relative}.fb>summary::after{display:block;position:absolute;right:3px;top:17px;width:7px;height:7px}}
 /* 13. 휴대폰의 맨 위: 안내문의 오른쪽에 자료의 시각 */
-.at1{display:none}@media(max-width:1023px){.side>.nt0{display:flex;justify-content:space-between;gap:8px}.side .at1{display:block;white-space:nowrap}.side .at1 b{color:#f0bc55}}@media(max-width:379px){.at1 .g1{display:none}}@media(max-width:345px){.side .at1{display:none}}
+.at1{display:none}@media(max-width:1023px){.side>.nt0{display:flex;justify-content:space-between;gap:8px}.side .at1{display:block;flex:none;white-space:nowrap}.side .at1 b{color:#f0bc55}}@media(max-width:379px){.at1 .g1{display:none}}@media(max-width:345px){.side .at1{display:none}}
 .fail .hops{display:none!important}@media print{.hops{display:none!important}}
 /* 14. 창에서 접어 둔 그림 사이의 간격 */
 .stackv>details.sub+details.sub{margin-top:10px}.stackv>details.sub>summary+*{margin-top:18px;margin-bottom:22px}
