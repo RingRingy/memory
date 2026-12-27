@@ -391,3 +391,9 @@ footer{grid-column:2;padding:30px 6px 46px}.narrow{max-width:440px}}
 @media(max-width:480px){:is(.uf,.pxd,.ck) col{width:auto!important}}
 @media(max-width:359px){.uf td>b{letter-spacing:-.045em}.vt.m64 td:nth-child(n+2){font-size:15px}.vt.m64 td:first-child{font-size:14px;letter-spacing:-.03em}.vt.tdv td:nth-child(n+2){font-size:14.5px}.tdv .mid1{font-size:14px}.ck td:nth-child(n+2){font-size:13.5px}}
 @media(max-width:339px){.uf th:first-child .nw{white-space:normal}}
+
+/* 수급 전망: 저울 아래의 중앙값, 기관 수만큼의 점 */
+.scl figure{padding:13px 10px 15px}.scl svg{display:block;max-width:190px}.scl .sv{margin-top:2px;font-size:13px}.scl .sv b{display:block;font-size:20px;line-height:1.35;font-weight:740;letter-spacing:-.02em}
+.vote{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:150px;margin:13px auto 0}.vote i{aspect-ratio:1;border-radius:50%;background:rgb(255 255 255/.3)}.vote i.on{background:var(--gold)}
+.vk{list-style:none;max-width:150px;margin:9px auto 0;font-size:13.5px;line-height:1.55;text-align:left}.vk li::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:rgb(255 255 255/.3)}.vk .on{color:#fff;font-weight:640}.vk .on::before{background:var(--gold)}
+.board .cap .un{color:#fff}.hk{margin-bottom:6px}.hk :is(td,th){padding-right:8px}.hk td:nth-child(n+2){font-size:14.5px;line-height:1.5}.hk td span{white-space:nowrap}
