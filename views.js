@@ -1,4 +1,4 @@
-(function(){var b='b5af068f',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='0ee77bdc',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -1361,6 +1361,10 @@ const pairOf = (k) => {
 };
 // 서버용 현물가가 최근 여섯 달의 최고에서 지금까지 몇 % 달라졌는지
 const srvMove = () => { const q = pairOf('srv'); if (!q) return null; const top = q.s.filter((x) => daysOld(x.d) - daysOld(q.x.d) <= 183).reduce((m, x) => (x.v > m.v ? x : m), q.x); return top === q.x ? null : {q, top, w: (q.x.v / top.v - 1) * 100}; };
+// 현물가가 한 달쯤 전(25~60일 전의 마지막 보도)보다 몇 % 달라졌는지
+const spotMove = (k) => { const q = pairOf(k), y = q && q.s.filter((r) => { const g = daysOld(r.d) - daysOld(q.x.d); return g >= 25 && g <= 60; }).pop(); return y ? (q.x.v / y.v - 1) * 100 : null; };
+// c: 제품별 계약가의 방향, cw와 sw: D램 두 제품이 같은 방향일 때의 계약가와 현물가의 방향(다르면 0)
+const pxWay = () => { const g0 = one('gap'), c = Object.fromEntries(['srv', 'dram', 'nand'].map((k) => [k, (pairOf(k) || {way: plus(k === 'nand' ? nandC().nand : g0.mom)}).way])), m = ['srv', 'dram'].map(spotMove); return {c, cw: c.srv === c.dram ? c.dram : 0, sw: m.every((x) => num(x) && x <= -3) ? -1 : m.every((x) => num(x) && x >= 3) ? 1 : 0}; };
 // 기업용 SSD: px는 30TB 제품의 분기별 시세(달러), ct는 7.68TB 제품의 계약가가 전 분기보다 달라진 폭(%)
 const ssdOf = () => {
   const f = (k) => [...D('essd')].filter((r) => r.k === k).sort(by('quarter')), p = f('px'), z = last(p), [w, y] = [p[p.length - 3], p[p.length - 2]], c = (a, x) => (a.px / x.px - 1) * 100; if (!y) return null;
@@ -1368,24 +1372,22 @@ const ssdOf = () => {
 };
 const qn = (r) => `${r.quarter[5]}분기`;
 const usd = (k, r) => `${r.about ? '약 ' : ''}${n(r.v, r.about ? 0 : PAIR[k].d)}달러`, near0 = (g) => Math.abs(g) < .5, mon = (m) => `${+m.slice(5, 7)}월`;
-const two2 = (v) => (v.length > 1 ? `${josa(v[0], '과', '와')} ${v.slice(1).join(', ')}` : v[0]).replace(/소비자용 D램과 소비자용 낸드/, '소비자용 D램과 낸드');
 const srcsOf = (L) => L.flatMap(([t, S1], i) => [i ? ', ' : '', `${t} `, ...cites(S1)]);
 Object.assign(T, {
-  // 큰 문장은 계약가의 방향, 그 아래 문장은 같은 제품의 현물가와 비교한 위치이다
+  // 큰 문장은 D램 계약가와 현물가의 방향을 견준다. 두 제품의 방향이 다르거나 현물가가 뚜렷하게 움직이지 않았으면 계약가의 방향만 적는다
   price: () => {
-    const g0 = one('gap'), w = Object.fromEntries(['srv', 'dram', 'nand'].map((k) => [k, (pairOf(k) || {way: plus(k === 'nand' ? nandC().nand : g0.mom)}).way])); const a = w.dram, z = w.nand, end = (x) => (x > 0 ? '올랐습니다' : x < 0 ? '내렸습니다' : '그대로입니다'), and = (x) => (x > 0 ? '올랐고' : x < 0 ? '내렸고' : '그대로이고');
+    const {c: w, cw, sw} = pxWay(), a = w.dram, z = w.nand, end = (x) => (x > 0 ? '올랐습니다' : x < 0 ? '내렸습니다' : '그대로입니다'), and = (x) => (x > 0 ? '올랐고' : x < 0 ? '내렸고' : '그대로이고');
+    if (w.srv === a && sw) return cw === sw ? `D램 계약가와 현물가가 함께 ${sw > 0 ? '오르고' : '내리고'} 있습니다` : `D램 계약가는 ${cw > 0 ? '아직 오르지만' : cw < 0 ? '내렸지만' : '그대로이지만'}, 현물가는 먼저 ${end(sw)}`;
     if (w.srv !== a) return a === z ? `서버용 D램 계약가는 ${and(w.srv)}, 소비자용 D램과 낸드는 ${end(a)}` : `계약가는 서버용 D램이 ${and(w.srv)}, 소비자용 D램은 ${and(a)}, 낸드는 ${end(z)}`;
     if (a === z) return `D램과 소비자용 낸드의 계약가가 모두 ${end(a)}`;
     return a > 0 && z < 0 ? 'D램 계약가는 아직 오르지만, 소비자용 낸드는 내렸습니다' : a < 0 && z > 0 ? 'D램 계약가는 내렸지만, 소비자용 낸드는 올랐습니다' : `D램 계약가는 ${and(a)}, 소비자용 낸드는 ${end(z)}`;
   },
-  pricelead: () => { const v = srvMove(); return `${T.pricelead0()}${v && v.w <= -10 ? ` 서버용 D램 현물가는 ${md(v.top.d)}보다 ${n(-v.w, 0)}% 내렸습니다.` : ''}`; },
-  pricelead0: () => {
-    const L = ['srv', 'dram', 'nand'].map((k) => [PAIR[k].t, pairOf(k)]).filter(([, r]) => r && num(r.gap)), nm = (v) => two2(v.map((x) => x[0])), hi = L.filter(([, r]) => r.gap >= .5), lo = L.filter(([, r]) => r.gap <= -.5), eq = L.filter(([, r]) => near0(r.gap)); if (!L.length) return '메모리는 대부분 계약가로 팔립니다.';
-    const d = L.map(([, r]) => r.x.d).sort().pop(), who = `먼저 움직이는 현물가는${late7(d) ? ` ${md(d)}까지 보도된 값으로` : ''}`; if (L.length > 1 && lo.length === L.length) return `${who} ${L.length}개 제품 모두 계약가보다 낮습니다.`; if (L.length > 1 && hi.length === L.length) return `${who} ${L.length}개 제품 모두 계약가보다 높습니다.`;
-    const P1 = [lo.length && ['계약가보다 낮', nm(lo)], eq.length && ['계약가와 비슷하', nm(eq)], hi.length && ['계약가보다 높', nm(hi)]].filter(Boolean);
-    return `${who} ${P1.map(([w, t], i) => `${t}에서${i ? '는' : ''} ${i < P1.length - 1 ? `${w}고` : w.endsWith('하') ? `${w.slice(0, -1)}합니다` : `${w}습니다`}`).join(', ')}.`;
+  // 두 값을 견주는 까닭을 먼저 적고, 그림에 나오지 않는 변화를 덧붙인다
+  pricelead: () => {
+    const {c, cw, sw} = pxWay(), v = srvMove(), z = pairOf('nand'), w = v && v.w <= -10 ? `${md(v.top.d)}보다 ${n(-v.w, 0)}% 내렸습니다.` : '', nd = cw >= 0 && sw && c.srv === c.dram && z && num(z.gap) && z.gap <= -.5 && z.way < 0;   // 제목에 낸드가 나올 때는 되풀이하지 않는다
+    return [cw < 0 && sw > 0 ? '현물가가 계약가보다 높아지면, 다음 계약가도 오르기 쉽습니다.' : cw < 0 ? '현물가가 계약가보다 낮은 동안에는 계약가가 더 내리기 쉽습니다.' : '현물가가 계약가보다 낮아지면, 다음 계약가도 내리기 쉽습니다.', nd ? `소비자용 낸드는 계약가가 이미 ${w ? `내렸고, 서버용 D램 현물가도 ${w}` : '내렸습니다.'}` : w && `서버용 D램 현물가는 ${w}`].filter(Boolean).join(' ');
   },
-  pxcap: () => '계약가는 대형 고객과 미리 정하는 가격이고, 현물가는 유통 시장에서 그날 거래되는 가격입니다. 서버용 낸드는 두 값을 달러로 적은 보도를 찾지 못해, 업체가 분기마다 발표하는 시세를 적었습니다. 계약가는 한 달쯤, 현물가는 며칠 늦을 수 있습니다.',
+  pxcap: () => '단위: 달러. 계약가 옆의 %는 전월과 비교한 값입니다. 계약가는 대형 고객과 미리 정하는 가격이고, 현물가는 유통 시장에서 그날 거래되는 가격입니다. 서버용 낸드는 두 값을 달러로 적은 보도를 찾지 못해, 업체가 발표한 분기별 시세를 비교했습니다.',
   // 제목은 그림에서 읽을 수 있는 변화를 적고, 숫자는 아래 문장에 적는다
   conspx: () => {
     const k = pick.cpx, r = pairOf(k), t = PAIR[k].t, e = k === 'essd' && ssdOf(); if (e) return `${t} 시세가 ${near0(e.chg) ? '전 분기와 거의 같습니다' : e.chg > 0 ? '올랐습니다' : e.was > 0 ? '내리기 시작했습니다' : '계속 내렸습니다'}`; if (!r) return `${t}의 계약가와 현물가`; if (!num(r.gap)) return `${t} 계약가는 ${mon(r.z.m)}에 ${usd(k, r.z)}였습니다`; const g = r.gap, top = r.top.g;
@@ -1422,13 +1424,17 @@ Object.assign(T, {
 // 서버용 모듈의 용량별 차이. 64GB와 96GB의 현물가는 범위로 보도된다. 32GB 계약가와 같은 달의 값이 있을 때만 보여 준다
 const capRows = () => { const r0 = pairOf('srv'), d = r0 && r0.z.m; return [...(r0 && num(r0.gap) ? [{gb: 32, c: r0.z.v, lo: r0.x.v, hi: r0.x.v, d: r0.x.d, a: r0.gap, z: r0.gap}] : []), ...[...D('paircap')].filter((r) => r.month === d).sort((x, y) => parseInt(x.size, 10) - parseInt(y.size, 10)).map((r) => ({gb: parseInt(r.size, 10), c: r.contract, lo: r.lo, hi: r.hi, d: r.spot_date, a: (r.lo / r.contract - 1) * 100, z: (r.hi / r.contract - 1) * 100, src: r.src}))]; };
 Object.assign(V, {
-  // 네 제품을 한 표로 적는다. 오른쪽 칸이 결론(현물가가 계약가보다 얼마나 높은지)이고, 가운데 두 칸이 근거이다
+  // 제품마다 두 값을 막대 한 쌍으로 그린다. 위가 기준, 아래가 견주는 값이고 오른쪽 위에 결론을 적는다. 네 제품의 모양이 모두 같아야 하므로 칸의 이름은 막대 옆에 적는다
   pxboard(box) {
-    const v = (x, ...w) => E('span', 'pv', b(x), sm(...w)), nm = (q) => E('span', 'pn', b(q.t), sm(q.u.replace(' 유통 시세', ''))), end = (g, t) => E('span', `pg1${near0(g) ? '' : g > 0 ? ' up' : ' dn'}`, b(near0(g) ? '거의 같음' : `${n(Math.abs(g), 0)}% ${g > 0 ? '높음' : '낮음'}`), t ? sm(t) : ''), none = (q) => E('li', '', nm(q), E('span', 'p0', '확인한 값이 없습니다'));
-    const pair = (k) => { const r = pairOf(k), q = PAIR[k]; if (!r) return none(q); const m = !num(r.mom) ? '' : Math.abs(r.mom) < .05 ? ' 같음' : r.rough ? [' ', E('span', r.way > 0 ? 'up' : r.way < 0 ? 'dn' : '', r.way > 0 ? '오름' : r.way < 0 ? '내림' : '비슷함')] : [' ', P(r.mom)];
-      return E('li', '', nm(q), v(`${r.z.about ? '약 ' : ''}${n(r.z.v, r.z.about ? 0 : q.d)}`, mon(r.z.m), ...[m].flat()), v(n(r.x.v, q.d), md(r.x.d)), num(r.gap) ? end(r.gap) : E('span', 'pg1', sm('새 값 대기'))); };
-    const e = ssdOf(), q = PAIR.essd;
-    box.replaceChildren(E('ul', 'ptab', E('li', 'hd', E('span', '', '단위: 달러'), E('span', '', '계약가', sm('전월보다')), E('span', '', '현물가', sm('보도된 날')), E('span', '', '현물가가', sm('계약가보다'))), ['srv', 'dram', 'nand'].map(pair)), E('ul', e ? 'ptab px1' : 'ptab', ...(e ? [E('li', 'hd', E('span', '', '업체 발표 시세'), ...[e.y, e.z].map((r) => E('span', '', qn(r))), E('span', '', `${qn(e.z)}가`, sm(`${qn(e.y)}보다`))), E('li', '', nm(q), ...[e.y, e.z].map((r) => v(n(r.px, 0), r.day ? `${mon(r.day)} 발표` : '')), end(e.chg))] : [none(q)])));
+    const e = ssdOf(), dir = (g) => (!num(g) || near0(g) ? 'eq' : g > 0 ? 'up' : 'dn');
+    const rows = ['srv', 'dram', 'nand', 'essd'].map((k) => {
+      const q = PAIR[k], o = {t: q.t, u: q.u.replace(' 유통 시세', ''), L: []}, r = k !== 'essd' && pairOf(k);
+      if (k === 'essd') return e ? {...o, g: e.chg, w: qn(e.y), L: [e.y, e.z].map((x) => [qn(x), x.px, n(x.px, 0), x.day ? `${mon(x.day)} 발표` : ''])} : o;
+      if (!r) return o; const m = !num(r.mom) ? [] : Math.abs(r.mom) < .05 ? [' 같음'] : r.rough ? [' ', E('span', r.way > 0 ? 'up' : r.way < 0 ? 'dn' : '', r.way > 0 ? '오름' : r.way < 0 ? '내림' : '비슷함')] : [' ', P(r.mom)];
+      return {...o, g: r.gap, w: '계약가', L: [['계약가', r.z.v, `${r.z.about ? '약 ' : ''}${n(r.z.v, r.z.about ? 0 : q.d)}`, mon(r.z.m), ...m], ['현물가', r.x.v, n(r.x.v, q.d), md(r.x.d)]]};
+    });
+    box.replaceChildren(E('ul', 'pxb', rows.map(({t, u, g, w, L}) => { const top = Math.max(...L.map((x) => x[1]));
+      return E('li', '', E('p', 'hd', E('span', '', b(t), sm(u)), !L.length ? sm('확인한 값이 없습니다') : !num(g) ? sm('새 값 대기') : E('strong', dir(g), near0(g) ? `${w}와 비슷함` : `${w}보다 ${n(Math.abs(g), 0)}% ${g > 0 ? '높음' : '낮음'}`)), L.map(([nm, v, x, ...d], i) => E('p', 'ln', E('span', '', nm), E('i', {class: i ? dir(g) : '', style: `width:${(v / top * 100).toFixed(1)}%`}), b(x), sm(...d)))); })));
   },
   conspx(box) {
     const sg = E('div', {class: 'seg s4', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, Object.keys(PAIR).filter((k) => k !== 'essd' || ssdOf()).map((k) => [k, PAIR[k].t]), 'cpx', () => { again(box, 'conspx')(); ['conspx', 'conscap', 'consay', 'consnote2', 'pcaph', 'capsay', 'capunit'].forEach(say); });

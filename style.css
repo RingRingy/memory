@@ -525,13 +525,15 @@ body{text-wrap:pretty}
 .hc{font-size:15px;line-height:1.65;color:var(--ink)}
 @media(min-width:380px){.tick p,.chip,.wfr li small,.wfr li span small,.dv>b small,.lv0,.lv0 .nowp,.cx-band,.cx-band>p,.cx-band button,.pst .pl i,.vc em,.lowt th small,.lowt td small,.pxd td small,.pxd th small,.m64 small,.ck td small,.tr :is(.mk0,.mk1,.hint){font-size:13px}}
 .nh{font-size:13.5px}.nh .st{font-size:13px;letter-spacing:.02em}.st i{color:var(--c4)}
-/* 10. 가격 기판: 상자 네 개를 한 표로 바꾼다. 오른쪽 끝 칸이 결론이고 숫자는 세로로 견줄 수 있다 */
-.ptab{margin:0;padding:0;list-style:none}
-.ptab li{display:grid;grid-template-columns:minmax(0,1.24fr) repeat(3,minmax(0,1fr));gap:0 8px;padding:11px 0 12px;border-top:1px solid rgb(255 255 255/.14)}
-.ptab li>span:not(:first-child){text-align:right}.ptab .hd{align-items:end;padding:0 0 9px;border-top:0;font-size:13.5px;font-weight:600;line-height:1.4;color:#d3e5dc}.ptab .hd>:first-child{font-weight:400;color:var(--sub)}
-.ptab b{display:block;font-size:17px;font-weight:720;line-height:1.4;letter-spacing:-.03em;white-space:nowrap;color:#fff}.ptab :is(.pn,.pg1) b{font-size:15.5px;font-weight:690}.ptab .pg1 b{color:inherit}.ptab small{font-size:13px;line-height:1.4;letter-spacing:-.02em}.ptab :is(.pv,.pg1) small{white-space:nowrap}.ptab .p0{grid-column:2/-1;font-size:14px;color:var(--sub)}
-@media(max-width:379px){.ptab li{gap:0 6px}.ptab b{font-size:16px}.ptab :is(.pn,.pg1) b{font-size:14.5px}.ptab small{font-size:12.5px;letter-spacing:-.04em}}
-@media(min-width:1024px){.ptab li{gap:0 16px;padding:14px 0}.ptab b{font-size:20px}.ptab :is(.pn,.pg1) b{font-size:16.5px}}
+/* 10. 가격 기판: 제품마다 막대 한 쌍. 기준값은 흐리게, 견주는 값은 높으면 붉게 낮으면 푸르게 칠한다. 네 제품의 칸을 똑같이 맞추고, 숫자가 길면 그 제품의 막대만 짧아진다 */
+.pxb{display:grid;gap:17px 32px;margin:0;padding:0;list-style:none}.pxb p{margin:0}
+.pxb li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(54px,auto) 71px;gap:0 8px;align-items:center;align-content:start;font-size:13.5px;line-height:24px;letter-spacing:-.02em;color:#d3e5dc}.pxb .ln{display:contents}
+.pxb .hd{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}.pxb .hd b,.pxb strong{font-size:15.5px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}.pxb .hd b{color:#fff}.pxb .hd b+small{margin-left:7px}
+.pxb small{display:inline;font-size:13px;line-height:inherit;letter-spacing:-.02em}.pxb .ln small{text-align:right;white-space:nowrap}.pxb .ln b{font-size:15px;font-weight:690;letter-spacing:-.025em;text-align:right;white-space:nowrap;color:#fff}
+.pxb i{display:block;height:13px;border-radius:0 4px 4px 0;background:rgb(255 255 255/.28)}.pxb i.up{background:var(--up)}.pxb i.dn{background:var(--down)}.pxb i.eq{background:#e3f4ec}
+@media(max-width:345px){.pxb li{grid-template-columns:38px minmax(0,1fr) minmax(53px,auto) 70px;gap:0 6px}.pxb .hd{gap:5px}.pxb .hd b,.pxb strong{font-size:14px;letter-spacing:-.035em}.pxb .hd small{font-size:12px;letter-spacing:-.05em}.pxb .hd b+small{margin-left:4px}}
+@media(min-width:640px) and (max-width:1023px){.pxb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.pxb{gap:20px}.pxb li{grid-template-columns:44px minmax(0,1fr) minmax(58px,auto) 80px;gap:0 12px;font-size:14px;line-height:25px}.pxb .hd b,.pxb strong{font-size:16.5px}.pxb .ln b{font-size:16px}.pxb i{height:14px}}
 /* 11. 신호판: 분야마다 켜진 수를 적고 켜진 것부터 놓는다. 기준과 과거 기록은 신호를 누르면 나온다 */
 .sgr{grid-template-columns:56px minmax(0,1fr);gap:0 8px}.sgl b{color:#fff;font-weight:680}.sgr .chip{min-height:44px}
 .cr.cm{display:none}
@@ -554,8 +556,6 @@ body{text-wrap:pretty}
 .l>b,.r>b,.fx .l>b{font-size:16px}.ev .r,.r>b{font-size:16px;font-weight:690}
 /* 15. 태블릿의 계산: 한 줄 제목 아래에 빈 줄이 남지 않게 한다 */
 @media(min-width:640px) and (max-width:1023px){#calc h1{min-height:1.38em;font-size:26px}}
-/* 가격 기판: 서버용 낸드는 칸의 뜻이 달라 제목 줄이 있는 표로 따로 적는다. 바탕색을 넣으면 강조로 읽히므로 간격으로만 나눈다 */
-.ptab.px1{margin-top:22px}
 /* 두 줄로 놓은 목록에서는 마지막 두 칸 아래에 선을 긋지 않는다 */
 @media(min-width:1024px){.ml .mr:nth-last-child(2):nth-child(odd){border-bottom:0}}
 /* 뉴스 분야 단추의 글자를 가운데에 놓는다 */
