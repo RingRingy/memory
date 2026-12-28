@@ -587,3 +587,9 @@ main>[role=tabpanel]{scroll-margin-top:200px}
 .sg2{display:grid;gap:18px}@media(min-width:1024px){.sg2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}}
 @media(min-width:1024px){.sgr .chip{min-height:60px}.sgs{gap:13px}}
 .lowt .nb{white-space:nowrap}@media(max-width:379px){.lowt .nb{font-size:13.5px;letter-spacing:-.04em}}
+/* 그해 몫의 환원: 자사주(진한 색), 배당(옅은 색), 남은 금액(빗금)을 한 줄에 잇는다 */
+.mz+.mz{margin-top:18px}.mz .afh h3{flex:none;white-space:nowrap}.mz .afh>span{text-align:right;text-wrap:balance}.mzr{display:flex;gap:3px;max-width:100%}.mzr>span{flex:1 1 0;min-width:max-content}.mzr :is(small,b){display:block;padding-right:7px;white-space:nowrap}.mzr small{font-size:13px;line-height:1.4}.mzr b{font-size:17px;font-weight:720;line-height:1.3;letter-spacing:-.03em}.mzr u{display:block;height:18px;margin-top:5px;background:var(--c);text-decoration:none}.mzr>span:last-child u{border-radius:0 5px 5px 0}
+.mzr .mz2 u{background:color-mix(in srgb,var(--c) 34%,var(--paper))}.mzr .mz3 u{background:linear-gradient(135deg,var(--c) 12.5%,transparent 12.5% 50%,var(--c) 50% 62.5%,transparent 62.5%) 0 0/8px 8px,color-mix(in srgb,var(--c) 12%,transparent);box-shadow:inset 0 0 0 1px var(--c)}
+.mz+.scroll{margin-top:18px}.mzn{margin-top:14px}.mzn .note{margin-top:0}.mzn .note+.note{margin-top:8px}.mzn b{color:var(--ink);font-weight:660}
+@media(min-width:1024px){#stock-div{grid-row:span 2}}
+@media(max-width:345px){#stock-val .vt td:first-child{font-size:14px;letter-spacing:-.05em}#stock-val .vt td:nth-child(n+2){font-size:16px;letter-spacing:-.045em}#stock-val .vt small{letter-spacing:-.04em}}
