@@ -1,4 +1,4 @@
-(function(){var b='24b7fc9c',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='a3f54575',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -688,10 +688,13 @@ Object.assign(V, {
     const {o, r} = cur2(), had = box.contains(document.activeElement), at = (co, how) => fair(co, {...o, cash: how}, r[co].share).value;
     box.replaceChildren(E('div', {class: 'whn', role: 'group', 'aria-label': '쌓인 현금을 받는 때'}, E('p', 'hd', E('span', '', '계산한 주가(원)'), COS.map(([, nm]) => E('span', '', nm))), cashK().map(([k, t, , why]) => { const e = E('button', {type: 'button', 'aria-pressed': String(k === o.cash)}, b(t), COS.map(([co, nm]) => E('span', '', E('span', 'sr', `${nm} `), man1(at(co, k)))), sm(why)); e.addEventListener('click', () => change(() => { if (k) S.set.cash = k; else delete S.set.cash; })); return e; }))); if (had) $('[aria-pressed=true]', box).focus({preventScroll: true});
   },
-  // 요구수익률과 2029년 이후 이익에 따라 달라지는 주가
+  // 요구수익률과 2029년 이후 이익에 따라 달라지는 주가. 왼쪽만 %로 적고 위쪽은 금액으로 적어 둘이 섞여 보이지 않게 한다
+  // 위쪽 금액은 전망의 10분의 1을 어림한 값의 1, 2, 4, 6, 8배이고, 그 가운데 지금 고른 금액과 가장 가까운 것을 지금 고른 금액으로 바꾼다. 그래서 노란 칸의 주가는 창 위의 계산한 주가와 같다
   cxgrid(box) {
-    const {o, r} = cur2(), co = pick.cxg || S.co, x = r[co], av = origin(co).avg, K = [10, 20, 40, 60, 80], R1 = [-3, -1.5, 0, 1.5, 3].map((d) => x.rate + d).filter((v) => v > 3); pick.cxg = co;
-    box.replaceChildren(chooser(box, 'cxgrid', '회사', [['sec', A], ['hyn', B]], 'cxg'), table([['요구수익률'], ...K.map((k) => [[`${k}%`, sm(`${n((av * k) / 100, 0)}조`)], 'r'])], R1.map((v) => ({c: v === x.rate ? 'sum' : '', k: [`${n(v, 1)}%`, ...K.map((k) => n(fair(co, {...o, [RK[co]]: v}, k).value / 1e4, x.now >= 1e6 ? 0 : 1))]})), {cls: 'tight g6', w: [20, 16, 16, 16, 16, 16]}));
+    const {o, r} = cur2(), co = pick.cxg || S.co, x = r[co], y = YR(), a = calmNi(), av = origin(co).avg, u = av / 10, q = u >= 20 ? 10 : u >= 5 ? 5 : 1, K = [1, 2, 4, 6, 8].map((k) => k * Math.max(q, Math.round(u / q) * q)), at = K.reduce((m, v, i) => (Math.abs(v - x.late) < Math.abs(K[m] - x.late) ? i : m), 0), R1 = [-3, -1.5, 0, 1.5, 3].map((d) => x.rate + d).filter((v) => v > 3), on = (f, t) => (f ? b(t) : t); pick.cxg = co; K[at] = x.late;
+    const e = table([['요구수익률'], ...K.map((k, i) => [on(i === at, `${n(k, 0)}조`), 'r'])], R1.map((v) => { const c = v === x.rate ? x : core(co, {...o, [RK[co]]: v}); return [on(c === x, `${n(v, 1)}%`), ...K.map((k, i) => on(c === x && i === at, n((c.early + c.pile + k * c.unit1) / 1e4, x.now >= 1e6 ? 0 : 1)))]; }), {cls: 'tight g6', w: [20, 16, 16, 16, 16, 16]});
+    $('thead', e).prepend(E('tr', 'ov', E('th', ''), E('th', {colspan: K.length}, E('span', '', `${y.n}년부터 해마다 버는 순이익`))));
+    box.replaceChildren(chooser(box, 'cxgrid', '회사', [['sec', A], ['hyn', B]], 'cxg'), e, E('p', 'note', `참고로 ${co === 'sec' ? A : B}는 ${a.year}년에 순이익 ${n(a[co], 0)}조 원을 벌었고, 증권사는 ${y.span}에 한 해 평균 ${n(av, 0)}조 원을 번다고 전망합니다.`));
   },
   // 검산표: 줄마다의 주당 금액을 더하면 계산한 주가가 된다
   cxcheck(box) {
