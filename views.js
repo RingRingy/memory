@@ -1,4 +1,4 @@
-(function(){var b='0ee77bdc',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='836430a6',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -1372,6 +1372,7 @@ const ssdOf = () => {
 };
 const qn = (r) => `${r.quarter[5]}분기`;
 const usd = (k, r) => `${r.about ? '약 ' : ''}${n(r.v, r.about ? 0 : PAIR[k].d)}달러`, near0 = (g) => Math.abs(g) < .5, mon = (m) => `${+m.slice(5, 7)}월`;
+const two2 = (v) => (v.length > 1 ? `${josa(v[0], '과', '와')} ${v.slice(1).join(', ')}` : v[0]).replace(/소비자용 D램과 소비자용 낸드/, '소비자용 D램과 낸드');
 const srcsOf = (L) => L.flatMap(([t, S1], i) => [i ? ', ' : '', `${t} `, ...cites(S1)]);
 Object.assign(T, {
   // 큰 문장은 D램 계약가와 현물가의 방향을 견준다. 두 제품의 방향이 다르거나 현물가가 뚜렷하게 움직이지 않았으면 계약가의 방향만 적는다
