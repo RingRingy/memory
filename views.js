@@ -1,6 +1,6 @@
-(function(){var b='7cd687a9',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='45624c73',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
-const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
+const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
 const USE = [['srv', '서버용 D램'], ['pc', 'PC용 D램'], ['mob', '모바일 D램'], ['essd', '기업용 SSD'], ['cssd', 'PC용 SSD'], ['dram', '범용 D램 전체'], ['nand', '낸드 전체']];
 const flat0 = (r) => r.lo === 0 && r.hi === 0;
@@ -158,7 +158,7 @@ const V = {
   paycash(box) {
     const wide = box.clientWidth >= 760, v = ['sec', 'hyn'].map((k) => ({...one('paycash', (r) => r.co === k), r: one('returns', (r) => r.id === k)})), T3 = [['설비투자', 'capex', 'var(--c3)'], ['주주환원', 'back', ''], ['남는 현금', 'rest', 'lt']], {r} = v[0], pc = (x) => (x.capex / x.ocf) * 100, mx = Math.max(...v.flatMap((x) => [...x.r.cx.map((y) => y[1]), pc(x)]));
     box.replaceChildren(E('p', 'unit', '영업으로 번 현금 가운데 설비투자에 쓴 비율. 빗금은 전망입니다.'), E('div', wide ? 'g2' : 'stackv', v.map((x) => hbars(x.co, '', [...x.r.cx.map(([t, y]) => ({name: t, w: (y / mx) * 100, val: `${n(y)}%`})), {name: `${x.year}년`, w: (pc(x) / mx) * 100, val: `${n(pc(x))}%`, k: 'fc'}], {bl: '118px', br: '60px'}))), E('h3', 'cap gap28', `${v[0].year}년에 버는 현금을 쓰는 곳(전망)`), E('div', wide ? 'g2' : 'stackv', v.map((x) => hbars(x.co, `영업으로 버는 현금 ${n(x.ocf, 0)}조 원`, T3.map(([t, k, c]) => ({name: t, w: (x[k] / x.ocf) * 100, c: c.startsWith('var') ? c : null, lt: c === 'lt', val: [`${n((x[k] / x.ocf) * 100, 0)}%`, sm(`${n(x[k], 0)}조 원`)]})), {bl: '84px', br: '80px'}))),
-      E('p', 'note', `환원 비율이 ${T.ratio2()}이면 설비투자가 10조 원 늘 때 환원은 ${n(r.ratio / 10, 0)}조 원 줄어듭니다. 설비투자 전망은 ${r.capex_by}, 잉여현금흐름 전망은 `, link(`${r.fcf_by} 보고서를 다룬 보도`, r.fcf_url), `, 지난 비율은 `, link(r.cx_by, r.cx_url), ' 기사의 값입니다.'));
+      E('p', 'note', `환원 비율이 ${T.ratio2()}이면 설비투자가 10조 원 늘 때 환원은 ${n(r.ratio / 10, 0)}조 원 줄어듭니다. 설비투자 전망은 ${r.capex_by}, 지난 비율은 `, link(r.cx_by, r.cx_url), ' 기사의 값입니다. 잉여현금흐름은 ', ...fcfsrc(), '의 전망을 지금 이익 전망에 맞춰 계산했습니다.'));
   },
   // 자사주: 같은 금액으로 없앨 수 있는 주식은 주가에 따라 달라진다
   paybuy(box) {

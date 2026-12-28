@@ -306,11 +306,15 @@ dash.calc('rev_now', {
 });
 
 // --- valuation -----------------------------------------------------------------
-// Payouts: the policy returns a share (r.ratio, %) of free cash flow. Free cash flow is taken as a fixed share of net income, the one in the published
-// forecast for r.fcf_year. Without a forecast the plan's share of net income (b.payout, %) is used instead. Amounts are in trillion won.
+// Payouts: the policy returns a share (r.ratio, %) of free cash flow. Free cash flow is taken as a fixed share of net income: the published forecast for
+// r.fcf_year over the net income in the operating profit consensus of the day it came out (r.fcf_op). When the consensus moves, free cash flow moves with
+// it. Without a forecast the plan's share of net income (b.payout, %) is used instead. Amounts are in trillion won.
 window.MMpay = {
   mid: (r) => (r ? (r.left_lo + r.left_hi) / 2 : 0),
-  conv: (b, r, cons) => { const c = r && r.fcf && cons.find((x) => x.co === b.id && x.period === String(r.fcf_year)); return c ? r.fcf / ((c.op * b.ni_ratio) / 100) : null; },
+  op: (r, cons) => (cons.find((x) => x.co === r.id && x.period === String(r.fcf_year)) || {}).op,
+  conv: (b, r, cons) => { const op = r && r.fcf && (r.fcf_op || window.MMpay.op(r, cons)); return op ? r.fcf / ((op * b.ni_ratio) / 100) : null; },
+  // free cash flow of r.fcf_year at today's consensus
+  fcf: (r, cons) => { const op = window.MMpay.op(r, cons); return r.fcf_op && op ? (r.fcf * op) / r.fcf_op : r.fcf; },
   share: (b, r, conv, pay) => (conv === null ? b.payout / 100 : ((pay ?? r.ratio) / 100) * conv),
   // money leaving equity in year y, when ni is the profit still to come that year. Once only the fourth quarter is left, just the payments already
   // decided (b.paid, won per share) leave that year and the rest of the year's plan (left) leaves in the next one
@@ -437,8 +441,8 @@ dash.calc('agency_view', {
   }),
 });
 dash.calc('paycash', {
-  title: '번 현금을 쓰는 곳', description: '다음 해 영업으로 버는 현금을 설비투자, 주주환원, 남는 현금으로 나눈 금액(조 원)입니다. 영업으로 버는 현금은 잉여현금흐름 전망에 설비투자 전망을 더한 값입니다.', inputs: ['returns', 'valbase'],
-  fn: (returns, valbase) => valbase.map((b) => { const r = returns.find((x) => x.id === b.id), ocf = r.fcf + r.capex, back = (r.fcf * r.ratio) / 100; return {co: b.id, year: r.fcf_year, ocf, capex: r.capex, back, rest: r.fcf - back}; }),
+  title: '번 현금을 쓰는 곳', description: '다음 해 영업으로 버는 현금을 설비투자, 주주환원, 남는 현금으로 나눈 금액(조 원)입니다. 영업으로 버는 현금은 잉여현금흐름 전망에 설비투자 전망을 더한 값입니다.', inputs: ['returns', 'valbase', 'cons'],
+  fn: (returns, valbase, cons) => valbase.map((b) => { const r = returns.find((x) => x.id === b.id), fcf = window.MMpay.fcf(r, cons), back = (fcf * r.ratio) / 100; return {co: b.id, year: r.fcf_year, ocf: fcf + r.capex, capex: r.capex, back, rest: fcf - back}; }),
 });
 dash.calc('roe_avg', {
   title: '과거 평균 ROE', description: '2016~2025년 연간 ROE의 평균(%)입니다. 지배주주 순이익을 연초와 연말 자기자본의 평균으로 나누었습니다.', inputs: ['roe', 'annual', 'bps'],
@@ -490,10 +494,10 @@ dash.calc('scenario', {
   })),
 });
 dash.calc('return_view', {
-  title: '주주환원과 수익률', description: '환원 금액을 주당 금액으로 나누어 현재 주가와 비교했습니다. 다음 해 환원은 잉여현금흐름 전망에 환원 비율 50%를 곱한 가정입니다.', inputs: ['returns', 'valbase', 'quotes'],
-  fn: (returns, valbase, quotes) => returns.map((r) => {
-    const b = valbase.find((v) => v.id === r.id), price = quotes.find((q) => q.ticker === (r.id === 'sec' ? '005930' : '000660')).price, cap = (price * b.shares) / 1e4, y = (v) => (v / cap) * 100;
-    return {...r, co: r.id, cap, done_pct: (r.done / ((r.lo + r.hi) / 2)) * 100, total_lo: y(r.lo), total_hi: y(r.hi), left_lo_pct: y(r.left_lo), left_hi_pct: y(r.left_hi), dy: (r.dps / price) * 100, last_dy: (r.dps_last / price) * 100, next_amt: (r.fcf * r.ratio) / 100, next_pct: y((r.fcf * r.ratio) / 100)};
+  title: '주주환원과 수익률', description: '환원 금액을 주당 금액으로 나누어 현재 주가와 비교했습니다. 다음 해 환원은 잉여현금흐름 전망에 환원 비율 50%를 곱한 가정입니다.', inputs: ['returns', 'valbase', 'quotes', 'cons'],
+  fn: (returns, valbase, quotes, cons) => returns.map((r) => {
+    const next = (window.MMpay.fcf(r, cons) * r.ratio) / 100, b = valbase.find((v) => v.id === r.id), price = quotes.find((q) => q.ticker === (r.id === 'sec' ? '005930' : '000660')).price, cap = (price * b.shares) / 1e4, y = (v) => (v / cap) * 100;
+    return {...r, co: r.id, cap, done_pct: (r.done / ((r.lo + r.hi) / 2)) * 100, total_lo: y(r.lo), total_hi: y(r.hi), left_lo_pct: y(r.left_lo), left_hi_pct: y(r.left_hi), dy: (r.dps / price) * 100, last_dy: (r.dps_last / price) * 100, next_amt: next, next_pct: y(next)};
   }),
 });
 dash.calc('target_view', {
