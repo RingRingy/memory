@@ -1,4 +1,4 @@
-(function(){var b='836430a6',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='8f21c002',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -1336,7 +1336,7 @@ Object.assign(T, {
 Object.assign(V, {
   // 지표마다 먼저 보는 곳과 나오는 때: 누르지 않아도 모두 보이게 적는다
   guide(box) {
-    const K = [['반도체 계약가', 'PC용과 구형 제품의 가격 방향', '산업통상부 수출입 동향, 트렌드포스 집계(보도)', '매월 1일과 마지막 영업일'], ['서버용 D램 모듈의 계약가', '서버용 가격의 방향', '차이나플래시마켓(CFM) 집계(보도)', '매월 둘째 주'], ['반도체 수출액', '이번 분기 매출의 방향', '산업통상부와 관세청', '매월 1일, 11일, 21일'], ['품목별·시군별 수출', '단가와 물량, 회사별 매출', '관세청 수출입무역통계', '매월 15일 무렵'], ['수출물가, 재고와 출하, 장비 수입', '가격 국면, 재고 부담, 앞으로의 공급', '한국은행과 국가데이터처', '매월 중순과 하순'], ['분기 실적', '이익과 다음 분기 출하', '회사 공시', '1월, 4월, 7월, 10월'], ['배당과 자사주', '주주에게 돌려주는 금액', '회사 공시', '발표가 있을 때'], ['컨센서스와 평균 목표주가', '시장의 실적 기대', '에프앤가이드 집계(보도)', '새 집계가 보도될 때'], ['분기 계약가 전망', '다음 분기의 판매 단가', '트렌드포스 전망(보도)', '보통 월말과 분기 말'], ['빅테크 투자 전망, 데이터센터 착공', '1~2년 뒤의 서버 수요', '블룸버그 컨센서스와 클린뷰 집계(보도)', '새 집계가 보도될 때'], ['종가와 환율', '주가 수준', '마감 기사 두 건 이상', '영업일마다'], ['현물가(보조)', '유통 시장의 수급과 계약가의 방향', '트렌드포스 집계(보도)', '보도될 때이며, 며칠 늦습니다']];
+    const K = [['반도체 계약가', 'PC용과 구형 제품의 가격 방향', '산업통상부 수출입 동향, 트렌드포스 집계(보도)', '매월 1일과 마지막 영업일'], ['서버용 D램 모듈의 계약가', '서버용 가격의 방향', '차이나플래시마켓(CFM) 집계(보도)', '매월 둘째 주'], ['반도체 수출액', '이번 분기 매출의 방향', '산업통상부와 관세청', '매월 1일, 11일, 21일'], ['품목별·시군별 수출', '가격의 흐름과 물량, 회사별 매출', '관세청 수출입무역통계', '매월 15일 무렵'], ['수출물가, 재고와 출하, 장비 수입', '가격 국면, 재고 부담, 앞으로의 공급', '한국은행과 국가데이터처', '매월 중순과 하순'], ['분기 실적', '이익과 다음 분기 출하', '회사 공시', '1월, 4월, 7월, 10월'], ['배당과 자사주', '주주에게 돌려주는 금액', '회사 공시', '발표가 있을 때'], ['컨센서스와 평균 목표주가', '시장의 실적 기대', '에프앤가이드 집계(보도)', '새 집계가 보도될 때'], ['분기 계약가 전망', '다음 분기의 판매 단가', '트렌드포스 전망(보도)', '보통 월말과 분기 말'], ['빅테크 투자 전망, 데이터센터 착공', '1~2년 뒤의 서버 수요', '블룸버그 컨센서스와 클린뷰 집계(보도)', '새 집계가 보도될 때'], ['종가와 환율', '주가 수준', '마감 기사 두 건 이상', '영업일마다'], ['현물가(보조)', '유통 시장의 수급과 계약가의 방향', '트렌드포스 집계(보도)', '보도될 때이며, 며칠 늦습니다']];
     const L = [['house', '증권사별 전망', '전망의 폭과 목표주가', '언론 보도'], ['hbm', 'HBM과 점유율', '업체별 판매 비중의 변화', '카운터포인트리서치, 트렌드포스 등'], ['fab', '공장 일정과 생산능력', '1~4년 뒤의 공급', '회사 발표와 언론 보도'], ['demand', '수급 전망과 수요', '수요와 공급 가운데 무엇이 더 빨리 느는지', '조사업체와 증권사(보도), 미국 인구조사국, 난야와 TSMC'], ['peer', '다른 업체의 실적과 빅테크 투자', '업황과 AI 투자의 흐름', '회사 공시'], ['pay', '환원 제도와 외국인 매매', '환원에 영향을 주는 조건', '법령, 회사 공시, 언론 보도'], ['price', '512Gb 낸드의 계약가, 기업용 SSD의 시세', '현물가와의 차이, 서버용 낸드의 방향', '한국, 중국, 일본, 미국의 언론 보도와 업체 발표']].map(([k, ...r]) => [...r, checkedOn(k) ? md(checkedOn(k)) : '–']);
     const list = (v, w) => (box.clientWidth >= 640 ? table([['자료'], ['알 수 있는 것'], ['먼저 보는 곳'], [w]], v.map((r) => [b(r[0]), ...r.slice(1)]), {w: [27, 25, 29, 19]}) : E('ul', 'whr', v.map((r) => E('li', '', b(r[0]), E('span', '', r[1]), E('span', 'k', '먼저 보는 곳'), E('span', '', r[2]), E('span', 'k', w), E('span', '', r[3])))));
     box.replaceChildren(E('h3', 'big3', '평일 세 번 갱신할 때마다 확인하는 자료'), E('p', 'd', '신호, 이익 예측, 주가 계산에 쓰는 자료입니다. 먼저 보는 곳을 정해 두고, 새 값이 나왔을 때만 바꿉니다.'), list(K, '나오는 때'), E('h3', 'big3 gap28', '한 달에 한 번 확인하는 자료'), E('p', 'd', '분기 실적이 나온 뒤에도 한 번 더 확인합니다. 그 사이에 나온 새 전망은 뉴스 화면에만 나옵니다.'), list(L, '마지막 확인'));
@@ -1345,10 +1345,10 @@ Object.assign(V, {
 // ---------- 계약가와 현물가: 같은 제품끼리만 비교한다 ----------
 // 서버용 D램은 DDR5 모듈 32GB, 소비자용 D램은 DDR5 칩 16Gb, 소비자용 낸드는 512Gb 칩(웨이퍼 거래)이다. 서버용 낸드(기업용 SSD)는 두 값을 달러로 적은 보도를 찾지 못해 30TB 제품의 분기별 시세를 본다
 const PAIR = {
-  srv: {t: '서버용 D램', u: 'DDR5 모듈 32GB', one: '서버용 DDR5 모듈(RDIMM) 32GB 한 개의 가격', key: 'rdimm', d: 0, from: '2026-05'},
+  srv: {t: '서버용 D램', u: 'DDR5 모듈 32GB', one: '서버용 DDR5 모듈(RDIMM) 32GB 한 개의 가격', key: 'rdimm', d: 0},
   essd: {t: '서버용 낸드', u: '기업용 SSD 30TB 유통 시세', one: '기업용 SSD 30TB 한 개의 시세'},
-  dram: {t: '소비자용 D램', u: 'DDR5 칩 16Gb', one: 'DDR5 16Gb 칩 한 개의 가격', key: 'ddr5', d: 2, from: '2025-09'},
-  nand: {t: '소비자용 낸드', u: '512Gb 칩', one: '웨이퍼 상태로 거래되는 낸드 512Gb 칩 한 개의 가격', key: 'tlc', d: 2, from: '2026-07'},
+  dram: {t: '소비자용 D램', u: 'DDR5 칩 16Gb', one: 'DDR5 16Gb 칩 한 개의 가격', key: 'ddr5', d: 2},
+  nand: {t: '소비자용 낸드', u: '512Gb 칩', one: '웨이퍼 상태로 거래되는 낸드 512Gb 칩 한 개의 가격', key: 'tlc', d: 2},
 };
 // 계약가 한 달치. about은 기사에 어림한 값만 나온 달이다. 서버용은 매달 둘째 주에, 나머지는 월말에 집계된다
 const pairC = (k) => (k === 'dram' ? [...D('contract')].filter((r) => num(r.ddr5)).sort(by('month')).map((r) => ({m: r.month, v: r.ddr5, x: mi(r.month) + .97})) : [...D('pairc')].filter((r) => r.k === k).sort(by('month')).map((r) => ({m: r.month, v: r.v, about: !!r.about, guess: !!r.guess, src: r.src, x: r.day ? mday(day(r.day)) : mi(r.month) + (k === 'srv' ? .35 : .97)})));
@@ -1371,7 +1371,39 @@ const ssdOf = () => {
   return {p, z, y, c: f('ct'), chg: c(z, y), was: w ? c(y, w) : 1, ago: p.find((r) => r.quarter === M.step(z.quarter, -4))};
 };
 const qn = (r) => `${r.quarter[5]}분기`;
-const usd = (k, r) => `${r.about ? '약 ' : ''}${n(r.v, r.about ? 0 : PAIR[k].d)}달러`, near0 = (g) => Math.abs(g) < .5, mon = (m) => `${+m.slice(5, 7)}월`;
+// ---------- 가격 흐름: 네 제품을 같은 눈금으로 본다 ----------
+// 2025년 9월 가격이 1배이다. 굵은 선은 매달 나오는 공식 자료로, 소비자용 D램은 산업통상부가 발표하는 계약가이고 나머지는 관세청의 수출액을 무게로 나눈 수출 단가이다
+const B0 = '2025-09', T0 = '2025-01', XP = {srv: ['module', 'D램 모듈'], essd: ['ssd', 'SSD'], nand: ['nand', '낸드 칩']}, TRADE = 'https://tradedata.go.kr/cts/index.do';
+// 자동 갱신이 모으기 전의 보도값: [날짜 또는 달, 달러, 매체, 적는 때]. 적는 때에 '무렵'이 있으면 기사에 어림한 숫자만 있다
+const PRESS = {mk: ['매일경제(로이터)', 'https://www.mk.co.kr/article/11469132'], n1: ['뉴스1', 'https://www.news1.kr/industry/general-industry/6303535'], ic: ['반도체산업종횡(중국)', 'https://www.icviews.cn/news/36277/7'], it: ['IT조선', 'https://it.chosun.com/news/articleView.html?idxno=3000000000634'], np: ['뉴스핌', 'https://www.newspim.com/news/view/20251106001290'], ns: ['뉴시스', 'https://www.newsis.com/view/NISX20251119_0003409605'], xs: ['XenoSpectrum', 'https://xenospectrum.com/en/nand-spot-akiba-ssd-price-gap/'], ge: ['글로벌이코노믹', 'https://www.g-enews.com/view.php?ud=202604151920115621fbbec65dfb_1'], xj: ['XenoSpectrum(일본)', 'https://xenospectrum.com/dram-nand-spot-price-divergence/']};
+const OLDC = {srv: [['2025-09', 149, 'mk'], ['2025-11', 239, 'mk']]};
+const OLDS = {
+  srv: [['2025-11-15', 380, 'n1', '2025년 11월 중순 무렵'], ['2026-01-15', 800, 'n1', '2026년 1월 무렵'], ['2026-04-01', 900, 'n1', '2026년 2~5월 무렵'], ['2026-06-15', 1000, 'n1', '2026년 6월 무렵'], ['2026-07-15', 1500, 'n1', '2026년 7월 무렵'], ['2026-09-07', 1900, 'ic'], ['2026-11-09', 1950, 'it', '2026년 11월 초']],
+  nand: [['2025-11-04', 5.51, 'np'], ['2025-11-18', 7.421, 'ns'], ['2025-12-09', 9.634, 'xs'], ['2026-04-13', 21, 'ge', '2026년 4월 중순'], ['2026-06-29', 19.862, 'xj'], ['2026-07-06', 19.293, 'xj']],
+};
+// 카운터포인트리서치가 누구에게나 공개하는 계약가의 1년 변화(%). 분기 변화율과 이어 2025년 3분기의 몇 배인지 구한다
+const CT1 = {essd: ['2026Q3', 428], srv: ['2026Q3', 527.7, 'https://dir.counterpointresearch.com/memory/dram/server/64gb-rdimm-ddr5']};
+const midQ = (q) => +q.slice(0, 4) * 12 + (+q[5] - 1) * 3 + 1.5, ymd = (d) => `${+d.slice(0, 4)}년 ${md(d)}`;
+// 그 분기에 수출한 금액을 무게로 나눈 값
+const expQ = (k, q) => { const [f] = XP[k], v = D('cust').filter((r) => r[f] && r[`${f}_w`] && M.quarter(r.month) === q); return v.length ? {v: sum(v.map((r) => r[f])) / sum(v.map((r) => r[`${f}_w`])), a: v[0].month, z: last(v).month, n: v.length} : null; };
+// 이번 분기에 발표된 달까지의 수출 단가가 앞 분기보다 몇 % 달라졌는지
+const expMove = (k) => { const [f] = XP[k], z = last(D('cust').filter((r) => r[f] && r[`${f}_w`])); if (!z) return null; const q = M.quarter(z.month), a = expQ(k, q), p = expQ(k, M.step(q, -1)); return a && p ? {chg: (a.v / p.v - 1) * 100, q, p: M.step(q, -1), a} : null; };
+// 그림의 세 줄. e: 수출 단가, c: 계약가, s: 현물가(기업용 SSD는 유통 시세). v는 2025년 9월의 몇 배인지, t는 설명 상자의 제목이다
+const trend = (k) => {
+  const x = (d) => mday(day(d)), old = (L, f) => (L || []).map(([d, v, o, t]) => ({x: d.length > 7 ? x(d) : mi(d) + .5, u: v, d, w: t || (d.length > 7 ? ymd(d) : ym(d)), o, f})), by1 = (L) => L.sort((p, q) => p.x - q.x), R = {k, e: [], c: [], s: []};
+  if (XP[k]) { const [f] = XP[k], v = D('cust').filter((r) => r.month >= T0 && r[f] && r[`${f}_w`]).map((r) => ({m: r.month, u: r[f] / r[`${f}_w`]})), z = v.find((r) => r.m === B0); if (z) R.e = v.map((r) => ({x: mi(r.m) + .5, m: r.m, v: r.u / z.u, t: `${ym(r.m)} 수출 단가`})); }
+  if (k === 'essd') {
+    const p = ssdOf(), z = p && p.p.find((r) => r.quarter === '2025Q3'); if (!z) return R.e.length ? R : null;
+    R.b = z.px; R.s = p.p.map((r) => ({x: midQ(r.quarter), v: r.px / z.px, t: `${Q(r.quarter)} 시세 ${n(r.px, 0)}달러`, q: r.quarter}));
+    const c = p.c, i = c.findIndex((r) => r.quarter === CT1.essd[0]); if (i >= 0) { const v = []; v[i] = 1 + CT1.essd[1] / 100; for (let j = i - 1; j >= 0; j--) v[j] = v[j + 1] / (1 + c[j + 1].chg / 100); for (let j = i + 1; j < c.length; j++) v[j] = v[j - 1] * (1 + c[j].chg / 100); R.c = [{q: '2025Q3', v: 1}, {q: M.step(c[0].quarter, -1), v: v[0] / (1 + c[0].chg / 100)}, ...c.map((r, j) => ({q: r.quarter, v: v[j]}))].map((r) => ({x: midQ(r.q), v: r.v, q: r.q, t: `${Q(r.q)} 계약가`})); }
+    return R;
+  }
+  const c = [...old(OLDC[k], 'c'), ...pairC(k).filter((r) => r.m >= T0).map((r) => ({x: r.x, u: r.v, m: r.m, w: ym(r.m), about: r.about}))], s1 = by1([...old(OLDS[k], 's'), ...pairS(k).map((r) => ({x: r.x, u: r.v, d: r.d, w: ymd(r.d)}))]), z = c.find((r) => (r.m || r.d) === B0) || s1.find((r) => r.d.slice(0, 7) === B0); if (!z) return R.e.length ? R : null;
+  const f = (w) => (r) => ({...r, v: r.u / z.u, t: `${r.w} ${w} ${r.about || /무렵/.test(r.w) ? '약 ' : ''}${dolx(r.u)}달러`}); R.b = z.u; R.c = by1(c).map(f('계약가')); R.s = s1.map(f('현물가')); return R;
+};
+const trendEnd = () => Math.max(...Object.keys(PAIR).flatMap((k) => { const R = trend(k); return R ? [...R.e, ...R.c, ...R.s].map((r) => r.x) : []; }));
+const dolx = (v) => n(v, [0, 1].find((d) => Math.abs(v - +v.toFixed(d)) < 1e-9) ?? 2), bae = (v) => `${n(v)}배`, way3 = (g) => (!num(g) || Math.abs(g) < 3 ? 0 : g > 0 ? 1 : -1);
+const usd = (k, r) => `${r.about ? `약 ${n(r.v, 0)}` : dolx(r.v)}달러`, near0 = (g) => Math.abs(g) < .5, mon = (m) => `${+m.slice(5, 7)}월`;
 const two2 = (v) => (v.length > 1 ? `${josa(v[0], '과', '와')} ${v.slice(1).join(', ')}` : v[0]).replace(/소비자용 D램과 소비자용 낸드/, '소비자용 D램과 낸드');
 const srcsOf = (L) => L.flatMap(([t, S1], i) => [i ? ', ' : '', `${t} `, ...cites(S1)]);
 Object.assign(T, {
@@ -1389,33 +1421,44 @@ Object.assign(T, {
     return [cw < 0 && sw > 0 ? '현물가가 계약가보다 높아지면, 다음 계약가도 오르기 쉽습니다.' : cw < 0 ? '현물가가 계약가보다 낮은 동안에는 계약가가 더 내리기 쉽습니다.' : '현물가가 계약가보다 낮아지면, 다음 계약가도 내리기 쉽습니다.', nd ? `소비자용 낸드는 계약가가 이미 ${w ? `내렸고, 서버용 D램 현물가도 ${w}` : '내렸습니다.'}` : w && `서버용 D램 현물가는 ${w}`].filter(Boolean).join(' ');
   },
   pxcap: () => '단위: 달러. 계약가 옆의 %는 전월과 비교한 값입니다. 계약가는 대형 고객과 미리 정하는 가격이고, 현물가는 유통 시장에서 그날 거래되는 가격입니다. 서버용 낸드는 두 값을 달러로 적은 보도를 찾지 못해, 업체가 발표한 분기별 시세를 비교했습니다.',
-  // 제목은 그림에서 읽을 수 있는 변화를 적고, 숫자는 아래 문장에 적는다
+  // 제목은 그림에서 읽을 수 있는 변화를 적고, 숫자는 아래 문장에 적는다. 수출 단가는 이번 분기와 앞 분기를, 현물가는 한 달쯤 전과 견준 방향이다
   conspx: () => {
-    const k = pick.cpx, r = pairOf(k), t = PAIR[k].t, e = k === 'essd' && ssdOf(); if (e) return `${t} 시세가 ${near0(e.chg) ? '전 분기와 거의 같습니다' : e.chg > 0 ? '올랐습니다' : e.was > 0 ? '내리기 시작했습니다' : '계속 내렸습니다'}`; if (!r) return `${t}의 계약가와 현물가`; if (!num(r.gap)) return `${t} 계약가는 ${mon(r.z.m)}에 ${usd(k, r.z)}였습니다`; const g = r.gap, top = r.top.g;
+    const k = pick.cpx, r = pairOf(k), t = PAIR[k].t, e = k === 'essd' && ssdOf(), m = XP[k] && expMove(k);
+    if (m && (e || r)) { const a = way3(m.chg), z = way3(e ? e.chg : spotMove(k)), u = {srv: 'D램 모듈 수출 단가', essd: 'SSD 수출 단가', nand: '낸드 수출 단가'}[k], w = {srv: '서버용\u00a0현물가', essd: '기업용\u00a0시세', nand: '소비자용\u00a0현물가'}[k], end = (x) => (x > 0 ? '올랐습니다' : x < 0 ? '내렸습니다' : '그대로입니다'); return a === z ? (a ? `${u}와 ${w}가 함께 ${end(a)}` : `${u}와 ${w}가 모두 제자리입니다`) : `${u}는 ${a && z ? (a > 0 ? '올랐지만' : '내렸지만') : a ? (a > 0 ? '올랐고' : '내렸고') : '제자리이고'}, ${w}는\u00a0${end(z)}`; }
+    if (e) return `${t} 시세가 ${near0(e.chg) ? '전 분기와 거의 같습니다' : e.chg > 0 ? '올랐습니다' : e.was > 0 ? '내리기 시작했습니다' : '계속 내렸습니다'}`; if (!r) return `${t}의 계약가와 현물가`; if (!num(r.gap)) return `${t} 계약가는 ${mon(r.z.m)}에 ${usd(k, r.z)}였습니다`; const g = r.gap, top = r.top.g;
     return near0(g) ? `${t} 현물가가 계약가와 거의 같습니다` : g > 0 ? (top - g >= 10 ? `${t} 현물가가 계약가에 가까워졌습니다` : `${t} 현물가가 계약가보다 높습니다`) : g <= -50 ? `${t} 현물가는 계약가의 절반도 안 됩니다` : top > .5 ? `${t} 현물가가 계약가보다 낮아졌습니다` : `${t} 현물가가 계약가보다 낮습니다`;
   },
-  conscap: () => { const k = pick.cpx, r = pairOf(k); if (k === 'essd') return `${PAIR[k].one}, 단위: 달러. 분기마다 한 번 발표되는 값입니다.`; return `${PAIR[k].one}, 단위: 달러. 굵은 선이 계약가${r ? `(${mon(r.z.m)}까지)` : ''}이고, 점선이 현물가${r ? `(${md(r.x.d)}까지)` : ''}입니다.`; },
+  conscap: () => {
+    const k = pick.cpx, R = trend(k); if (!R) return `${PAIR[k].one}입니다.`; if (R.e.length) return `2025년 9월 가격의 몇 배인지 보여 줍니다. 수출 단가는 관세청이 발표한 수출액을 무게로 나눈 값${CT1[k] ? '이며, 계약가와 비슷하게 움직입니다.' : '입니다.'}`;
+    const z = last(R.c), x = last(R.s); return `2025년 9월 계약가의 몇 배인지 보여 줍니다. 굵은 선이 계약가${z && z.m ? `(${mon(z.m)}까지)` : ''}이고, 점선이 현물가${x && x.d ? `(${md(x.d)}까지)` : ''}입니다.`;
+  },
   // 차이가 어떻게 바뀌었는지, 무엇을 뜻하는지, 다음에 무엇을 확인할지
   consay: () => {
     const k = pick.cpx, r = pairOf(k), e = k === 'essd' && ssdOf();
-    if (e) { const {z, y, ago} = e, u = ago && z.px / ago.px, $ = (x) => `${n(x.px, 0)}달러`; return [`${qn(y)}의 ${$(y)}에서 ${qn(z)}에는 ${$(z)}로 ${near0(e.chg) ? '거의 달라지지 않았습니다' : `${n(Math.abs(e.chg), 0)}% ${e.chg > 0 ? '올랐습니다' : '내렸습니다'}`}.`, !u ? '' : u >= 1.5 ? `1년 전인 ${Q(ago.quarter)}의 ${$(ago)}와 비교하면 아직 ${n(u)}배입니다.` : `1년 전인 ${Q(ago.quarter)}보다 ${n(Math.abs(u - 1) * 100, 0)}% ${u > 1 ? '높습니다' : '낮습니다'}.`].filter(Boolean).join(' '); }
-    if (!r || !num(r.gap)) return '두 값이 두 달 넘게 떨어져 있어 비교하지 않았습니다.'; const {gap: g, top: t} = r, a = n(Math.abs(g), 0), b1 = n(Math.abs(t.g), 0), ab = t.about ? '약 ' : '';
+    // 수출 단가: 2025년 9월의 몇 배인지와 앞 분기보다 달라진 폭
+    const R = trend(k), m = XP[k] && expMove(k), s0 = R && R.e.length && m ? `수출 단가는 ${mon(last(R.e).m)}에 2025년 9월의 ${bae(last(R.e).v)}이며, ${m.q[5]}분기${m.a.n < 3 ? `(${m.a.a === m.a.z ? mon(m.a.z) : `${+m.a.a.slice(5)}~${mon(m.a.z)}`})` : ''} 값은 ${m.p[5]}분기${way3(m.chg) ? `보다 ${n(Math.abs(m.chg), 0)}% ${m.chg > 0 ? '높습니다' : '낮습니다'}` : '와 비슷합니다'}.` : '';
+    if (e) { const {z, y, ago} = e, u = ago && z.px / ago.px, $ = (x) => `${n(x.px, 0)}달러`; return [s0, `30TB 제품의 시세는 ${qn(y)}의 ${$(y)}에서 ${qn(z)}에는 ${$(z)}로 ${near0(e.chg) ? '거의 달라지지 않았습니다' : `${n(Math.abs(e.chg), 0)}% ${e.chg > 0 ? '올랐습니다' : '내렸습니다'}`}.`, !u ? '' : u >= 1.5 ? `1년 전인 ${Q(ago.quarter)}의 ${$(ago)}와 비교하면 아직 ${n(u)}배입니다.` : `1년 전인 ${Q(ago.quarter)}보다 ${n(Math.abs(u - 1) * 100, 0)}% ${u > 1 ? '높습니다' : '낮습니다'}.`].filter(Boolean).join(' '); }
+    if (!r || !num(r.gap)) return [s0, '계약가와 현물가는 두 달 넘게 떨어져 있어 비교하지 않았습니다.'].filter(Boolean).join(' '); const {gap: g, top: t} = r, a = n(Math.abs(g), 0), b1 = n(Math.abs(t.g), 0), ab = t.about ? '약 ' : '';
     const d0 = md(r.x.d), up = (x) => (x > 0 ? '높았' : '낮았'), s1 = near0(g) ? '' : t.d === r.x.d || near0(t.g) ? `현물가가 계약가보다 ${d0}에 ${a}% ${up(g)}습니다.` : (t.g > 0) === (g > 0) ? `현물가가 계약가보다 ${md(t.d)}에는 ${ab}${b1}%, ${d0}에는 ${a}% ${up(g)}습니다.` : `현물가가 계약가보다 ${md(t.d)}에는 ${ab}${b1}% ${up(t.g)}고, ${d0}에는 ${a}% ${up(g)}습니다.`;
     const s2 = near0(g) ? '' : g > 0 ? '현물이 더 비싼 동안에는 공급사가 가격을 지키기 쉽고, 더 싸지면 구매사가 인하를 요구할 근거가 생깁니다.' : '현물이 더 싸면 구매사가 다음 협상에서 인하를 요구할 근거가 됩니다.';
     const s4 = k === 'dram' && g <= -.5 && r.way >= 0 && one('pxfact', (x) => x.id === 'cross18') ? '2018년에는 현물가가 계약가보다 낮아지고 약 석 달 뒤에 계약가가 내렸습니다.' : '';
     const s3 = r.way < 0 ? `계약가는 ${mon(r.z.m)}에 이미 내렸습니다.` : `${mon(M.shift(r.z.m, 1))} 계약가가 ${usd(k, r.z)}보다 낮게 나오면 계약가도 내리기 시작한 것입니다.`;
-    return [s1, s2, s4, s3].filter(Boolean).join(' ');
+    const s5 = s0 && r.way < 0 ? ` 수출 단가도 뒤따라 내리는지는 ${mon(M.shift(last(R.e).m, 2))} 15일 무렵에 나오는 값으로 확인합니다.` : '';
+    return [s0, s1, s0 ? '' : s2, s4, s3 + s5].filter(Boolean).join(' ');
   },
+  // 그림의 선마다 무엇인지, 어디에서 나온 값인지를 범례와 같은 이름으로 적는다
   consnote2: () => {
-    const k = pick.cpx, r = pairOf(k), e = k === 'essd' && ssdOf(), f = e && one('pxfact', (x) => x.id === 'essd');
-    if (e) return ['시세는 미국 저장장치 업체 브이듀라가 발표하는 30TB TLC 제품의 시장 가격입니다. 계약가도 현물가도 아니며, SSD와 하드디스크를 함께 쓰는 제품을 파는 업체의 발표이므로 금액보다 방향을 봅니다.', ...(f ? [` ${f.text} 출처: `, ...cites(f.src), '.'] : []), ' 시세 출처: ', ...srcsOf([e.z, e.y].map((x) => [qn(x), x.src])), '.', ...(e.c.length ? [' 계약가의 변동률은 카운터포인트리서치가 공개한 7.68TB NVMe 제품의 값입니다. 출처: ', ...cites(last(e.c).src), '.'] : [])];
-    if (!r) return ''; const cs = r.c.filter((x) => x.src).slice(-4).reverse().map((x) => [mon(x.m), x.src]), ss = r.s.filter((x) => x.o && x.u).slice(-3).reverse().map((x) => [md(x.d), [[x.o, x.u]]]);
+    const k = pick.cpx, r = pairOf(k), e = k === 'essd' && ssdOf(), R = trend(k), row = (t, ...x) => [E('dt', '', t), E('dd', '', ...x)], src = (...x) => [' 출처: ', ...x, '.'], past = (L) => [...new Set((L || []).map((x) => x[2]))].map((x) => PRESS[x]); if (!R || !(e || r)) return [];
+    const [a, z] = XP[k] ? ['2025Q3', '2026Q3'].map((q) => expQ(k, q)) : [], cp = a && z && CT1[k] && bae(1 + CT1[k][1] / 100), cpS = CT1[k] && (CT1[k][2] ? [['카운터포인트리서치', CT1[k][2]]] : e ? last(e.c).src : []);
+    const ex = R.e.length ? row('수출 단가', `관세청이 매달 15일 무렵에 발표하는 ${XP[k][1]}의 수출액을 무게로 나눈 값입니다. `, {srv: 'PC용 모듈도 들어 있고, 용량이 큰 제품이 늘어도 올라가므로 금액보다 방향을 봅니다.', essd: '소비자용 제품도 들어 있고, 용량이 큰 제품이 늘어도 올라가므로 금액보다 방향을 봅니다.', nand: '서버용과 소비자용을 나누지 않은 값이며, 한 달만 크게 움직였으면 제품 구성이 달라진 영향일 수 있습니다.'}[k], cp ? ` 2026년 3분기 값은 1년 전의 ${bae(z.v / a.v)}이고, 카운터포인트리서치가 공개한 ${k === 'srv' ? '64GB 모듈' : '7.68TB 제품'}의 계약가는 ${cp}입니다.` : '', ...src(link('관세청', TRADE), ...(cp ? [', ', ...cites(cpS)] : []))) : [];
+    if (e) { const f = one('pxfact', (x) => x.id === 'essd'); return [ex, e.c.length ? row('계약가', '카운터포인트리서치가 공개한 7.68TB NVMe 제품의 변동률을 이어, 2025년 3분기의 몇 배인지 구했습니다.', ...src(...cites(last(e.c).src))) : [], row('시세', '미국 저장장치 업체 브이듀라가 분기마다 발표하는 30TB TLC 제품의 시장 가격입니다. 계약가도 현물가도 아니고, SSD와 하드디스크를 함께 쓰는 제품을 파는 업체의 발표이므로 금액보다 방향을 봅니다.', ...src(...srcsOf([e.z, e.y].map((x) => [qn(x), x.src]))), ...(f ? [` ${f.text}`, ...src(...cites(f.src))] : [])), row('1배의 기준', `${R.e.length ? '수출 단가는 2025년 9월 값, ' : ''}계약가와 시세${R.b ? `(${n(R.b, 0)}달러)` : ''}는 2025년 3분기 값입니다.`)]; }
+    const cs = r.c.filter((x) => x.src).slice(-4).reverse().map((x) => [mon(x.m), x.src]), ss = r.s.filter((x) => x.o && x.u).slice(-3).reverse().map((x) => [md(x.d), [[x.o, x.u]]]), pc = past(OLDC[k]), ps = past(OLDS[k]), mm = (f) => r.c.filter(f).map((x) => mon(x.m)).join('과 '), old = k === 'dram' && one('pxfact', (x) => x.id === 'cross18');
     const why = {
-      srv: '계약가는 중국 조사기관 CFM이 매달 둘째 주에 내는 계약 시세를 언론이 보도한 값입니다. 특정 고객이 실제로 낸 가격은 아니며, 초대형 고객은 이보다 싸게 삽니다. 현물가는 대만 조사기관 트렌드포스의 집계를 보도한 값입니다. 조사기관이 다르므로 몇 % 정도의 차이에는 의미를 두지 않습니다.',
-      dram: '계약가는 D램익스체인지가 매달 말에 발표하는 고정거래가격을 보도로 확인한 값입니다. 현물가는 같은 곳의 집계를 보도한 값입니다.',
-      nand: `계약가는 트렌드포스의 월별 값을 인용한 뱅크오브아메리카 보고서를 언론이 보도한 것입니다.${r.c.some((x) => x.about) ? ` ${r.c.filter((x) => x.about).map((x) => mon(x.m)).join('과 ')} 값은 기사에 어림한 숫자로만 나옵니다.` : ''}${r.c.some((x) => x.guess) ? ` ${r.c.filter((x) => x.guess).map((x) => mon(x.m)).join('과 ')} 값은 기사에 달이 적혀 있지 않아, 보고서가 나오기 바로 전에 집계된 달로 적었습니다.` : ''} 현물가도 트렌드포스의 집계를 보도한 값입니다.`,
-    }[k], old = k === 'srv' ? null : one('pxfact', (x) => x.id === 'cross18');
-    return [why, ...(cs.length ? [' 계약가 출처: ', ...srcsOf(cs), '.'] : []), ' 현물가 출처: ', ...srcsOf(ss), '.', ...(k === 'dram' && old ? [` ${old.text} 출처: `, ...cites(old.src), '.'] : [])];
+      srv: ['중국 조사기관 CFM이 매달 둘째 주에 내는 32GB 모듈의 계약 시세를 언론이 보도한 값입니다. 2025년 9월과 11월은 로이터가 보도한 삼성전자의 계약가입니다. 특정 고객이 실제로 낸 가격은 아니며, 초대형 고객은 이보다 싸게 삽니다.', '대만 조사기관 트렌드포스가 집계한 32GB 모듈의 값을 언론이 보도한 것입니다. 조사기관이 다르므로 계약가와 몇 % 정도의 차이에는 의미를 두지 않습니다. 2025년 11월부터 2026년 7월까지는 기사에 어림한 숫자로만 나옵니다.', `계약가와 현물가는 삼성전자의 2025년 9월 계약가 ${dolx(R.b)}달러입니다.`],
+      dram: ['D램익스체인지가 매달 말에 집계하고 산업통상부가 수출입 동향에 함께 적는 DDR5 16Gb 칩의 고정거래가격입니다.', '같은 칩의 현물가로, 같은 곳의 집계를 언론이 보도한 값입니다.', `2025년 9월 계약가 ${dolx(R.b)}달러입니다.`],
+      nand: [`트렌드포스가 집계한 512Gb 칩의 월별 값을 인용한 뱅크오브아메리카 보고서를 언론이 보도한 것입니다.${mm((x) => x.about) && ` ${mm((x) => x.about)} 값은 기사에 어림한 숫자로만 나옵니다.`}${mm((x) => x.guess) && ` ${mm((x) => x.guess)} 값은 기사에 달이 적혀 있지 않아, 보고서가 나오기 바로 전에 집계된 달로 적었습니다.`}`, '트렌드포스가 집계한 512Gb 칩의 값을 언론이 보도한 것입니다.', `계약가와 현물가는 2025년 9월 2일 현물가 ${dolx(R.b)}달러입니다. 그달의 계약가를 달러로 적은 보도는 찾지 못했습니다.`],
+    }[k];
+    return [ex, row('계약가', why[0], ...src(...(cs.length ? srcsOf(cs) : [link('산업통상부', 'https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170869/view')]), ...(pc.length ? [', 2025년 ', ...cites(pc)] : []))), row('현물가', why[1], ...src(...srcsOf(ss), ...(ps.length ? [', 지난 값 ', ...cites(ps)] : []))), row('1배의 기준', `${R.e.length ? '수출 단가는 2025년 9월 값, ' : ''}${why[2]}`), old ? row('2018년', old.text, ...src(...cites(old.src))) : []];
   },
   // 서버용 D램은 용량별 차이, 서버용 낸드는 계약가의 변동률을 그림 옆에 더한다
   pcaph: () => { const e = pick.cpx === 'essd' && ssdOf(), c = e ? e.c : [], z = last(c), y = c[c.length - 2]; return !e ? '용량별 차이' : !y ? '계약가의 변동률' : z.chg < -.5 ? '계약가도 내렸습니다' : z.chg < y.chg ? '계약가의 오름폭은 줄었습니다' : '계약가의 오름폭은 커졌습니다'; },
@@ -1441,12 +1484,13 @@ Object.assign(V, {
     const sg = E('div', {class: 'seg s4', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, Object.keys(PAIR).filter((k) => k !== 'essd' || ssdOf()).map((k) => [k, PAIR[k].t]), 'cpx', () => { again(box, 'conspx')(); ['conspx', 'conscap', 'consay', 'consnote2', 'pcaph', 'capsay', 'capunit'].forEach(say); });
     box.replaceChildren(sg, g); const cap = $('#price-cap'), e = ssdOf(); if (cap) { cap.hidden = pick.cpx === 'srv' ? capRows().length < 2 : pick.cpx !== 'essd' || !e || !e.c.length; V.paircap($('[data-v]', cap)); } V.pairpx(g);
   },
-  // 굵은 선이 계약가, 점선이 현물가. 계약가를 확인한 달에는 동그라미를 넣는다
+  // 굵은 선이 매달 나오는 공식 자료, 점선이 현물가, 동그라미가 보도된 계약가이다. 네 제품 모두 2025년 9월의 몇 배인지로 그린다
   pairpx(box) {
-    const k = pick.cpx, q = PAIR[k], r = pairOf(k), e = k === 'essd' && ssdOf();
-    if (e) { cols(box, {h: 280, max: 58, all: true, lab: 'all', label: '기업용 SSD 30TB의 분기별 시세', c: [C.g[0]], fl: (x) => n(x, 0), ft: (x) => `${n(x, 0)}달러`, name: '시세', rows: e.p.slice(-6).map((x, i, L) => ({x: i && x.quarter[5] !== '1' ? qn(x) : `${x.quarter.slice(2, 4)}년 ${qn(x)}`, v: [x.px], now: i === L.length - 1, t: Q(x.quarter)}))}); return; }
-    if (!r) return; const a = r.c.filter((x) => x.m >= q.from), z = r.s.filter((x) => x.d.slice(0, 7) >= q.from), f = (x) => n(x, q.d);
-    lines(box, {h: innerWidth >= 1024 ? 430 : 260, zero: true, names: true, label: `${q.t} ${q.u}의 계약가와 현물가`, fy: (x) => n(x, 0), fv: f, ft: (x) => `${f(x)}달러`, marks: k === 'dram' ? [] : a.map((x) => ({x: x.x, v: x.v, c: C.g[0]})), series: [{name: '계약가', c: C.g[0], w: 3.4, end: `계약가 ${last(a).about ? '약 ' : ''}${f(last(a).v)}`, pts: a.map((x) => ({x: x.x, v: x.v, t: `${ym(x.m)} 계약가${x.about ? '(어림값)' : ''}`}))}, {name: '현물가', c: C.g[2], dash: 1, dots: true, pts: z.map((x) => ({x: x.x, v: x.v, t: `${md(x.d)} 현물가`}))}]});
+    const k = pick.cpx, R = trend(k); if (!R) { box.replaceChildren(E('p', 'd', '확인한 값이 없습니다.')); return; }
+    const w = k === 'essd' ? '시세' : '현물가', mx = Math.max(...[...R.e, ...R.c, ...R.s].map((r) => r.v)), st = [1, 2, 3, 4, 5, 10, 20].find((x) => mx / x <= 4) || 50, ticks = Array.from({length: Math.ceil(mx / st) + 1}, (_, i) => i * st), main = R.e.length ? {name: '수출 단가', c: C.g[0], w: 3.4, end: `수출 단가 ${bae(last(R.e).v)}`, pts: R.e} : null;
+    const S1 = [main, R.c.length && {name: '계약가', c: C.g[0], w: main ? .01 : 3.4, ring: !!main, end: `계약가 ${bae(last(R.c).v)}`, pts: R.c}, R.s.length && {name: w, c: C.g[2], dash: 1, dots: true, end: `${w} ${bae(last(R.s).v)}`, pts: R.s}].filter(Boolean);
+    lines(box, {h: innerWidth >= 1024 ? 430 : 270, x0: mi(T0), x1: trendEnd(), tk: 240, ticks, names: true, label: `${PAIR[k].t} 가격이 2025년 9월의 몇 배인지`, fy: (x) => (x ? `${x}배` : '0'), fv: bae, ft: bae, marks: main ? R.c.slice(0, -1).map((r) => ({x: r.x, v: r.v, c: C.g[0]})) : [], series: S1});
+    const key = (cls, t) => E('span', '', E('i', cls), t); box.prepend(E('div', 'leg pxk', main ? key('ln', `${XP[k][1]} 수출 단가`) : key('ln', '계약가'), main && R.c.length ? key('ring', `${k === 'essd' ? '7.68TB ' : ''}계약가`) : '', R.s.length ? key('dash', k === 'essd' ? '30TB 시세' : '현물가') : ''));
   },
   paircap(box) {
     const e = pick.cpx === 'essd' && ssdOf(); if (e) { box.replaceChildren(table([['분기'], ['변동률', 'r']], e.c.slice(-4).map((r) => [Q(r.quarter), P(r.chg)]), {cls: 'vt ct2'})); return; }
