@@ -582,3 +582,8 @@ main>[role=tabpanel]{scroll-margin-top:200px}
 /* 창 안의 간격 */
 .stackv>h3.big3+*{margin-top:0}details.sub+details.sub{margin-top:10px}#supply-house h3.cap{margin-top:28px}
 @media(max-width:389px),(min-width:1024px) and (max-width:1139px){.vt.cp4 td:nth-child(n+2){font-size:14.5px}.vt.cp4 :is(th,td):nth-child(n+2){padding-left:11px}}
+/* 사이클: 신호의 수와 그 뒤의 가격 */
+.sgr .mod.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.bnd td,.rcd td{vertical-align:middle}.bnd td>b,.rcd td>b{font-size:17px}.bnd td small,.rcd td small{display:block}.rcd td:first-child>b{font-size:15.5px;font-weight:640}
+.sg2{display:grid;gap:18px}@media(min-width:1024px){.sg2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}}
+@media(min-width:1024px){.sgr .chip{min-height:60px}.sgs{gap:13px}}
+.lowt .nb{white-space:nowrap}@media(max-width:379px){.lowt .nb{font-size:13.5px;letter-spacing:-.04em}}
