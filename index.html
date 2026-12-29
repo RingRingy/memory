@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="8f21c002">
+<html lang="ko" class="one" data-b="40c278d0">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=75b413a7">
+<link rel="stylesheet" href="style.css?v=b63d21f6">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -134,8 +134,7 @@
   <section class="board"><div class="bh"><h1 data-t="price"></h1><p class="lead" data-t="pricelead"></p></div><div class="bg"><div data-v="pxboard"></div><p class="cap" data-t="pxcap"></p></div></section>
   <div class="bento">
     <section class="s full" id="price-spot"><header><h2 data-t="conspx"></h2><p class="unit" data-t="conscap"></p></header><div class="pxs"><div data-v="conspx"></div><div><p class="note" data-t="consay"></p><div id="price-cap"><h3 data-t="pcaph"></h3><p class="d" data-t="capsay"></p><p class="unit" data-t="capunit"></p><div data-v="paircap"></div></div><details class="src"><summary>값의 기준과 출처</summary><dl class="usrc" data-t="consnote2"></dl></details></div></div></section>
-    <section class="s" id="price-next"><header><h2 data-t="fcnow"></h2><p class="unit" data-t="fccap"></p></header><div data-v="fcnow"></div></section>
-    <section class="s" id="price-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><p class="note" data-t="dirwhy"></p><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
+    <section class="s full" id="price-next"><header><h2 data-t="fcnow"></h2><p class="unit" data-t="fccap"></p></header><div data-v="fcnow"></div></section>
     <section class="ask full" data-v="ask" data-q="spot"></section>
     <div class="more-of" data-of="price"></div>
   </div>
@@ -146,6 +145,8 @@
   <div class="bento">
     <section class="s" id="export-items"><header><h2 data-t="itemh"></h2><p class="unit" data-t="itemcap"></p></header><div data-v="itembars"></div><button type="button" class="to" data-open="export-tab">품목별 단가와 물량 보기</button></section>
     <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit">시스템반도체를 포함하고 SSD를 뺀 반도체 수출, 단위: 억 달러. 빗금은 부분 집계로 추정한 값입니다.</p></header><div data-v="semi"></div></section>
+    <section class="s" id="export-unit"><header><h2 data-t="unith"></h2><p class="unit" data-t="unitcap"></p></header><div data-v="unit"></div><p class="note" data-t="unitsay"></p><details class="src"><summary>의미와 출처</summary><p>용량이 큰 제품이 늘어도 단가가 올라가고, 서버용과 소비자용을 나누지 않은 통계이므로 금액보다 방향을 봅니다. 한 달만 크게 움직였으면 제품 구성이 달라진 영향일 수 있습니다.</p><p data-t="unitnote"></p></details></section>
+    <section class="s" id="export-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div><p class="note" data-t="dirwhy"></p><button type="button" class="to" data-open="price-dirs">삼성전자 공급가와 출처 보기</button></section>
     <section class="s full" id="export-pv"><header><h2 data-t="pvh"></h2><p class="unit">수출 증가율을 가격과 물량으로 나눈 값, 단위: %포인트. 막대 위의 숫자는 전 분기 대비 증가율(%)입니다.</p></header><div data-v="pv"></div><details class="src"><summary>의미와 출처</summary><p>물량의 몫이 커질수록 매출이 늘어도 이익률은 더 높아지기 어렵습니다.</p><p>한국은행의 반도체 수출금액지수와 수출물량지수로 계산했으며, 시스템반도체도 들어 있습니다.</p></details></section>
     <section class="ask full" data-v="ask" data-q="mix"></section>
     <div class="more-of" data-of="export"></div>
@@ -297,7 +298,7 @@
 <section class="dt" id="cycle-map" data-in="cycle" data-h="17년 동안의 가격과 주가">
 <p class="d" data-t="matrix"></p><div class="g2"><figure><figcaption>D램 수출가격</figcaption><div class="mx" data-kind="px" data-v="matrix"></div></figure><figure><figcaption>두 회사 평균 주가</figcaption><div class="mx" data-kind="stock" data-v="matrix"></div></figure></div><div class="key"><span>3개월 동안의 변화율</span><span class="sc"><span>−30%</span><span aria-hidden="true" class="scale"><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i></span><span>+30%</span></span></div>
 </section>
-<section class="dt stackv" id="price-dirs" data-in="price" data-h="수출 가격과 삼성전자 공급가" data-x="1">
+<section class="dt stackv" id="price-dirs" data-in="export" data-h="수출 가격과 삼성전자 공급가" data-x="1">
 <div><h3 class="big3">D램</h3><p class="d" data-t="dirdram"></p><p class="unit">전 분기 대비 변화율(%)</p><div data-v="pxdir" data-k="dram"></div><p class="note" data-t="dirdramnote"></p></div><div><h3 class="big3">낸드</h3><p class="d" data-t="dirnand"></p><p class="unit">전 분기 대비 변화율(%)</p><div data-v="pxdir" data-k="nand"></div><p class="note" data-t="dirnandnote"></p></div>
 </section>
 <section class="dt" id="price-fc" data-in="price" data-h="용도별 분기 계약가 전망">
@@ -310,7 +311,7 @@
 <div data-v="px28l"></div><p class="d" data-t="omdia"></p><div class="g2"><div><h3 class="cap">평균 가격(1Gb당 달러)</h3><div data-k="asp" data-v="omdia"></div></div><div><h3 class="cap">시장 매출(억 달러)</h3><div data-k="rev" data-v="omdia"></div></div></div><p class="note" data-t="omdianote"></p>
 </section>
 <section class="dt" id="price-64" data-in="price" data-h="서버용 64GB 모듈의 가격 기록">
-<p class="d">64GB RDIMM 한 개의 가격이며 단위는 달러입니다. 조사한 곳과 기준이 서로 달라 선으로 잇지 않았습니다. 숫자를 누르면 기사로 이동합니다.</p><div data-v="g64"></div>
+<p class="d">64GB RDIMM 한 개의 가격이며 단위는 달러입니다. 조사한 곳과 기준이 서로 달라 선으로 잇지 않았습니다. 숫자를 누르면 출처로 이동합니다.</p><div data-v="g64"></div>
 </section>
 <section class="dt stackv" id="price-ladder" data-in="price" data-h="품목별 가격 변화">
 <p class="d">대체로 유통 시장의 현물가가 먼저 바뀌고, 대형 고객과의 계약가와 수출 단가가 뒤따른 다음 실적에 반영됩니다. 아래에도 이 순서로 적었습니다.</p><div class=""><h3 class="big3">품목별</h3>
@@ -321,8 +322,8 @@
 <p class="d" data-t="nanya"></p><p class="unit">단위: 억 대만달러</p><div data-v="nanya"></div>
 </section>
 <section class="dt prose" id="price-read" data-in="price" data-h="가격을 볼 때 주의할 점">
-<div><h3>계약가와 수출 단가를 먼저 봅니다</h3><p>계약가는 산업통상부가 매달 1일에, 수출 단가는 관세청이 매달 15일 무렵에 발표하므로 제때 확인할 수 있습니다. 현물가는 언론에 보도된 값만 넣어서 며칠 늦고, 보도가 끊길 때도 있습니다. 그래서 보조 자료로 씁니다.</p></div>
-<div><h3>같은 제품끼리 비교합니다</h3><p>서버용 D램은 DDR5 모듈 32GB, 소비자용 D램은 DDR5 칩 16Gb, 소비자용 낸드는 512Gb 칩의 계약가와 현물가를 비교합니다. 조사기관의 월별 계약가 표는 옮겨 실을 수 없으므로 언론에 보도된 달만 동그라미로 적고, 그 사이의 흐름은 관세청의 수출 단가(굵은 선)로 봅니다. 서버용 낸드인 기업용 SSD는 두 값을 달러로 적은 보도를 찾지 못해, 30TB 제품의 분기별 시세를 전 분기와 비교합니다. 업황 신호의 낸드 가격은 계약가가 아니라 한국은행 수출물가지수로 판단합니다.</p></div>
+<div><h3>계약가와 수출 단가를 먼저 봅니다</h3><p>계약가는 산업통상부가 매달 1일에, 수출 단가는 관세청이 매달 15일 무렵에 발표하므로 제때 확인할 수 있습니다. 수출 단가의 흐름은 수출 화면에 있습니다. 현물가는 언론 등에 공개된 값만 넣어서 며칠 늦고, 보도가 끊길 때도 있습니다. 그래서 보조 자료로 씁니다.</p></div>
+<div><h3>같은 제품끼리 비교합니다</h3><p>서버용 D램은 DDR5 모듈 32GB, 서버용 낸드는 기업용 SSD 7.68TB, 소비자용 D램은 DDR5 칩 16Gb, 소비자용 낸드는 512Gb 칩의 계약가와 현물가를 달러로 비교합니다. 기업용 SSD의 계약가는 달러로 공개되지 않아, 공개된 평균 가격과 분기 변동률로 계산한 어림값입니다. 업황 신호의 낸드 가격은 계약가가 아니라 한국은행 수출물가지수로 판단합니다.</p></div>
 <div><h3>서버용 가격이 실적에 더 중요합니다</h3><p data-t="serversay"></p></div>
 <div><h3>현물가가 내려도 실적이 바로 줄지는 않습니다</h3><p data-t="readspot"></p></div>
 <div><h3>장기계약의 상한 가격은 하락을 막아 주지 않습니다</h3><p data-t="readlta"></p></div>
@@ -415,7 +416,7 @@
 </section>
 <section class="dt prose" id="method-limit" data-in="method" data-h="자료와 계산의 한계">
 <p>공개된 자료만 썼습니다. 숫자는 회사, 정부, 조사기관이 직접 낸 자료에서 먼저 찾고, 없으면 국내외 주요 언론의 보도를 씁니다. 거기에도 없는 숫자만 그 밖의 매체에서 확인하며, 표의 링크를 누르면 어느 매체인지 볼 수 있습니다.</p>
-<p>계약가는 산업통상부의 수출입 동향과 트렌드포스, 차이나플래시마켓(CFM)의 집계를 보도한 기사로 확인합니다. 현물가, 에프앤가이드 컨센서스, 증권사 전망도 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈의 계약가는 언론에 보도된 달의 값만 적었습니다. 기업용 SSD는 계약가의 달러 값을 회원만 볼 수 있어, 카운터포인트리서치가 공개한 변동률과 저장장치 업체 브이듀라가 발표하는 시세를 적었습니다. 관세청 수출 단가와 한국은행 수출물가지수로도 방향을 확인합니다.</p>
+<p>계약가는 산업통상부의 수출입 동향과 트렌드포스, 차이나플래시마켓(CFM)의 집계를 보도한 기사로 확인합니다. 현물가, 에프앤가이드 컨센서스, 증권사 전망도 언론에 보도된 값만 넣었으므로 보도되지 않은 날과 기관은 빠져 있습니다. 서버용 D램 모듈의 계약가는 언론에 보도된 달의 값만 적었습니다. 서버용 모듈의 계약가와 기업용 SSD의 현물가는 언론 보도 외에 유통사와 업계 블로그가 옮긴 값도 썼습니다. 기업용 SSD의 계약가는 달러로 공개되지 않아, 유통사가 밝힌 평균 가격과 카운터포인트리서치가 공개한 변동률로 계산했습니다. 관세청 수출 단가와 한국은행 수출물가지수로도 방향을 확인합니다.</p>
 <p>낸드 신호는 낸드 전체의 수출가격으로 판단하므로, 기업용 SSD의 가격만 내리면 켜지지 않을 수 있습니다. HBM은 달마다 공개되는 가격이 없어 신호에 넣지 못했습니다.</p>
 <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다. 화면의 숫자는 반올림한 값이어서, 더하면 합계와 1 정도 차이가 날 수 있습니다.</p>
 </section>
@@ -464,7 +465,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=7c4b1f9b"></script>
-<script src="app.js?v=217a3832"></script>
-<script src="views.js?v=4fbea5fe"></script>
+<script src="app.js?v=40f657f9"></script>
+<script src="views.js?v=67d27223"></script>
 </body>
 </html>
