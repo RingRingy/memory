@@ -394,7 +394,7 @@ tbody tr[hidden]{display:table-row!important}.rl>li[hidden]{display:list-item!im
 .vt.fct td{white-space:nowrap}
 @media(min-width:760px){.said{grid-template-columns:1fr 1fr;gap:0 34px}}
 /* 사이클: 두 길, 과거의 횟수, 저점 때의 업황 */
-[data-v=ways]{display:grid;gap:18px}.way1{padding:16px 17px 17px;border-radius:15px;background:var(--wash)}.way1 h3{font-size:16.5px;line-height:1.5;font-weight:700}.way1 p{margin-top:7px;font-size:15px;line-height:1.66;text-wrap:pretty}.way1 .ck{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair)}.way1 .ck b{display:block;font-size:13.5px;color:var(--head)}#cycle-ways .hc{color:var(--ink)}
+[data-v=ways]{display:grid;gap:18px}.way1{padding:16px 17px 17px;border-radius:15px;background:var(--wash)}.way1 h3{font-size:16.5px;line-height:1.5;font-weight:700}.way1 p{margin-top:7px;font-size:15px;line-height:1.66;text-wrap:pretty}.way1 .ck{margin-top:12px;padding-top:11px;border-top:1px solid var(--hair)}.way1 .ck b{display:block;font-size:13.5px;color:var(--head)}.way1 .ck p{margin-top:0}.way1 .ck p+p{margin-top:9px}.way1 .lnk{padding:0}.cutt tr.cur td:nth-child(2){font-weight:inherit}[data-v=cuts]+.d{margin-top:20px}#cycle-ways .hc{color:var(--ink)}
 .pst .pl{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;font-size:15.5px;font-weight:690;line-height:1.6;white-space:nowrap}.pst .pl i{font-style:normal;font-size:12.5px;font-weight:400;color:var(--sub);letter-spacing:-.03em}
 .lowt td{font-size:15px}.lowt td:nth-child(n+2){font-weight:660;white-space:nowrap}.lowt th small{font-size:12px;line-height:1.35}.lowt td small{font-size:12.5px;font-weight:400;white-space:normal}.ldt td{vertical-align:baseline}
 @media(min-width:760px){[data-v=ways]{grid-template-columns:1fr 1fr;gap:20px}}

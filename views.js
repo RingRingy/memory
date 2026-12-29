@@ -1,4 +1,4 @@
-(function(){var b='66b8fd42',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='dec55494',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -737,6 +737,11 @@ const plus = (v) => (v > .05 ? 1 : v < -.05 ? -1 : 0), nextY = () => +window.PAG
 const kstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); // 보는 날의 한국 날짜
 const lastDone = () => D('earnings').filter((r) => r.kind === '실적').map((r) => r.quarter).sort().pop(), pay0 = (k) => one('payplan', (r) => r.key === `${k}-now`);
 const cheon = (v) => Math.round(v / 1e3) * 1e3, range2 = (a, z, u) => (n(a, 0) === n(z, 0) ? `${n(a, 0)}${u}` : `${n(Math.min(a, z), 0)}~${n(Math.max(a, z), 0)}${u}`);
+// 클라우드 네 회사가 받아 둔 주문(수주잔고), 10억 달러: 아마존, 구글, 마이크로소프트, 오라클. 회사 발표를 전한 기사에서 확인했다(근거는 NOTE.txt 12월 29일). 오라클은 5, 8, 11, 2월에 끝나는 분기를 2, 3, 4, 1분기로 적는다. 새 분기 값은 실적이 모두 나온 뒤에 한 줄 더한다
+const RPO = [['2025Q2', 195, 106, 368, 138], ['2025Q3', 200, 155, 392, 455], ['2025Q4', 244, 240, 625, 523], ['2026Q1', 364, 462, 627, 553], ['2026Q2', 496, 514, 678, 638], ['2026Q3', 578, 561, 677, 664]], RPOC = ['아마존', '알파벳', '마이크로소프트', '오라클'];
+const rpoRows = () => RPO.map(([q, ...x], i) => { const v = sum(x), p = i ? sum(RPO[i - 1].slice(1)) : null; return {q, x, v, p, add: p === null ? null : v - p}; });
+// 늘어나는 금액이 몇 분기째 줄었는지
+const rpoSlow = () => { const a = rpoRows().map((r) => r.add).filter(num); let k = 0; for (let i = a.length - 1; i > 0 && a[i] < a[i - 1]; i--) k += 1; return k; };
 Object.assign(T, {
   news: () => { const k = starred(), g = k.filter((r) => r.stance === '긍정').length, m = k.filter((r) => r.stance === '부정').length; return !k.length ? '최근 일주일에는 새로 실린 소식이 없습니다' : `최근 일주일의 소식은 ${g >= m ? `유리한 것 ${g}건, 불리한 것 ${m}건` : `불리한 것 ${m}건, 유리한 것 ${g}건`}입니다`; },
   earn: () => { const y = +one('head').year, a = op2(y - 1), z = op2(y), g = ((z[0] + z[1]) / (a[0] + a[1]) - 1) * 100, far = COS.some(([co]) => { const k = opSpan(co, String(y + 1)); return k && k.n > 2 && k.hi > k.lo * 2; }); return `${y}년 이익은 ${y - 1}년보다 ${n(Math.abs(g), 0)}% ${g < 0 ? '줄어들' : '늘어날'} 전망${far ? `이지만, ${y + 1}년 전망은 크게 갈립니다` : '입니다'}`; },
@@ -760,6 +765,13 @@ Object.assign(T, {
   capexh: () => { const c = last(D('capex_sum')), k = 1 + c.yoy / 100; return Math.abs(k - Math.round(k)) < .06 && k > 1.5 ? `빅테크 ${c.count}곳의 투자는 1년 전의 ${['', '', '두', '세', '네', '다섯'][Math.round(k)] || n(k, 0)}\u00a0배로 늘었습니다` : `빅테크 ${c.count}곳의 투자는 1년 전보다 ${grewOf(c.yoy)}`; },
   ocfh: () => { const f = one('fund_now'); return f.ratio > 100 ? '빅테크는 번 현금보다 더 많은 돈을 투자하고 있습니다' : `빅테크는 번 현금의 ${n(f.ratio, 0)}%를 투자하고 있습니다`; },
   ocfcap: () => { const f = one('fund_now'), u = (k) => (one('capexocf', (r) => r.id === k) || {}).url; return [`${f.period} 영업으로 번 현금과 비교한 설비투자(%). ${f.n}곳을 합하면 1년 전에는 ${n(f.prev, 0)}%였습니다. 출처: `, link('뉴스핌', u('total')), ', ', link('스페이스X 발표문', u('spcx')), '.']; },
+  // 번 돈보다 많이 투자하는 쪽이 메모리 회사가 아니라 고객이라는 점을 함께 적는다
+  ocfmem: () => { const v = COS.map(([co, nm]) => { const r = one('returns', (x) => x.id === co), c = r && last(r.cx || []); return c ? {nm, r, t: c[0], v: c[1]} : null; }), f = one('fund_now'); if (!f || !v.every(Boolean) || v[0].t !== v[1].t || f.ratio <= 100 || v.some((x) => x.v >= 60)) return ''; return [`메모리 회사는 반대입니다. ${v[0].t}에 번 현금 가운데 설비투자에 쓴 비율은 ${v.map((x) => `${x.nm} ${n(x.v)}%`).join(', ')}입니다. 그래서 이번에는 메모리 회사의 형편보다 고객인 빅테크가 투자를 이어 갈 수 있는지가 더 중요합니다. 출처: `, link(v[0].r.cx_by, v[0].r.cx_url), '.']; },
+  rpoh: () => { const v = rpoRows(), z = last(v), k = rpoSlow(), g = z.v / v[v.length - 5].v; return `클라우드 4곳이 받아 둔 주문은 1년 전의 ${times(g).replace('약 ', '')}이지만, ${k > 1 ? `늘어나는 폭은 ${['', '', '두', '세', '네', '다섯'][k] || k} 분기째 줄었습니다` : k ? '늘어나는 폭은 줄었습니다' : '아직 매출이 되지 않은 금액입니다'}`; },
+  rpocap: () => { const z = last(rpoRows()); return `계약은 맺었지만 아직 매출로 잡히지 않은 금액(수주잔고)입니다. 이 주문이 서버와 메모리를 더 사들이는 바탕이 됩니다. ${RPOC.join(', ')}의 합계는 ${Q(z.q)} 말에 ${usdE(z.v * 10)}이고, 막대 위의 숫자는 그 분기에 늘어난 금액(억 달러)입니다.`; },
+  rposay: () => [link('한국은행', 'https://www.g-enews.com/view.php?ud=202610271455325285bb91c46fcd_1'), '은 네 회사가 받아 둔 주문의 약 38%가 오픈AI와 앤트로픽 등 AI 개발사와 맺은 거래라고 추정했습니다(10월 27일 보도). AI 개발사의 매출이 늘어야 주문이 이어지고, 빅테크도 투자를 더 늘릴 수 있습니다. 오라클의 주문은 9~11월에 4% 줄었습니다. 미국 규제로 중국 고객의 계약을 뺐기 때문이며, 회사는 12월 초까지 새 계약으로 모두 채웠다고 밝혔습니다.'],
+  rposrc: () => ['오라클은 8월 말에 끝난 분기를 3분기로 적었습니다. 다음 분기인 11월 말 금액은 6,380억 달러입니다. 알파벳은 구글 클라우드의 계약, 마이크로소프트는 기업 고객과 맺은 계약 전체입니다. 출처: 아마존 ', ...cites([['뉴스핌', 'https://www.newspim.com/news/view/20260821000534'], ['이코노믹리뷰', 'https://www.econovill.com/news/articleView.html?idxno=759152']]), '. 알파벳 ', ...cites([['이데일리', 'https://www.edaily.co.kr/news/newspath.asp?newsid=01879446645518128'], ['더페어', 'https://www.thefairnews.co.kr/news/articleView.html?idxno=99140']]), '. 마이크로소프트 ', ...cites([['발표문', 'https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/metrics'], ['지디넷코리아', 'https://zdnet.co.kr/view/?no=20261029090754']]), '. 오라클 ', ...cites([['뉴스1', 'https://www.news1.kr/world/international-economy/6388132'], ['이데일리', 'https://news.nate.com/view/20261215n04674']]), '.'],
+  dcrule: () => [`텍사스, 오하이오, 조지아에서 새로 뽑힌 주지사들이 데이터센터 신규 건설을 미루는 방안을 추진하고 있습니다. 세 주는 미국 데이터센터 건설의 약 40%를 차지합니다. 텍사스에서는 새 주지사가 1월 19일에 ${kstDay() <= '2027-01-19' ? '취임하며' : '취임했으며'}, 전력망 운영 기관도 12월에 11GW 규모의 AI 사업 18건을 미뤘습니다. 다만 이미 공사 중인 곳은 멈추지 않으므로, 영향은 앞으로 짓기 시작해 2028년 이후에 서버가 들어갈 곳에서 나타날 가능성이 큽니다. 출처: `, ...cites([['머니투데이', 'https://www.mt.co.kr/world/2026/12/29/2026122909564978153'], ['한경비즈니스', 'https://magazine.hankyung.com/business/article/202612098568b'], ['이데일리', 'https://www.edaily.co.kr/News/Read?newsId=02276326645677536&mediaCodeNo=257']]), '.'],
   invh: () => { const r = one('inventory_now'); return r.gap > 0 ? '재고가 출하보다 빠르게 늘고 있습니다' : '출하가 재고보다 빠르게 늘고 있습니다'; },
   invcap: () => `1년 전 대비 증가율의 3개월 평균(%), ${ym(one('inventory_now').month)}까지. 국가데이터처의 전자부품·컴퓨터 업종 지수입니다. 색을 칠한 부분은 재고가 더 빠르게 늘어난 기간입니다.`,
   hbmh: () => { const r = one('hbm_chg'); return r.ratio1 < 97 ? `같은 웨이퍼로 만들면 HBM 매출은 ${r.year}년에도 범용 D램보다 적습니다` : `${r.year}년에는 같은 웨이퍼로 HBM이 범용 D램만큼 벌 전망입니다`; },
@@ -775,6 +787,8 @@ const grewOf = (v) => `${n(Math.abs(v), 0)}% ${v < 0 ? '줄었습니다' : '늘�
 // ---------- 큰 그림(보드) ----------
 const fabIcon = 'M0 19V7.4L5.4 3.6v3.8l5.4-3.8v3.8l5.4-3.8V19z';
 Object.assign(V, {
+  // 직전 분기까지 받아 둔 주문 위에 그 분기에 늘어난 주문을 쌓는다
+  rpo(box) { const v = rpoRows().filter((r) => num(r.add)); cols(box, {h: 290, stack: true, max: 70, c: [C.g[4], C.g[1]], names: ['앞 분기까지 받아 둔 주문', '그 분기에 늘어난 주문'], label: '클라우드 네 회사가 받아 둔 주문', lab: 'all', sum: (r) => s(r.add, 0), fl: (x) => n(x, 0), fy: (x) => (x ? `${n(x / 1e4, x % 1e4 ? 1 : 0)}조` : '0'), rows: v.map((r, i) => ({x: qx(r.q), v: [r.p * 10, r.add * 10], add: r.add * 10, now: i === v.length - 1, t: `${Q(r.q)} 말`, tip: [['합계', usdE(r.v * 10)], ['앞 분기보다', `${s(r.add * 10, 0)}억 달러`], ...r.x.map((x, j) => [RPOC[j], `${n(x * 10, 0)}억 달러`])]}))}); },
   // 하루에 한 칸씩, 유리한 소식은 위로, 불리한 소식은 아래로 쌓는다
   newsdots(box) {
     const v = starred(), t0 = Date.parse(`${asof().slice(0, 10)}T00:00:00Z`), days = Array.from({length: 8}, (_, i) => new Date(t0 - (7 - i) * 864e5).toISOString().slice(0, 10)), of = (d, k) => v.filter((r) => r.date === d && r.stance === k), up = days.map((d) => of(d, '긍정')), dn = days.map((d) => of(d, '부정')), sumOf = (a) => a.reduce((t, x) => t + x.length, 0);
@@ -1616,6 +1630,12 @@ Object.assign(T, {
   // ----- 과거 저점 때의 업황 -----
   lowh: () => { const {lows, now} = lowRows(), dn = lows.filter((r) => num(r.dram) && r.dram < 0).length, p = lows.map((r) => r.pbr).filter(num); const k = lows.map((r) => r.hi).filter(num); return `주가 저점 ${TIMES2[lows.length]} 번 ${dn === lows.length ? '모두' : `가운데 ${TIMES2[dn]} 번은`} D램 가격이 내리고 있었고, 고점 신호는 ${PASTK.length}개 가운데 ${range2(Math.min(...k), Math.max(...k), '개')} 켜져 있었습니다. ${A}의 PBR은 ${n(Math.min(...p), 2)}~${n(Math.max(...p), 2)}배였습니다. 지금은 D램 가격이 ${now.dram >= 0 ? '오르고 있고' : '내리고 있고'}, PBR은 ${n(now.pbr, 2)}배입니다.`; },
   lownote: () => { const {like, unlike} = lowRows(); return `이 표로 저점을 알아맞힐 수는 없습니다. ${ym(like.m)}에는 월말 주가가 가장 낮았던 다섯 달과 비슷한 모습이었지만 그 뒤 주가가 평균 ${n(-like.deep, 0)}% 더 내렸고, ${unlike.map((r) => ym(r.m)).join('과 ')}에는 비슷하지 않았는데도 주가가 올랐습니다. 마지막 줄은 그런 달이 얼마나 흔했는지를 보여 줍니다. 통계는 그달 말에 이미 발표되어 있던 전월 값이고, 주당순자산은 그때까지 끝난 가장 최근 분기의 값입니다. 2025년까지의 분기 값은 연말 값을 이어서 구한 어림값입니다.`; },
+  // ----- 저점 무렵의 투자·생산 축소 발표 -----
+  cuth: () => (cutsAll() ? `저점 ${TIMES2[lowMonths().length]} 번 모두 앞뒤 석 달 안에 투자나 생산을 줄인다는 발표가 있었습니다` : '저점 무렵에 나온 투자·생산 축소 발표'),
+  cutunit: () => { const v = opAfter(); return `메모리 회사가 투자나 생산을 줄이면 공급이 덜 늘어납니다. 주가는 이런 발표가 나올 무렵에 저점을 지났습니다.${v ? ` ${B}의 분기 영업이익은 ${v[0].m.slice(0, 4)}년 이후 ${TIMES2[v.length]} 번 모두 주가가 저점을 지난 다음 분기에도 더 줄었습니다. 이익이 좋아진 것을 확인하고 나면 주가는 이미 저점을 지난 뒤였습니다.` : ''}`; },
+  // 이번에는 다를 수 있는 점. 이익률이 높을 때만 적는다
+  cutdiff: () => { const m = D('peers').filter((r) => num(r.opm)).map((r) => r.opm); return Math.min(...m) > 50 ? [`이번에는 이런 발표가 늦게 나오거나 효과가 작을 수 있습니다. 메모리 회사의 영업이익률이 ${n(Math.min(...m), 0)}~${n(Math.max(...m), 0)}%여서, 가격이 내려도 투자를 서둘러 줄이지 않을 수 있습니다. 중국 CXMT는 2026년 1~9월에 영업으로 번 현금이 2,548억 위안(약 50조 원)이어서, 다른 회사가 줄여도 증설을 이어 갈 수 있습니다. 출처: `, link('허프포스트코리아', 'https://www.huffingtonpost.kr/article/262819'), '.'] : ''; },
+  cutnote: () => { const mo = new Map(D('monthly').map((r) => [r.month, r])), f = (a, z) => ((mo.get(z).sec / mo.get(a).sec + mo.get(z).hyn / mo.get(a).hyn) / 2 - 1) * 100; return [`발표가 곧 저점이라는 뜻은 아닙니다. 2022년에는 10월의 발표 뒤에도 연말까지 두 회사 주가가 평균 ${n(-f('2022-10', '2022-12'), 0)}% 더 내렸고, 저점을 지난 뒤인 2019년 7월(`, link(B, 'https://www.hankyung.com/economy/article/2019072509911'), ')과 2023년 4월(', link(A, 'http://www.newspim.com/news/view/20230407000138'), ')에도 감산 발표가 나왔습니다. 날짜는 발표한 날이며, 주가 저점은 두 회사의 월말 종가를 평균해 찾았습니다.']; },
   // ----- 먼저 움직인 지표 -----
   lead1: () => { const v = lagRows(), d = v.find((r) => r.t === 'D램 수출가격'), x = v.find((r) => r.t === '반도체 수출액'); return `주가는 D램 수출가격보다 ${range2(d.lo, d.hi, '개월')}, 반도체 수출액보다 ${range2(x.lo, x.hi, '개월')} 먼저 움직였습니다. 그래서 주가가 내렸을 때 수출과 가격이 아직 좋은 것은 드문 일이 아닙니다. 다만 주가가 먼저 움직였다고 해서 늘 맞았던 것은 아닙니다.`; },
   past: () => { const a = one('peak_now', (r) => r.co === 'sec'), c = one('peak_now', (r) => r.co === 'hyn'), f = (co) => { const v = backMonths(co).sort((x, z) => x - z); return v.length ? `${nameOf2(co)} ${range2(v[0], last(v), '개월')}(${v.length}번)` : ''; }; return `월말 종가로 비교한 지금 하락률은 ${A} ${n(-a.now, 0)}%, ${B} ${n(-c.now, 0)}%로, 2010년 이후 가장 컸던 ${n(-a.past, 0)}%와 ${n(-c.past, 0)}%${a.now < a.past && c.now < c.past ? '보다 큽니다' : a.now > a.past && c.now > c.past ? '보다 작습니다' : '에 가깝습니다'}. 월말 종가의 고점보다 25% 넘게 내린 뒤 그 고점을 되찾기까지는 고점부터 ${f('sec')}, ${f('hyn')}이 걸렸습니다. 이미 되찾은 경우만 센 값이고, 이번에는 훨씬 많이 오른 뒤의 하락이어서 같은 기간을 기대하기는 어렵습니다. 2017~2018년과 2021년에는 주가가 고점을 지난 뒤에도 이익이 1~3개 분기 더 늘었습니다.`; },
@@ -1630,6 +1650,19 @@ const wayPic = (box, k) => {
   line(0, [[0, 0], [24, 52], [now, 62]], 'var(--c3)'); line(0, k ? [[now, 62], [56, 66], [100, 104]] : [[now, 62], [53, 66], [86, 6], [100, 0]], 'var(--c3)', 1); line(1, [[0, 14], [20, 96], [now, 44]], 'var(--two)'); line(1, k ? [[now, 44], [53, 36], [100, 80]] : [[now, 44], [70, 4], [100, 80]], 'var(--two)', 1);
   if (!k) mark(0, 53, 66, '가격 고점', 'var(--c3)', 1, -10, 'start'); mark(1, k ? 53 : 70, k ? 36 : 4, '주가 저점', 'var(--two)', 0, 18, 'middle');
 };
+// 주가 저점 앞뒤 석 달 안에 메모리 회사가 투자나 생산을 줄인다고 밝힌 일. 회사 발표와 그때의 기사에서 확인했다(근거는 NOTE.txt 2026년 12월 29일). m은 월말 주가의 저점이 있던 달이다
+const CUTS = [
+  {m: '2011-08', d: '9월 8~9일', t: '대만 난야가 D램 생산을 10%, 파워칩이 50% 줄이기로 했습니다.', s: [['한국경제', 'http://www.hankyung.com/news/app/newsview.php?aid=2011090808661'], ['머니투데이', 'http://www.moneytoday.co.kr/view/mtview.php?type=1&no=2011090908342285933']]},
+  {m: '2016-01', d: '1월 26일', t: 'SK하이닉스가 3D 낸드를 뺀 투자를 2015년보다 줄인다고 밝혔습니다.', s: [['지디넷코리아', 'https://zdnet.co.kr/view/?no=20160126112050']]},
+  {m: '2018-12', d: '12월 18일, 1월 24일', t: '마이크론이 투자 계획을 12억 5천만 달러 줄였고, SK하이닉스는 장비 투자를 40% 줄인다고 밝혔습니다.', s: [['더레지스터', 'https://www.theregister.com/2018/12/19/micron_q119_results/'], ['아시아경제', 'http://view.asiae.co.kr/news/view.htm?idxno=2019012409423835513']]},
+  {m: '2022-12', d: '9월 29일, 10월 26일', t: '마이크론이 투자를 30%, SK하이닉스가 50% 이상 줄인다고 밝혔습니다.', s: [['시사저널e', 'http://www.sisajournal-e.com/news/articleView.html?idxno=291626'], ['SK하이닉스', 'https://news.skhynix.com/sk-hynix-reports-third-quarter-2022-results/']]},
+  {m: '2024-11', d: '12월 18일', t: '마이크론이 낸드 생산을 10%대 중반 줄인다고 밝혔습니다.', s: [['마이크론', 'https://micron.gcs-web.com/static-files/21b50828-dd30-429f-9502-b1ebc452c6e3']]},
+];
+// 지금의 투자 계획. 다음 실적 발표(1월 28일 무렵)에서 바뀔 수 있어, 그때까지 고치지 않으면 화면에서 뺀다
+const CUTNOW = {to: '2027-01-27', d: '10월 28~29일, 12월 3일', t: '삼성전자와 SK하이닉스는 2027년 투자를 2026년보다 크게 늘릴 계획입니다. 낸드에서는 SK하이닉스의 솔리다임이 미국 뉴욕 공장 계획(450억 달러)을 철회했습니다.', s: [['조선비즈', 'https://biz.chosun.com/it-science/ict/2026/10/28/CGUWVPVRKFFTXNVWVNVVQ2UBOU/'], ['테크M', 'https://www.techm.kr/news/articleView.html?idxno=156647'], ['디일렉', 'https://www.thelec.kr/news/articleView.html?idxno=66431']]};
+// 주가 저점이 있던 분기보다 그다음 분기의 SK하이닉스 영업이익이 더 적었던 저점의 수. 한 번이라도 아니면 쓰지 않는다
+const opAfter = () => { const q = new Map(D('histq').map((r) => [r.quarter, r.hyn_op])), v = lowMonths().map((m) => { const y = +m.slice(0, 4), k = Math.ceil(+m.slice(5) / 3); return {m, a: q.get(`${y}Q${k}`), z: q.get(k === 4 ? `${y + 1}Q1` : `${y}Q${k + 1}`)}; }).filter((r) => num(r.a) && num(r.z)); return v.length > 1 && v.every((r) => r.z < r.a) ? v : null; };
+const cutsOf = () => CUTS.filter((r) => lowMonths().includes(r.m)), cutsAll = () => cutsOf().length === lowMonths().length;
 // 지난 다섯 번의 주가 저점이 있던 달
 const lowMonths = () => seqRows().old.map((r) => M.shift(r.pm, r.low));
 Object.assign(V, {
@@ -1654,9 +1687,9 @@ Object.assign(V, {
   },
   ways(box) {
     const {old, now} = seqRows(), c = one('phase_now'), up = c.phase.startsWith('상승'), slow = slowRuns(), re = slow.filter((r) => r.up), S1 = sigsOf('저점'), on = S1.filter(lit).length, lo2 = spells((m) => sigPast().lo(m) >= 5), u = COS.map(([co]) => after(lo2, 12, co)), k1 = one('mkt'), fall = -(k1.sec + k1.hyn) / 2, mon6 = Math.max(...re.map((r) => r.n)), deep = Math.max(...re.map((r) => r.deep).filter(num)), slow1 = c.phase === '상승 둔화';
-    const pic = [E('div', 'wp'), E('div', 'wp')], way = (t, p, q, e) => E('div', 'way1', E('h3', '', t), e, E('p', '', p), E('p', 'ck', b('확인할 것'), q));
+    const pic = [E('div', 'wp'), E('div', 'wp')], way = (t, p, q, e) => E('div', 'way1', E('h3', '', t), e, E('p', '', p), E('div', 'ck', b('확인할 것'), ...[q].flat().map((x) => E('p', '', x))));
     box.replaceChildren(
-      way('첫째, D램 가격이 내린 뒤에 저점이 오는 길', `월말 종가로 찾은 지난 ${TIMES2[old.length]} 번의 주가 저점은 ${old.every((r) => r.low > 0) ? '모두' : '대부분'} 이 길이었습니다. D램 수출가격이 고점을 지난 뒤 ${groupSay(old.map((r) => r.low), '개월')} 뒤에 주가가 가장 낮았습니다.${!up ? ' 지금 이 길에 들어서 있습니다.' : now.up ? ' 이번에는 D램 가격이 아직 내리지 않았습니다.' : ` 이번 D램 수출가격은 ${ym(now.pm)}에 가장 높았고 그 뒤로 내리기 시작했습니다.`}`, `업황 저점 신호가 켜지는지 봅니다. ${lowOpen() ? `지금은 ${S1.length}개 가운데 ${on}개입니다.` : '저점 신호는 D램 수출가격이 최근 1년의 최고보다 10% 넘게 내린 뒤부터 켜집니다.'} 과거에 저점 신호가 5개 이상 켜지기 시작한 ${u[0].n}번 가운데 1년 뒤 주가가 더 높았던 것은 ${u[0].up === u[1].up ? `두 회사 모두 ${u[0].up}번` : `${A} ${u[0].up}번, ${B} ${u[1].up}번`}입니다.`, pic[0]),
+      way('첫째, D램 가격이 내린 뒤에 저점이 오는 길', `월말 종가로 찾은 지난 ${TIMES2[old.length]} 번의 주가 저점은 ${old.every((r) => r.low > 0) ? '모두' : '대부분'} 이 길이었습니다. D램 수출가격이 고점을 지난 뒤 ${groupSay(old.map((r) => r.low), '개월')} 뒤에 주가가 가장 낮았습니다.${!up ? ' 지금 이 길에 들어서 있습니다.' : now.up ? ' 이번에는 D램 가격이 아직 내리지 않았습니다.' : ` 이번 D램 수출가격은 ${ym(now.pm)}에 가장 높았고 그 뒤로 내리기 시작했습니다.`}`, [cutsAll() ? [`메모리 회사가 투자나 생산을 줄인다고 밝히는지 봅니다. 지난 ${TIMES2[old.length]} 번의 저점에는 모두 앞뒤 석 달 안에 이런 발표가 있었습니다. `, E('button', {type: 'button', class: 'lnk', 'data-open': 'cycle-low', 'data-at': 'low-cuts'}, '그때의 발표 보기')] : '', `업황 저점 신호가 켜지는지${cutsAll() ? '도' : ''} 봅니다. ${lowOpen() ? `지금은 ${S1.length}개 가운데 ${on}개입니다.` : '저점 신호는 D램 수출가격이 최근 1년의 최고보다 10% 넘게 내린 뒤부터 켜집니다.'} 과거에 저점 신호가 5개 이상 켜지기 시작한 ${u[0].n}번 가운데 1년 뒤 주가가 더 높았던 것은 ${u[0].up === u[1].up ? `두 회사 모두 ${u[0].up}번` : `${A} ${u[0].up}번, ${B} ${u[1].up}번`}입니다.`].filter(Boolean), pic[0]),
       way('둘째, 가격이 내리지 않고 다시 빨리 오르는 길', `상승 둔화가 끝난 ${slow.length}번 가운데 ${re.length}번은 가격이 다시 빨리 올랐습니다. 모두 ${mon6}개월 안의 일이었고, 그동안 두 회사 주가는 평균 ${n(deep, 0)}%까지만 내렸습니다.${slow1 ? ` 지금은 둔화가 ${c.run}개월째이고 주가는 ${n(fall, 0)}% 내려, 그때보다 ${c.run > mon6 ? '길고 ' : ''}깊습니다.` : c.phase === '상승 가속' ? ' 지금은 가격이 다시 빨라져 이 길에 들어서 있습니다.' : ' 지금은 가격이 이미 내리고 있어 이 길에 해당하지 않습니다.'}`, `D램 수출가격의 3개월 상승률이 지금의 ${s(c.chg3)}%보다 커지는지 봅니다. 고점 신호가 꺼지기 시작하는지도 함께 확인합니다.`, pic[1]),
     );
     if (slow1) pic.forEach(wayPic); else pic.forEach((e) => e.remove());
@@ -1665,6 +1698,10 @@ Object.assign(V, {
   lows(box) {
     const {lows, now, like, unlike, base} = lowRows(), p0 = (v) => (num(v) ? `${s(v, 0)}%` : '–'), x2 = (v) => (num(v) ? `${n(v, 2)}배` : '–'), ym2 = (m) => E('span', 'nb', `${m.slice(0, 4)}년 ${+m.slice(5)}월`), c1 = (v) => (num(v) ? `${v}개` : '–'), row = (r, sub) => [sub ? [ym2(r.m), sm(sub)] : ym2(r.m), c1(r.hi), p0(r.dram), p0(r.eq), x2(r.pbr)];
     box.replaceChildren(table([['때'], [['고점 신호', sm(`${PASTK.length}개 중`)], 'r'], [['D램 가격', sm('3개월 전보다')], 'r'], [['장비 수입', sm('1년 전보다')], 'r'], [[`${A} PBR`], 'r']], [{c: 'grp', k: ['주가가 가장 낮았던 달']}, ...lows.map((r) => row(r)), {c: 'cur', k: [[b('지금'), sm(`통계는 ${+now.dm.slice(5)}월`)], c1(now.hi), p0(now.dram), p0(now.eq), x2(now.pbr)]}, {c: 'grp', k: ['비슷했지만 저점이 아니던 때']}, row(like, `${n(-like.deep, 0)}% 더 내림`), {c: 'grp', k: ['비슷하지 않았는데 주가가 오른 때']}, ...unlike.map((r) => row(r, num(r.six) ? `석 달 뒤 ${s(r.six, 0)}%` : '')), {c: 'sum', k: [['모든 달의 비율', sm('2011년 이후')], [`${n(base.hi, 0)}%`, sm('5개 이상')], [`${n(base.dram, 0)}%`, sm('내린 달')], [`${n(base.eq, 0)}%`, sm('30% 이하')], [`${n(base.pbr, 0)}%`, sm('1.2배 이하')]]}], {cls: 'lowt', w: [30, 14, 18, 19, 19]}));
+  },
+  cuts(box) {
+    const row = (h, r, c) => ({c: c || '', k: [h, [r.t, sm([`${r.d}. 출처: `, ...cites(r.s)])]]}), v = cutsOf().map((r) => row(E('span', 'nb', `${r.m.slice(0, 4)}년 ${+r.m.slice(5)}월`), r));
+    box.replaceChildren(table([['주가 저점'], ['앞뒤 석 달 안에 나온 발표']], [...v, ...(kstDay() <= CUTNOW.to ? [row(b('지금'), CUTNOW, 'cur')] : [])], {cls: 'cutt', w: [29, 71]}));
   },
   lead(box) {
     box.replaceChildren(table([['지표'], ['주가보다 늦은 기간', 'r'], ['상관계수', 'r'], ['지금(1년 전보다)', 'r']], lagRows().map((r) => [b(r.t), r.c1 < .5 ? '뚜렷하지 않음' : r.lo > 0 ? range2(r.lo, r.hi, '개월') : r.hi <= 0 ? '늦지 않음' : `${r.hi}개월 이내`, n(r.c0, 1) === n(r.c1, 1) ? n(r.c1, 1) : `${n(r.c0, 1)}~${n(r.c1, 1)}`, [`${s(r.now, 0)}%`, sm(`${+r.m.slice(5)}월`)]]), {cls: 'vt ldt', w: [33, 27, 19, 21]}));
@@ -1689,6 +1726,8 @@ const px28 = (y) => {
   const L = D('houses').filter((r) => inTime(r) && /D램 가격/.test(r.view || '')).flatMap((r) => { const f = (w) => new RegExp(`${y}년[^.]*?(?:(\\d+)%|(절반))[^.]*?${w}`).exec(r.view), d = f('(?:하락|내)'), u = f('(?:상승|오)'), v = (m) => (m[1] ? +m[1] : 50); return d ? [{house: r.house, v: -v(d)}] : u ? [{house: r.house, v: v(u)}] : []; });
   return {n: L.length, dn: L.filter((x) => x.v < 0).map((x) => -x.v).sort((a, z) => a - z), list: L};
 };
+// 가격만 절반이 될 때의 영업이익률과 이익 변화. 이익률이 높을 때만 쓴다
+const half = () => { const p = D('peers').find((r) => r.id === 'hyn'), m = p && +p.opm, q = p && /~(\d+)월$/.exec(p.period || ''); if (!m || m < 60 || !q) return null; const c = 100 - m, z = 50 - c; return {nm: B, q: +q[1] / 3, m, m2: (z / 50) * 100, d: (z / m - 1) * 100}; };
 // 두 시각: 같은 항목을 양쪽에서 하나씩 읽는다. 셋째 값은 그 숫자가 아직 그쪽의 근거가 되는지이다
 const views = () => {
   const y = YR(), a = String(y.a), z = String(y.z), R = [];
@@ -1702,6 +1741,7 @@ const views = () => {
   if (m && m[2] === z && h.n > 2) R.push({t: `${z}년에 팔 물량과 가격`, go: 'price-long', l: [`${m[3]}% 이상 계약`, `${B} 생산능력 가운데(보도)`, true], r: [h.dn.length === h.n ? `${h.n}곳 모두 하락` : `${h.n}곳 중 ${h.dn.length}곳 하락`, `가격을 숫자로 밝힌 곳, ${h.dn[0]}~${last(h.dn)}%`, h.dn.length > h.n / 2]});
   const c = last(D('capex_sum')), f = one('fund_now');
   if (c && f) R.push({t: `빅테크 ${c.count}곳의 AI 투자`, go: 'supply-ocf', l: [c.yoy >= 40 ? times(1 + c.yoy / 100) : `${s(c.yoy, 0)}%`, `${c.quarter[5]}분기, 1년 전과 비교`, c.yoy > 0], r: [`번 돈의 ${n(f.ratio, 0)}%`, `1~9월 투자. 1년 전 ${n(f.prev, 0)}%`.replace('1~9월', String(f.period).replace(/^\d{4}년 /, '')), f.ratio > 100]});
+  const rp = rpoRows(), r0 = last(rp), r1 = rp[rp.length - 2], g1 = r0.v / rp[rp.length - 5].v; R.push({t: `클라우드 ${RPOC.length}곳이 받아 둔 주문`, go: 'supply-rpo', l: [g1 >= 1.4 ? times(g1) : `${s((g1 - 1) * 100, 0)}%`, `${r0.q[5]}분기 말, 1년 전과 비교`, g1 > 1], r: [`증가 폭 ${s((r0.add / r1.add - 1) * 100, 0)}%`, `${r0.q[5]}분기에 늘어난 금액, ${r1.q[5]}분기와 비교`, r0.add < r1.add]});
   return {R, far, a, z};
 };
 // 새로 켜진 고점 신호를 문장으로 잇는다. [이어질 때, 끝날 때]. 1년 변화율을 보는 신호는 이름에 적힌 방향을 그대로 옮긴다
@@ -1769,6 +1809,9 @@ Object.assign(T, {
   twosay: () => { const y = String(YR().a), ok = COS.every(([co]) => { const v = D('brokers').filter((r) => r.co === co && num(r[`y${y}`])).map((r) => r[`y${y}`]), c = one('cons', (r) => r.co === co && r.period === String(+y - 1)); return v.length > 4 && c && Math.min(...v) > c.op; }); return `${ok ? `기사로 확인한 증권사는 모두 ${y}년 이익이 늘어난다고 봅니다. ` : ''}${+y + 1}년부터 메모리 가격이 얼마나 내리는지를 두고 갈립니다.`; },
   fcasth: () => '한 해 전 12월의 이익 전망은 업황이 바뀔 때 크게 빗나갔습니다',
   fcastsay: () => ['2019년과 2023년에는 전망이 실제보다 훨씬 높았고, 2024년의 SK하이닉스는 훨씬 낮았습니다. 2026년 전망은 1년 동안 크게 올라갔습니다. 이익 전망이 아직 높다는 것만으로 안심할 수 없고, 주가가 내렸다는 것만으로 전망이 틀렸다고 볼 수도 없습니다. 모두 여러 증권사의 전망을 평균한 값이며, 에프앤가이드 집계를 보도한 기사에서 확인했습니다. 출처: ', ...WERE.filter((r) => r[4]).flatMap((r, i) => [i ? ', ' : '', link(`${r[4][0]}(${String(r[3]).slice(0, 4)}년 ${md(r[3])})`, r[4][1])]), '. 실제 이익은 ', ...WERE2.flatMap(([t, u], i) => [i ? ', ' : '', link(t, u)]), ' 기사에서 확인했습니다.'],
+  // ----- 두 시각이 함께 맞을 수 있는 까닭: 비용이 그대로일 때 가격이 절반이 되면 이익률과 이익이 어떻게 되는지 -----
+  bothh: () => (half() ? '이익률이 높다는 말과 이익이 크게 줄어든다는 말은 함께 맞을 수 있습니다' : ''),
+  bothsay: () => { const h = half(); return h ? `${h.nm}의 ${h.q}분기 영업이익률은 ${n(h.m)}%입니다. 비용은 그대로인데 가격만 지금의 절반으로 내리면 영업이익률은 ${n(h.m2, 0)}%로 여전히 높지만, 이익은 지금보다 ${n(-h.d, 0)}% 줄어듭니다. 실적이 이어진다는 쪽은 앞의 숫자를, 곧 꺾인다는 쪽은 뒤의 숫자를 말합니다. 같은 계산으로는 가격이 지금보다 ${n(h.m, 0)}% 내려야 적자가 됩니다.` : ''; },
   // ----- 지금 주가에 담긴 이익 -----
   inh: () => { const v = COS.map(([co]) => origin(co)); return v.every((x) => x.late >= 1) ? `지금 주가는 ${YR().n}년부터 해마다 ${n(v[0].late, 0)}조 원과 ${n(v[1].late, 0)}조 원을 번다고 본 값입니다` : '지금 주가에 담긴 이익을 거꾸로 계산했습니다'; },
   inunit: () => { const y = YR(); return `해마다 버는 순이익, 단위: 조 원. ${y.z}년까지는 증권사 전망대로 번다고 보고 그 뒤의 금액을 구했습니다.`; },

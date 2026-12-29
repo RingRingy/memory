@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="66b8fd42">
+<html lang="ko" class="one" data-b="dec55494">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=b63d21f6">
+<link rel="stylesheet" href="style.css?v=435aaff7">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -157,8 +157,9 @@
   <section class="board"><div class="bh"><h1 data-t="supply"></h1><p class="lead" data-t="supplylead"></p></div><div class="bg"><div data-v="scales"></div><p class="cap" data-t="scalecap"></p></div></section>
   <div class="bento">
     <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit">회사들이 발표한 분기 설비투자, 단위: 억 달러</p></header><div data-v="capex"></div><details class="src"><summary>스페이스X 집계 기준과 출처</summary><p data-t="spcxnote"></p></details></section>
-    <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div></section>
-    <section class="s full" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
+    <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div><p class="note" data-t="ocfmem"></p></section>
+    <section class="s" id="supply-rpo"><header><h2 data-t="rpoh"></h2><p class="unit" data-t="rpocap"></p></header><div data-v="rpo"></div><p class="note" data-t="rposay"></p><details class="src"><summary>집계 기준과 출처</summary><p data-t="rposrc"></p></details></section>
+    <section class="s" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
     <section class="ask" data-v="ask" data-q="fund"></section>
     <section class="ask" data-v="ask" data-q="bom"></section>
     <div class="more-of" data-of="supply"></div>
@@ -211,6 +212,7 @@
 <p class="unit" data-t="briefat"></p><div data-v="brief" data-all="1"></div>
 </section>
 <section class="dt stackv" id="today-view" data-in="today" data-h="두 시각 자세히 보기" data-x="1">
+<div><h3 class="big3" data-t="bothh"></h3><p class="d" data-t="bothsay"></p></div>
 <div data-v="said"></div>
 <div id="view-past"><h3 class="big3" data-t="fcasth"></h3><p class="unit">영업이익, 단위: 조 원. 전망은 그해가 시작되기 전 12월에 나온 증권사 전망의 평균입니다.</p><div data-v="fcast"></div><p class="note" data-t="fcastsay"></p></div>
 </section>
@@ -236,7 +238,7 @@
 <div><p class="d" data-t="nowcast"></p><div class="g2 gt gap20"><div data-v="nowcast"></div><div><h3 class="cap">SK하이닉스 매출이 컨센서스와 달랐던 정도</h3><div data-v="back"></div></div></div><p class="note" data-t="backnote"></p></div><div data-v="check"></div>
 </section>
 <section class="dt" id="earn-lta" data-in="earn" data-h="장기공급계약">
-<p class="d">여러 해 동안의 물량과 가격 범위를 미리 정한 계약입니다. 계약 물량이 많고 하한 가격이 높을수록 이익이 덜 흔들립니다. 고객이 재협상을 요구할 수 있어 이익을 완전히 보장하지는 않습니다.</p><div data-v="lta"></div><p class="note">계약의 기간과 물량, 가격 조건은 대부분 언론에 보도된 내용이며, 회사가 모두 발표한 값은 아닙니다.</p>
+<p class="d">여러 해 동안의 물량과 가격 범위를 미리 정한 계약입니다. 계약 물량이 많고 하한 가격이 높을수록 이익이 덜 흔들립니다. 고객이 재협상을 요구할 수 있어 이익을 완전히 보장하지는 않습니다.</p><p class="d">계약이 약해지는 조짐은 해지보다 새로 맺는 계약에서 먼저 나타날 수 있습니다. 새 계약의 하한 가격이 낮아지거나 선수금이 줄어드는지 봅니다.</p><div data-v="lta"></div><p class="note">계약의 기간과 물량, 가격 조건은 대부분 언론에 보도된 내용이며, 회사가 모두 발표한 값은 아닙니다.</p>
 </section>
 <section class="dt" id="stock-agency" data-in="earn" data-h="신용평가사 시나리오와 비교">
 <p class="d" data-t="agencysay"></p><div data-v="agency"></div><p class="note" data-t="agencynote"></p>
@@ -288,6 +290,7 @@
 </section>
 <section class="dt" id="cycle-low" data-in="cycle" data-h="과거 주가 저점 때의 업황">
 <p class="d" data-t="lowh"></p><div data-v="lows"></div><p class="note" data-t="lownote"></p>
+<div id="low-cuts"><h3 class="big3 gap28" data-t="cuth"></h3><p class="d" data-t="cutunit"></p><div data-v="cuts"></div><p class="d" data-t="cutdiff"></p><p class="note" data-t="cutnote"></p></div>
 </section>
 <section class="dt" id="cycle-past" data-in="cycle" data-h="과거 사이클과 비교">
 <p class="d" data-t="past"></p><div aria-label="회사" class="seg" data-co="peak" role="group"></div><div class="stackv"><div><p class="unit">월말 종가의 고점을 100으로 놓은 지수입니다. ↑는 160을 넘어 더 올랐다는 뜻입니다.</p><div data-v="peakchart"></div></div><div data-v="peaktable"></div></div>
@@ -355,6 +358,7 @@
 </section>
 <section class="dt" id="demand-dc" data-in="supply" data-h="미국 데이터센터와 TSMC">
 <p class="d" data-t="dc"></p><div class="g2"><div><h3 class="cap">데이터센터 건설지출(연율, 억 달러)</h3><div data-v="dc"></div></div><div><h3 class="cap">데이터센터 신규 착공(분기, GW)</h3><div data-v="dcst"></div></div><div><h3 class="cap">TSMC 월매출 증가율(전년 대비, %)</h3><div data-v="tsmc"></div></div></div><p class="note" data-t="dcsrc"></p>
+<h3 class="big3 gap28">데이터센터 규제는 2028년 이후의 수요에 영향을 줄 수 있습니다</h3><p class="d" data-t="dcrule"></p>
 </section>
 <section class="dt stackv" id="demand-set" data-in="supply" data-h="완제품 업체의 부담">
 <div><p class="d">완제품 원가에서 메모리가 차지하는 비중입니다. 비중이 커질수록 용량이나 출하를 줄일 가능성이 높아집니다.</p><div data-v="bom"></div></div><div data-v="demand"></div>
@@ -465,7 +469,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=7c4b1f9b"></script>
-<script src="app.js?v=6c95f3f5"></script>
-<script src="views.js?v=fe89903d"></script>
+<script src="app.js?v=2fa76356"></script>
+<script src="views.js?v=1af14ea2"></script>
 </body>
 </html>
