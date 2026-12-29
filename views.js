@@ -1,4 +1,4 @@
-(function(){var b='a0c62842',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='0f544497',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -826,7 +826,7 @@ Object.assign(V, {
     box.append(E('div', 'leg', [[A, 'f1'], [B, 'f2'], ['마이크론', 'f3'], ['그 외', 'f4']].map(([t, c]) => E('span', '', E('i', c), t))));
   },
 
-  // ---------- 서버용 64GB 모듈: 언론이 보도한 값만 적는다 ----------
+  // ---------- 서버용 64GB 모듈: 언론이 보도한 값과 증권사 보고서의 값(2026년 4월까지의 계약가)만 적는다 ----------
   g64(box) {
     const v = (r, k) => { const x = r[k]; return x ? [link(x[0], x[3]), sm(`${x[1]}${x[1] ? ', ' : ''}${x[2]}`)] : E('span', 'no', '–'); };
     const L = g64r(); // 넓은 화면에서는 시점을 옆으로 늘어놓는다
@@ -989,7 +989,7 @@ Object.assign(T, {
   fabcap: () => '그림 하나가 새 웨이퍼 공장 한 곳이고, 정상 생산을 시작하는 해에 놓았습니다. 수율이 안정되기까지 양산 뒤 9개월이 걸린다고 보았습니다. HBM 패키징 공장은 뺐습니다.',
   fabline: () => { const k = pick.fab, main = ['sec', 'hyn', 'mu'], v = D('fab_view').filter((r) => r.quarter && r.done && (k === 'all' || (k === 'etc' ? !main.includes(r.co) : r.co === k))).sort(by('done')), z = v.find((r) => r.done >= asof().slice(0, 7)) || v[0], nm = k === 'all' ? '새 공장' : k === 'etc' ? '그 외 업체의 새 공장' : `${FAB[k]}의 새 공장`; return z ? `${nm} 가운데 ${z.name}${josa(z.name.replace(/\([^)]*\)$/, ''), '이', '가').slice(-1)} 가장 먼저 정상 생산에 들어갑니다` : `${nm}의 일정입니다`; },
   newscap: () => { const k = starred(), c = k.filter((r) => r.stance !== '긍정' && r.stance !== '부정').length, w = voiced(3, 8).length, L = [c && `어느 쪽도 아닌 소식 ${c}건`, w && `리더 발언 ${w}건`].filter(Boolean); return `점 하나가 소식 하나입니다. 유리와 불리는 메모리 업황을 기준으로 이 사이트가 나누었습니다.${L.length ? ` ${L.length > 1 ? `${josa(L[0], '과', '와')} ${L[1]}` : L[0]}은 그림에서 뺐습니다.` : ''}`; },
-  foot: () => '개인이 공개 자료를 모아 만든 참고 자료이며, 금융회사의 조사분석자료가 아닙니다. 특정 종목의 매수나 매도를 권하지 않습니다. 자료: 산업통상부, 관세청, 한국은행, 국가데이터처, 각 사 공시와 실적 발표, 언론 보도.',
+  foot: () => '개인이 공개 자료를 모아 만든 참고 자료이며, 금융회사의 조사분석자료가 아닙니다. 특정 종목의 매수나 매도를 권하지 않습니다. 자료: 산업통상부, 관세청, 한국은행, 국가데이터처, 각 사 공시와 실적 발표, 언론 보도, 증권사 보고서.',
 });
 Object.assign(ANS, {
   'earn-brokers': () => { const [a, c] = COS.map(([co]) => targets(co)); return a.n && c.n ? `목표주가는 ${A} ${wonSpan(a.lo, a.hi)} 원, ${B} ${wonSpan(c.lo, c.hi)} 원입니다` : '최근 100일 안에 기사로 확인한 증권사 전망입니다'; },
