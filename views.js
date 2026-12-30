@@ -1,4 +1,4 @@
-(function(){var b='0b9e46a0',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='1a11905f',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -402,7 +402,7 @@ const ANS = {
   'fab-invest': () => { const c = D('fab_cost').filter((r) => /^D램/.test(r.product)).map((r) => r.cost); return `D램 공장은 월 1만 장을 만드는 데 ${n(Math.min(...c))}조~${n(Math.max(...c))}조 원이 듭니다`; },
   'fab-equip': () => { const r = one('equipment_now'); return `12개월 수입액은 1년 전보다 ${n(Math.abs(r.growth))}% ${r.growth < 0 ? '줄었습니다' : '늘었습니다'}`; },
   'method-how': () => '실적과 신호, 주가에 담긴 이익을 구한 방법입니다',
-  'method-limit': () => '언론에 보도된 자료만 써서 빠진 값이 있습니다',
+  'method-limit': () => '공개된 자료만 써서 빠진 값이 있습니다',
 };
 // ---------- 주가 계산: 지금 주가에서 시작한다. 전망이 있는 해의 이익과 그 뒤 해마다 버는 이익을 따로 정한다 ----------
 // 가정은 모든 화면이 함께 쓴다. 처음 값과 다른 것만 적어 두므로, 자료가 갱신되면 손대지 않은 가정은 새 값을 따라간다
@@ -463,7 +463,7 @@ const more1 = (v) => `${n(Math.abs(v), v % 1 ? 1 : 0)}% ${v < 0 ? '적게' : '�
 // 증권사 목표주가: 평균과 목록의 최저, 최고, 최근 한 달 평균
 const targets = (co) => { const v = D('brokers').filter((r) => r.co === co && r.target), t = v.map((r) => r.target), z1 = Math.max(0, ...D('brokers').map((r) => Date.parse(r.asof))), new1 = v.filter((r) => Date.parse(asof()) - z1 < 36 * 864e5 && z1 - Date.parse(r.asof) < 31 * 864e5).map((r) => r.target), vb = one('valbase', (r) => r.id === co); return {avg: vb.target, at: vb.target_asof, url: vb.target_url, n: t.length, lo: Math.min(...t), hi: Math.max(...t), m: new1.length ? sum(new1) / new1.length : null, mn: new1.length, list: v}; };
 // 목표주가 평균을 확인한 회사만 목표주가를 적는다
-const goalOk = (co) => num(one('valbase', (r) => r.id === co).target), goalAll = () => COS.every(([co]) => goalOk(co)), listSay = (t) => (t.n ? `기사로 확인한 ${t.n}곳은 ${wonSpan(t.lo, t.hi)} 원입니다.` : '');
+const goalOk = (co) => num(one('valbase', (r) => r.id === co).target), goalAll = () => COS.every(([co]) => goalOk(co)), listSay = (t) => (t.n ? `보고서나 기사로 확인한 ${t.n}곳은 ${wonSpan(t.lo, t.hi)} 원입니다.` : '');
 // 결과 옆에 붙이는 이름: 목표주가나 지금 주가에 맞춘 값이면 그렇게 적는다
 const lab1 = (x) => (goalOk(x.co) && same(x.value, x.goal) ? '목표주가에 맞춘 값' : same(x.value, x.now) ? '지금 주가에 맞춘 값' : '계산한 주가');
 const wonSpan = (a, z) => (z >= 1e6 && a >= 1e6 ? `${man1(a)}~${man1(z)}` : `${n(a / 1e4, a % 1e4 ? 1 : 0)}만~${n(z / 1e4, z % 1e4 ? 1 : 0)}만`);
@@ -628,7 +628,7 @@ Object.assign(V, {
     // 누른 단추가 사라지므로 초점을 맞추기 단추로 옮긴다
     const tofit = (f) => () => { f(); const e = $('[data-v=cxfit] button'); if (e) e.focus({preventScroll: true}); };
     const L = changed(), y = YR(), wide = wideNav.matches, only = !wide && L.length && L.every((x) => x.co), cur = L.find((x) => x.co === S.co), btn = (t, c, f) => { const e = E('button', {type: 'button', class: c}, t); e.addEventListener('click', f); return e; }, t = targets(S.co);
-    const first = wide ? '' : !goalOk(S.co) ? listSay(t) : `목표주가 평균은 ${man1(t.avg)} 원(${md(t.at)} 집계)${t.n ? `이고, 기사로 확인한 ${t.n}곳은 ${wonSpan(t.lo, t.hi)} 원입니다.` : '입니다.'}`;
+    const first = wide ? '' : !goalOk(S.co) ? listSay(t) : `목표주가 평균은 ${man1(t.avg)} 원(${md(t.at)} 집계)${t.n ? `이고, 보고서나 기사로 확인한 ${t.n}곳은 ${wonSpan(t.lo, t.hi)} 원입니다.` : '입니다.'}`;
     const say1 = old1 ? '예전 화면에서 만든 주소여서 처음 값으로 열었습니다.' : lent ? (kept2() ? '다른 사람이 보낸 가정입니다. 내가 바꾼 값은 지워지지 않았습니다.' : '다른 사람이 보낸 가정입니다. 막대를 움직여 바꿀 수 있습니다.') : again1 && L.length ? '지난번에 바꾼 값이 남아 있습니다.' : !L.length ? first : only && cur ? `바꾼 값: ${y.n}년 이후 순이익(처음 ${cur.was})` : L.length === 1 || only ? `바꾼 값: ${L[0].t.replace(/, .*/, ` ${y.n}년 이후 순이익`)}${wide ? `(처음 ${L[0].was})` : ''}` : btn(`바꾼 값이 ${L.length}개 있습니다`, 'lnk', () => show('calc-set'));
     box.replaceChildren(E('p', '', say1), lent ? btn(kept2() ? '내 계산으로' : '처음 값으로', 'un', tofit(backMine)) : L.length ? btn('처음 값으로', 'un', tofit(reset2)) : '', btn('결과 보내기', 'snd', (e) => send(e.currentTarget)));
   },
@@ -1038,7 +1038,7 @@ Object.assign(T, {
   foot: () => '개인이 공개 자료를 모아 만든 참고 자료이며, 금융회사의 조사분석자료가 아닙니다. 특정 종목의 매수나 매도를 권하지 않습니다. 자료: 산업통상부, 관세청, 한국은행, 국가데이터처, 각 사 공시와 실적 발표, 언론 보도, 증권사 보고서.',
 });
 Object.assign(ANS, {
-  'earn-brokers': () => { const [a, c] = COS.map(([co]) => targets(co)); return a.n && c.n ? `목표주가는 ${A} ${wonSpan(a.lo, a.hi)} 원, ${B} ${wonSpan(c.lo, c.hi)} 원입니다` : '최근 100일 안에 기사로 확인한 증권사 전망입니다'; },
+  'earn-brokers': () => { const [a, c] = COS.map(([co]) => targets(co)); return a.n && c.n ? `목표주가는 ${A} ${wonSpan(a.lo, a.hi)} 원, ${B} ${wonSpan(c.lo, c.hi)} 원입니다` : '최근 100일 안에 보고서나 기사로 확인한 증권사 전망입니다'; },
   'stock-agency': () => { const v = D('agency_view'), r = v[v.length - 1]; return `${one('agency').source}의 ${r.name} 시나리오에서 ${r.co === 'sec' ? A : B}의 ${r.now}년 영업이익은 ${n(r.op_now)}조 원입니다`; },
   'stock-tab': () => '이익이 전망보다 적을 때의 PBR과, 과거의 PBR을 적용한 주가를 봅니다',
   'payout-now': () => { const [a, c] = COS.map(([co]) => divOf(co)); return `결산배당은 주당 ${A} ${won(a.dps_last)}, ${B} ${won(c.dps_last)}으로 예상됩니다`; },
@@ -1229,7 +1229,7 @@ Object.assign(V, {
 const STEP = {초반: 2, 초중반: 4, 중반: 5, 중후반: 7, 후반: 8}, spoken = (t) => { const g = /감소|하락/.test(t) ? -1 : 1, w = '(초중반|중후반|초반|중반|후반)?', m = new RegExp(`(\\d+)%대 ?${w}`).exec(t), k = new RegExp(`한 자릿수 ?${w}`).exec(t), d = /(\d+(?:\.\d+)?)%/.exec(t); return m ? g * (+m[1] + (STEP[m[2]] || 5)) : k ? g * (STEP[k[1]] || 5) : d ? g * +d[1] : /소폭/.test(t) ? g : null; };
 // 한 분기에만 맞는 설명은 그 분기의 점유율이 화면에 있을 때만 쓴다
 const SAID = [
-  {p: 'dram', q: '2026Q3', ok: (z, y) => z.sec > y.sec && z.hyn < y.hyn, t: 'D램 점유율에는 HBM도 들어 있습니다. 세계 HBM 매출은 두 배 가까이, 서버와 PC용 D램(DDR) 매출은 여섯 배로 늘었습니다. 그래서 HBM 비중이 가장 큰 SK하이닉스의 몫이 줄었습니다. 삼성전자는 범용 D램이 많고 HBM 점유율도 높아져 몫이 늘었습니다.', src: [['블로터, 12월 18일', 'https://www.bloter.net/news/articleView.html?idxno=681816'], ['대한경제, 12월 18일', 'https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612181505360600972']]},
+  {p: 'dram', q: '2026Q3', ok: (z, y) => z.sec > y.sec && z.hyn < y.hyn, t: 'D램 점유율에는 HBM도 들어 있습니다. 2026년에는 범용 D램의 값이 크게 올라, 같은 용량으로 견주면 HBM보다 비싸졌습니다(1Gb에 1.82달러와 1.61달러). 그래서 HBM 비중이 가장 큰 SK하이닉스의 몫이 줄었습니다. 삼성전자는 범용 D램이 많고 HBM 점유율도 높아져 몫이 늘었습니다.', src: [['서울경제, 12월 20일', 'https://www.sedaily.com/article/20128940']]},
   {p: 'hbm', q: '2026Q3', ok: (z, y) => z.sec > y.sec, t: '삼성전자는 3분기 HBM 매출의 약 60%를 6세대 제품인 HBM4에서 냈습니다. HBM4 매출은 한 분기 만에 세 배 이상이 되었습니다.', next: '카운터포인트리서치는 주력 제품이 HBM4로 바뀌고 시장이 커지면서, 삼성전자의 점유율이 계속 높아질 것으로 봅니다.', src: [['디지털데일리, 12월 23일', 'https://www.ddaily.co.kr/page/view/2026122313481658666'], ['한국경제, 12월 13일', 'https://www.hankyung.com/article/2026121368677']]},
   {p: 'nand', q: '2026Q3', t: 'YMTC는 서버용 제품의 비중이 작아 매출 점유율이 낮다고 카운터포인트리서치는 설명합니다.', src: [['전자신문, 12월 4일', 'https://www.etnews.com/20261204000199']]},
 ];
@@ -1924,7 +1924,7 @@ Object.assign(T, {
   // ----- 목표주가와 배당 -----
   pxh: () => { const v = COS.map(([co]) => targets(co)); if (!goalAll()) return '목표주가와 배당'; const t = `목표주가 평균은 ${man1(v[0].avg)} 원과 ${man1(v[1].avg)} 원`; return v.every((x) => x.m && x.m < x.avg * .98) ? `${t}인데, 최근에 나온 값은 더 낮습니다` : v.every((x) => x.m && x.m > x.avg * 1.02) ? `${t}인데, 최근에 나온 값은 더 높습니다` : `증권사 ${t}입니다`; },
   pxunit: () => `목표주가 평균은 ${md(tgAt())} 집계이며 증권사의 의견입니다. 배당은 지금 주식을 사면 다음에 받는 금액이고, 증권사 전망의 평균입니다. 환원 계획은 배당과 자사주 매입·소각을 합한 금액입니다.`,
-  tdnote: () => { const r = lastBuy('sec'), x = divOf('sec').exdate; return `${r ? `${A} 결산배당은 ${md(r.date)}까지 산 주식에 지급되고, ${x ? `${md(x)}은 배당락일입니다.` : '다음 거래일이 배당락일입니다.'} ` : gone('sec') ? `${A} 결산배당을 받을 주식은 이미 정해졌습니다. ` : ''}최저와 최고, 한 달 평균은 기사로 확인한 값으로 구했습니다.`; },
+  tdnote: () => { const r = lastBuy('sec'), x = divOf('sec').exdate; return `${r ? `${A} 결산배당은 ${md(r.date)}까지 산 주식에 지급되고, ${x ? `${md(x)}은 배당락일입니다.` : '다음 거래일이 배당락일입니다.'} ` : gone('sec') ? `${A} 결산배당을 받을 주식은 이미 정해졌습니다. ` : ''}최저와 최고, 한 달 평균은 보고서나 기사로 확인한 값으로 구했습니다.`; },
 });
 Object.assign(V, {
   // 업황의 상태를 한 줄로 적는다. 누르면 사이클 화면으로 간다
