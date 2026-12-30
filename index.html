@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="d9fbf791">
+<html lang="ko" class="one" data-b="cb9a8f8a">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=435aaff7">
+<link rel="stylesheet" href="style.css?v=b2430720">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -56,19 +56,20 @@
   <button type="button" data-g="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2h12.6v13.2a1.8 1.8 0 0 0 1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4zM16.6 9.2H20v9.2a1.7 1.7 0 0 1-3.4 0"/><rect class="f" x="6.9" y="8" width="6.8" height="4.4" rx=".8"/><path d="M7 15.2h6.6M7 17.6h4.4"/></svg>뉴스</button>
 </div>
 <noscript><p class="nojs">이 화면은 자바스크립트를 켜야 보입니다. 브라우저 설정에서 자바스크립트를 허용한 뒤 새로 고침해 주십시오.</p><style>.wait::after{display:none}</style></noscript>
-<nav class="hops" aria-label="이 화면에서 바로 보기"><button type="button" data-spot="today-why">왜 내렸나</button><button type="button" data-spot="today-two">두 시각</button><button type="button" data-spot="today-in">담긴 이익</button><button type="button" data-spot="today-next">확인할 날</button><button type="button" data-spot="today-more">배당·소식</button></nav>
+<nav class="hops" aria-label="이 화면에서 바로 보기"><button type="button" data-spot="today-why">왜 내렸나</button><button type="button" data-spot="today-two">두 시각</button><button type="button" data-spot="today-way">다시 오를까</button><button type="button" data-spot="today-in">담긴 이익</button><button type="button" data-spot="today-next">확인할 날</button></nav>
 <main>
 
 <div id="today" role="tabpanel" aria-labelledby="t-today">
   <section class="board"><div class="tick" data-v="tick"></div><div class="bh"><h1 data-t="today"></h1><p class="lead" data-t="todaylead"></p><div data-v="nowbar"></div></div><div class="bg"><div data-v="gapline"></div><p class="cap" data-t="gapcap"></p></div></section>
   <div class="bento">
-    <section class="s" id="today-why"><header><h2 data-t="whyh"></h2><p class="unit" data-t="whyunit"></p></header><div data-v="whybars" data-flex="1"></div><div data-v="whytop"></div><p class="hc" data-t="whysay"></p><button type="button" class="to" data-open="stock-mkt">왜 내렸는지 더 보기</button></section>
-    <section class="s" id="today-two"><header><h2 data-t="twoh"></h2><p class="unit" data-t="twosay"></p></header><div data-v="two"></div></section>
-    <section class="s" id="today-in"><header><h2 data-t="inh"></h2><p class="unit" data-t="inunit"></p></header><div data-v="inbar"></div><p class="hc" data-t="insay"></p><button type="button" class="to" data-go="calc">이익을 바꾸어 주가 계산하기</button></section>
-    <section class="s" id="today-next"><header><h2 data-t="nexth"></h2><p class="unit" data-t="nextsay"></p></header><div data-v="watch"></div></section>
-    <section class="s wideonly" id="today-brief"><header class="hr"><h2 data-t="briefh"></h2><p data-t="briefat"></p></header><p class="us" data-t="usline"></p><div data-v="brief3"></div></section>
-    <section class="s full wideonly" id="today-news"><header><h2>주요 뉴스</h2><p class="unit">최근 일주일의 유리한 소식, 불리한 소식, 어느 쪽도 아닌 소식입니다.</p></header><div data-v="newstop"></div></section>
-    <section class="s wideonly" id="today-px"><header><h2 data-t="pxh"></h2><p class="unit" data-t="pxunit"></p></header><div data-v="tdv"></div></section>
+    <section class="s full" id="today-brief"><header class="hr"><h2 data-t="briefh"></h2><p data-t="briefat"></p></header><p class="us" data-t="usline"></p><div data-v="brief3"></div></section>
+    <section class="s" id="today-why"><header><p class="kick">왜 내렸나</p><h2 data-t="whyh"></h2><p class="unit" data-t="whyunit"></p></header><div data-v="whybars" data-flex="1"></div><div data-v="whytop"></div><p class="hc" data-t="whysay"></p><button type="button" class="to" data-open="stock-mkt">왜 내렸는지 더 보기</button></section>
+    <section class="s" id="today-two"><header><p class="kick">두 시각</p><h2 data-t="twoh"></h2><p class="unit" data-t="twosay"></p></header><div data-v="two"></div></section>
+    <section class="s full" id="today-way"><header><p class="kick">다시 오를까</p><h2 data-t="turnh"></h2><p class="unit" data-t="turnunit"></p></header><div data-v="turn"></div><p class="hc" data-t="wayend"></p><button type="button" class="to" data-go="cycle-ways">과거에 다시 오른 길 자세히 보기</button></section>
+    <section class="s" id="today-in"><header><p class="kick">담긴 이익</p><h2 data-t="inh"></h2><p class="unit" data-t="inunit"></p></header><div data-v="inbar"></div><p class="hc" data-t="insay"></p><button type="button" class="to" data-go="calc">이익을 바꾸어 주가 계산하기</button></section>
+    <section class="s" id="today-next"><header><p class="kick">확인할 날</p><h2 data-t="nexth"></h2><p class="unit" data-t="nextsay"></p></header><div data-v="watch"></div></section>
+    <section class="s wideonly" id="today-px"><header><p class="kick">목표주가와 배당</p><h2 data-t="pxh"></h2><p class="unit" data-t="pxunit"></p></header><div data-v="tdv"></div></section>
+    <section class="s wideonly" id="today-news"><header><h2>주요 뉴스</h2><p class="unit">최근 일주일의 유리한 소식, 불리한 소식, 어느 쪽도 아닌 소식입니다.</p></header><div data-v="newstop"></div></section>
     <div class="more-of slimonly" id="today-more"><h2>더 볼 것</h2><div data-v="homemore"></div></div>
   </div>
 </div>
@@ -141,7 +142,7 @@
 </div>
 
 <div id="export" role="tabpanel" aria-labelledby="t-export" hidden>
-  <section class="board"><div class="bh"><h1 data-t="export"></h1></div><div class="bg"><div data-v="items"></div><p class="cap">품목별 월 수출액, 단위: 억 달러. 관세청 통계입니다.</p></div></section>
+  <section class="board"><div class="bh"><h1 data-t="export"></h1><p class="lead" data-t="exportlead"></p></div><div class="bg"><div data-v="items"></div><p class="cap">품목별 월 수출액, 단위: 억 달러. 관세청 통계입니다.</p></div></section>
   <div class="bento">
     <section class="s" id="export-items"><header><h2 data-t="itemh"></h2><p class="unit" data-t="itemcap"></p></header><div data-v="itembars"></div><button type="button" class="to" data-open="export-tab">품목별 단가와 물량 보기</button></section>
     <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit">시스템반도체를 포함하고 SSD를 뺀 반도체 수출, 단위: 억 달러. 빗금은 부분 집계로 추정한 값입니다.</p></header><div data-v="semi"></div></section>
@@ -291,6 +292,7 @@
 </section>
 <section class="dt" id="cycle-low" data-in="cycle" data-h="과거 주가 저점 때의 업황">
 <p class="d" data-t="lowh"></p><div data-v="lows"></div><p class="note" data-t="lownote"></p>
+<div id="low-reb"><h3 class="big3 gap28" data-t="rebh"></h3><p class="d" data-t="rebunit"></p><div data-v="reb"></div><p class="note" data-t="rebnote"></p></div>
 <div id="low-cuts"><h3 class="big3 gap28" data-t="cuth"></h3><p class="d" data-t="cutunit"></p><div data-v="cuts"></div><p class="d" data-t="cutdiff"></p><p class="note" data-t="cutnote"></p></div>
 </section>
 <section class="dt" id="cycle-past" data-in="cycle" data-h="과거 사이클과 비교">
@@ -298,9 +300,6 @@
 </section>
 <section class="dt" id="cycle-lead" data-in="cycle" data-h="먼저 움직인 지표">
 <p class="d" data-t="lead1"></p><div data-v="lead"></div><p class="note">2010년 이후의 월별 자료로, 주가와 지표를 같은 길이(3개월, 6개월, 12개월)의 변화율로 바꾸어 두 값이 가장 비슷하게 움직이는 시차를 찾았습니다. 상관계수는 1에 가까울수록 함께 움직였다는 뜻입니다. 관계가 약한 지표는 시차를 적지 않았습니다. 독립된 사이클은 네다섯 번뿐이므로 확률이 아니라 과거의 경향으로 보셔야 합니다.</p>
-</section>
-<section class="dt" id="cycle-map" data-in="cycle" data-h="17년 동안의 가격과 주가">
-<p class="d" data-t="matrix"></p><div class="g2"><figure><figcaption>D램 수출가격</figcaption><div class="mx" data-kind="px" data-v="matrix"></div></figure><figure><figcaption>두 회사 평균 주가</figcaption><div class="mx" data-kind="stock" data-v="matrix"></div></figure></div><div class="key"><span>3개월 동안의 변화율</span><span class="sc"><span>−30%</span><span aria-hidden="true" class="scale"><i class="d4"></i><i class="d3"></i><i class="d2"></i><i class="d1"></i><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i></span><span>+30%</span></span></div>
 </section>
 <section class="dt stackv" id="price-dirs" data-in="export" data-h="수출 가격과 삼성전자 공급가" data-x="1">
 <div><h3 class="big3">D램</h3><p class="d" data-t="dirdram"></p><p class="unit">전 분기 대비 변화율(%)</p><div data-v="pxdir" data-k="dram"></div><p class="note" data-t="dirdramnote"></p></div><div><h3 class="big3">낸드</h3><p class="d" data-t="dirnand"></p><p class="unit">전 분기 대비 변화율(%)</p><div data-v="pxdir" data-k="nand"></div><p class="note" data-t="dirnandnote"></p></div>
@@ -470,7 +469,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=7c4b1f9b"></script>
-<script src="app.js?v=19be9c2a"></script>
-<script src="views.js?v=ab195d2e"></script>
+<script src="app.js?v=0ebeaeaa"></script>
+<script src="views.js?v=2e07b8d8"></script>
 </body>
 </html>

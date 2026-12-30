@@ -1,4 +1,4 @@
-(function(){var b='d9fbf791',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='cb9a8f8a',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -241,7 +241,7 @@ const V = {
     const c = [...D('capex')].sort(by('quarter')), y = last(c).quarter.slice(0, 4), q = c.filter((r) => r.quarter.startsWith(y));
     box.replaceChildren(...rows(box, [['회사'], [`${y}년 1~${q.length * 3}월 집행(달러)`, 'r'], [`${y}년 계획(달러)`], ['다음 해 계획'], ['클라우드 매출 증가율', 'r'], ['출처', 'nw']], [...D('bigcapex')].sort(by('order')).map((r) => [b(r.name), `${n(q.reduce((t, x) => t + (x[r.id] || 0), 0) * 10, 0)}억`, r.plan.replace(/ 달러$/, ''), r.next, r.cloud ? E('span', 'up', r.cloud) : '–', srcs(r)]), {main: 2, side: 1, sidel: `1~${q.length * 3}월 집행 `, min: 760, w: [14, 16, 19, 25, 12, 14]}), E('p', 'note', `클라우드 매출 증가율은 ${per(last(c).quarter)} 기준이며 아마존은 AWS, 알파벳은 구글 클라우드, 마이크로소프트는 애저의 값입니다. 메타와 스페이스X는 같은 기준의 값이 없어 비워 두었습니다.`));
   },
-  supplylist(box) { const v = D('supply').filter((r) => r.kind !== '재고' && !['04', '05', '06', '08', '09'].includes(r.id)).sort(by('order')); box.replaceChildren(...(v.length ? [E('h3', 'cap gap28', '새로 나온 증설 소식'), ...rows(box, [['항목'], ['내용'], ['출처', 'nw']], v.map((r) => [b(r.item), r.detail, src(r)]), {say: 1})] : [])); },
+  supplylist(box) { const v = D('supply').filter((r) => r.kind !== '재고' && !/^cut-/.test(r.id) && !['04', '05', '06', '08', '09'].includes(r.id)).sort(by('order')); box.replaceChildren(...(v.length ? [E('h3', 'cap gap28', '새로 나온 증설 소식'), ...rows(box, [['항목'], ['내용'], ['출처', 'nw']], v.map((r) => [b(r.item), r.detail, src(r)]), {say: 1})] : [])); },
 
   // ----- HBM -----
   hbmfacts(box) { const k = D('brokers').find((r) => r.co === 'sec' && r.house === '키움증권' && r.y2028), c = (one('cons', (r) => r.co === 'sec' && r.period === '2028') || {}).op; box.replaceChildren(facts([...D('hbmfacts')].filter((r) => r.id !== '7' || !hbmrev()).sort(by('order')).map((r) => (/영업이익에서/.test(r.item) && r.source === '키움증권' && k && c ? {...r, note: `${r.note} 이 증권사의 2028년 영업이익 전망은 ${n(k.y2028, 0)}조 원으로, 증권사 평균 ${n(c, 0)}조 원의 ${n((k.y2028 / c) * 100, 0)}%입니다.`} : r)), true, box.clientWidth >= 700, (r) => (/영업이익에서/.test(r.item) ? 'HBM의 이익은 늘고 다른 이익은 크게 줄어든다고 보아 커진 비중입니다.' : r.id === '2' && hbmpx() ? `약 ${n(hbmpx())}배로 오르는 전망입니다.` : ''))); },
@@ -270,13 +270,6 @@ const V = {
   },
 
   // ----- 바뀌지 않은 그림 -----
-  matrix(box) {
-    const px = box.dataset.kind === 'px', mo = D('monthly'), a = shift3(mo, 'sec'), c = shift3(mo, 'hyn'), v = new Map(px ? D('cycle').map((r) => [r.month, r.chg3]) : mo.map((r) => [r.month, a(r.month) !== null && c(r.month) !== null ? (a(r.month) + c(r.month)) / 2 : null]).filter((r) => r[1] !== null));
-    const end = last([...v.keys()].sort()), y1 = Math.max(+last(mo.filter((r) => r.sec)).month.slice(0, 4), +last(D('cycle')).month.slice(0, 4)), y0 = document.documentElement.clientWidth < 700 ? y1 - 10 : 2010, cls = (x) => `${x < 0 ? 'd' : 'u'}${Math.abs(x) >= 30 ? 4 : Math.abs(x) >= 15 ? 3 : Math.abs(x) >= 5 ? 2 : 1}`, out = [E('span', 'm')];
-    for (let m = 1; m <= 12; m++) out.push(E('span', 'm', m % 3 === 1 ? `${m}월` : ''));
-    for (let y = y1; y >= y0; y--) { out.push(E('span', y === +end.slice(0, 4) ? 'now' : '', String(y))); for (let m = 1; m <= 12; m++) { const k = `${y}-${String(m).padStart(2, '0')}`, x = v.get(k), i = E('i', x === undefined ? 'x' : `${cls(x)}${k === end ? ' on' : ''}`); if (x !== undefined) hover(i, () => [ym(k), [['3개월 변화율', `${s(x)}%`]]]); out.push(i); } }
-    box.replaceChildren(...out); box.setAttribute('role', 'img'); box.setAttribute('aria-label', `${px ? 'D램 수출가격' : '두 회사 평균 주가'}의 3개월 변화율을 달마다 색으로 표시한 그림. 가장 최근인 ${ym(end)}은 ${s(v.get(end))}%입니다.`);
-  },
   peakchart(box) {
     const v = D('peak_path').filter((r) => r.co === pick.peak), cy = [...new Set(v.map((r) => r.cycle))], g = [C.c4, C.c3, C.g[3], C.g[2]];
     lines(box, {h: 300, near: true, label: '주가 고점을 100으로 놓은 이후 24개월의 주가', ticks: [40, 60, 80, 100, 120, 140, 160], x0: 0, x1: 24, xt: [[0, '고점'], [6, '6개월'], [12, '12개월'], [18, '18개월'], [24, '24개월']], ft: (x) => n(x, 0), series: cy.map((k, i) => ({name: k === '현재' ? '2026년(현재)' : `${v.find((r) => r.cycle === k).peak.slice(0, 4)}년`, end: k === '현재' ? '2026년(현재)' : `${v.find((r) => r.cycle === k).peak.slice(0, 4)}년${v.some((r) => r.cycle === k && r.v > 160) ? ' ↑' : ''}`, nomark: k !== '현재', c: k === '현재' ? (pick.peak === 'hyn' ? C.b : C.a) : g[i], w: k === '현재' ? 4 : 2, pts: cut160(v.filter((r) => r.cycle === k)).map((r) => ({x: r.t, v: r.v, t: `고점 ${Math.round(r.t)}개월 뒤`}))}))});
@@ -399,7 +392,6 @@ const ANS = {
   'payout-peer': () => { const v = D('paypeer').filter((r) => /100%/.test(r.policy)).map((r) => r.name); return v.length ? `${v.map((x, i) => (i < v.length - 1 ? josa(x, '과', '와') : josa(x, '은', '는'))).join(' ')} 투자하고 남은 초과 현금을 모두 돌려주겠다고 밝혔습니다` : '메모리 회사마다 환원하는 기준이 다릅니다'; },
   'cycle-low': () => { const {now, lows} = lowRows(), v = lows.map((r) => r.pbr).filter(num); return `월말 주가가 가장 낮았던 달에 ${A}의 후행 PBR은 ${n(Math.min(...v), 2)}~${n(Math.max(...v), 2)}배였고, 지금은 ${n(now.pbr, 2)}배입니다`; },
   'cycle-past': () => { const f = (co) => { const v = backMonths(co).sort((a, z) => a - z); return v.length ? range2(v[0], last(v), '개월') : ''; }; return `월말 종가의 고점을 되찾기까지 ${A}는 ${f('sec')}, ${B}는 ${f('hyn')}이 걸렸습니다`; },
-  'cycle-map': () => '2018년, 2021년, 2024년에도 주가가 D램 가격보다 먼저 내렸습니다',
   'cycle-lead': () => { const r = lagRows().find((x) => x.t === 'D램 수출가격'); return `주가가 D램 수출가격보다 ${range2(r.lo, r.hi, '개월')} 먼저 움직였습니다`; },
   'price-fc': () => '제품 일곱 가지의 분기별 전망을 그 전에 나온 값과 비교합니다',
   'price-peak': () => '지난 세 번 모두 낸드가 D램보다 먼저 또는 같은 달에 고점을 지났습니다',
@@ -799,6 +791,12 @@ Object.assign(T, {
   dircap: () => { const z = pxLast(pick.dir === 'dram' ? 'dram_px' : 'nand_px'); return `전 분기 대비 변화율(%). ${+z.quarter[5]}분기는 ${pxMon(z)}까지의 값입니다. 서버용만 따로 집계한 지표가 아니어서 방향만 봅니다.`; },
   fcnow: () => { const q = M.step(lastDone(), 2), f = (k) => one('usefc', (r) => r.item === k && r.quarter === q), a = f('dram') || f('srv'), z = f('nand'), w = (r) => (r.lo >= 0 ? 1 : r.hi <= 0 ? -1 : 0); if (!a || !z) return `${Q(q)} 계약가 전망입니다`; const x = w(a), y = w(z); return x > 0 && y > 0 ? `${Q(q)}에는 D램과 낸드 계약가가 모두 오를 전망입니다` : x > 0 && y <= 0 ? `${Q(q)} 계약가는 D램이 오르고 낸드는 ${y < 0 ? '내릴' : '제자리일'} 전망입니다` : x < 0 && y < 0 ? `${Q(q)}에는 D램과 낸드 계약가가 모두 내릴 전망입니다` : `${Q(q)} 계약가는 제품마다 방향이 다를 전망입니다`; },
   fccap: () => { const q = M.step(lastDone(), 2); return `전 분기 대비 계약가 변화율(%)의 전망 범위입니다. 오른쪽 숫자는 ${Q(q)}의 값입니다. 트렌드포스 등 조사업체의 발표를 보도한 값입니다.`; },
+  // 수출이 이익 전망에 무엇을 뜻하는지: 이천·청주의 수출로 계산한 SK하이닉스의 이번 분기 매출을 컨센서스와 견준다
+  exportlead: () => {
+    const e = one('cust_est', (r) => r.co === 'hyn'); if (!e || !num(e.est) || !num(e.cons)) return '';
+    const go1 = E('button', {type: 'button', class: 'un'}, '계산한 방법 보기'), w = Math.abs(e.diff) < e.err; go1.addEventListener('click', () => show('earn-now'));
+    return [`이천·청주의 메모리 수출로 계산한 ${B}의 ${e.quarter[5]}분기 매출은 ${n(e.est)}조 원입니다. ${w ? `컨센서스 ${n(e.cons)}조 원과 비슷해서, 수출로 보면 이번 분기 매출 전망은 크게 어긋나지 않습니다.` : `컨센서스 ${n(e.cons)}조 원보다 ${n(Math.abs(e.diff), 0)}% ${e.diff > 0 ? '많아, 실제 매출이 전망보다 많을' : '적어, 실제 매출이 전망에 못 미칠'} 가능성을 보여 줍니다.`} `, go1];
+  },
   export: () => { const r = one('cust_now'), k = 1 + r.yoy / 100; return r.yoy < 0 ? `${+r.month.slice(5)}월 메모리 수출은 1년 전보다 ${n(-r.yoy, 0)}% 줄었습니다` : k < 1.5 ? `${+r.month.slice(5)}월 메모리 수출은 1년 전보다 ${n(r.yoy, 0)}% 늘었습니다` : `${+r.month.slice(5)}월 메모리 수출은 1년\u00a0전의 ${n(k)}배입니다`; },
   itemh: () => { const v = D('cust_items').filter((r) => !r.group), d = v.filter((r) => ['dram', 'module'].includes(r.key)).reduce((t, r) => t + r.share, 0); return `D램 칩과 모듈이 메모리 수출의 ${n(d, 0)}%를 차지합니다`; },
   itemcap: () => { const c = one('cust_now'); return `관세청이 집계한 ${ym(c.month)} 수출액(억 달러)과 1년 전 대비 증가율입니다. HBM·복합칩 가운데 HBM은 ${n(c.hbm_usd, 0)}억 달러로 추정하며, 1년 전보다 ${n(Math.abs(c.hbm_yoy), 0)}% ${c.hbm_yoy < 0 ? '줄었습니다' : '늘었습니다'}.`; },
@@ -1363,10 +1361,12 @@ const sigPast = () => {
   const less = (a, z) => (num(a) && num(z) ? Math.sign(a - z) : null), zone = (x, hi, lo) => (num(x) ? (x > hi ? -1 : x < lo ? 1 : 0) : null), each = (f) => new Map(ms.map((m) => [m, f(S(m, -1), m)]));
   // 평균과 견주는 신호는 0%보다 낮으면 고점 쪽, 2% 이상이면 저점 쪽이고, 그 사이에서는 앞 달의 판단을 이어받는다
   const keep = (f) => { let z = null; return new Map(ms.map((m) => { const x = f(m); if (num(x)) z = x < 0 ? -1 : x >= 2 ? 1 : z ?? 1; return [m, num(x) ? z : null]; })); };
+  // 두 회사의 주가가 최근 10개월의 월말 평균보다 몇 % 높거나 낮은지의 평균
+  const off = (m) => { const v = COS.map(([co]) => off10(px[co], m)); return v.every(num) ? (v[0] + v[1]) / 2 : null; };
   const side = {
     dram: each((p) => less(chg(px.dram, p, 12), chg(px.dram, S(p, -3), 12))), nand: each((p) => less(chg(nd, p, 3), 0)), inv: each((p) => less(0, iv.get(p))), equip: each((p) => zone(eq.get(p), 20, 0)), cap: each((p) => zone(yoy3(cp, p), 15, 10)),
     capex: each((p, m) => { const q = M.step(M.quarter(m), -1); return less(cq.get(q), cq.get(M.step(q, -1))); }), export: each((p) => less(yoy3(ex, p), yoy3(ex, S(p, -3)))),
-    stock: keep((m) => { const v = COS.map(([co]) => off10(px[co], m)); return v.every(num) ? (v[0] + v[1]) / 2 : null; }), sox: keep((m) => off10(sx, m)),
+    stock: keep(off), sox: keep((m) => off10(sx, m)),
   };
   // D램 수출가격이 최근 1년의 최고보다 몇 % 낮은지. 10% 넘게 내린 뒤에만 저점 신호를 센다
   const drop = (p) => { const v = back(p, 12).map((x) => px.dram.get(x)); return v.every(num) ? (v[0] / Math.max(...v) - 1) * 100 : null; }, fell = each((p) => { const x = drop(p); return num(x) ? x < -10 : null; });
@@ -1374,7 +1374,7 @@ const sigPast = () => {
   // 고른 달들의 h달 뒤에 값이 w 방향으로 움직인 횟수. runs는 석 달 넘게 떨어진 시기의 수
   const later = (L, h, k, w) => { const v = L.filter((m) => num(px[k].get(m)) && num(px[k].get(S(m, h)))); return {n: v.length, y: v.filter((m) => (px[k].get(S(m, h)) - px[k].get(m)) * w > 0).length, runs: v.reduce((c, m, i) => c + (!i || S(v[i - 1], 3) < m ? 1 : 0), 0)}; }, ms11 = ms.filter((m) => m >= '2011-01');
   const band = BANDS.map(([a, z]) => { const L = ms11.filter((m) => num(hi(m)) && hi(m) >= a && hi(m) <= z); return {a, z, dram: later(L, 6, 'dram', -1), sec: later(L, 12, 'sec', 1), hyn: later(L, 12, 'hyn', 1)}; });
-  pastBox = {at: asof(), ms, px, edge, side, hi, lo, fell: (m) => fell.get(m), drop: drop(last([...px.dram.keys()].sort())), band, later, ms11, one: (k, w) => { const v = ms11.filter((m) => num(side[k].get(m)) && (w < 0 || fell.get(m))); return [true, false].map((q) => later(v.filter((m) => (side[k].get(m) === w) === q), SIG[k].h, 'dram', w)); }};
+  pastBox = {at: asof(), ms, px, edge, off, side, hi, lo, fell: (m) => fell.get(m), drop: drop(last([...px.dram.keys()].sort())), band, later, ms11, one: (k, w) => { const v = ms11.filter((m) => num(side[k].get(m)) && (w < 0 || fell.get(m))); return [true, false].map((q) => later(v.filter((m) => (side[k].get(m) === w) === q), SIG[k].h, 'dram', w)); }};
   return pastBox;
 };
 const rate = (z) => n((z.y / z.n) * 100, 0), pastOn = (g) => sigsOf(g).filter((r) => PASTK.includes(keyOf(r)) && lit(r)).length, bandOf = (c) => sigPast().band.find((r) => c >= r.a && c <= r.z);
@@ -1623,8 +1623,10 @@ const usual2 = (h, k) => { const {px, ms} = sigPast(), v = ms.filter((m) => m >=
 const phaseRuns = () => { const L = []; D('cycle').filter((r) => r.month >= '2010-01').forEach((r) => { const z = last(L); if (z && z.p === r.phase) { z.b = r.month; z.n += 1; } else L.push({p: r.phase, a: r.month, b: r.month, n: 1}); }); return L; };
 // 끝난 '상승 둔화' 구간마다: 몇 달 이어졌고, 다음에 무엇이 왔고, 그동안 두 회사 주가가 12개월 고점보다 평균 몇 %까지 내렸는지
 const slowRuns = () => { const {edge} = sigPast(), L = phaseRuns(); return L.flatMap((r, i) => { if (r.p !== '상승 둔화' || !L[i + 1]) return []; const v = []; for (let m = r.a; m <= M.shift(r.b, 1); m = M.shift(m, 1)) { const x = edge(m, Math.max); if (num(x)) v.push(x); } return [{...r, up: L[i + 1].p.startsWith('상승'), deep: v.length ? -Math.min(...v) : null}]; }); };
+// 이번 하락이 시작된 뒤에 끝난 구간은 빼고 지난 것만 센다
+const slowPast = () => slowRuns().filter((r) => r.b < one('mkt').base);
 // 가까운 값끼리 묶어 '두 번은 4개월, 세 번은 15~16개월'처럼 적는다
-const TIMES2 = ['', '한', '두', '세', '네', '다섯', '여섯'], groupSay = (v, u) => { const L = []; [...v].sort((a, z) => a - z).forEach((x) => { const g = last(L); if (g && x - last(g) <= 5) g.push(x); else L.push([x]); }); return L.map((g) => `${TIMES2[g.length] || g.length} 번은 ${range2(g[0], last(g), u)}`).join(', '); };
+const TIMES2 = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'], groupSay = (v, u) => { const L = []; [...v].sort((a, z) => a - z).forEach((x) => { const g = last(L); if (g && x - last(g) <= 5) g.push(x); else L.push([x]); }); return L.map((g) => `${TIMES2[g.length] || g.length} 번은 ${range2(g[0], last(g), u)}`).join(', '); };
 // 사이클마다 앞선 주가 저점에서 고점까지 몇 배 올랐고, 그 뒤에 오른 폭의 몇 %를 되돌렸는지. 두 회사의 종가를 그 구간의 최고값에 대한 비율로 바꾸어 평균한다
 const rides = () => {
   const {old, now} = seqRows(), L = [...old, now].map((r) => ({nm: r.nm, live: !!r.live, low: r.live ? last(D('monthly')).month : M.shift(r.pm, r.low)})), all = D('monthly').filter((r) => num(r.sec) && num(r.hyn) && r.month >= '2010-01');
@@ -1659,13 +1661,20 @@ Object.assign(T, {
   sigh: () => { const v = sigPast().band.map((r) => r.dram.y / r.dram.n); return v.every((x, i) => !i || x >= v[i - 1]) ? '고점 신호가 많이 켜질수록 여섯 달 뒤 D램 가격이 내린 때가 많았습니다' : '고점 신호의 수와 여섯 달 뒤의 D램 가격'; },
   sigunit: () => `2011년부터 매달 말에 다시 판단한 고점 신호의 수입니다. D램 현물가와 이익 전망은 긴 자료가 없어 나머지 ${PASTK.length}개만 셌습니다.`,
   sigstock: () => {
-    const P1 = sigPast(), L = lowMonths(), v = L.map((m) => P1.hi(m)).filter(num), w = L.map((m) => { for (let i = 0; i < 18; i++) if (P1.lo(M.shift(m, i)) >= 5) return i; return null; }).filter(num);
+    const P1 = sigPast(), L = lowMonths(), v = L.map((m) => P1.hi(m)).filter(num), w = lowLag();
     return `주가는 신호보다 먼저 움직였습니다. 지난 ${TIMES2[v.length]} 번의 주가 저점에는 고점 신호가 ${PASTK.length}개 가운데 ${range2(Math.min(...v), Math.max(...v), '개')} 켜져 있었고, 저점 신호가 5개를 넘은 것은 주가가 저점을 지나고 ${range2(Math.min(...w), Math.max(...w), '개월')} 뒤였습니다. 그래서 신호의 수만으로는 주가의 방향을 알 수 없었습니다.`;
   },
   // ----- 반등의 두 길 -----
   wayh: () => '과거에 주가가 다시 오른 길은 두 가지였습니다',
   wayunit: () => `2010년 이후의 자료로 정리했습니다. 과거의 경향이며 예측이 아닙니다.${one('phase_now').phase === '상승 둔화' ? ' 그림은 움직이는 순서만 나타냅니다.' : ''}`,
   wayend: () => { const x = watch().find((r) => r.key), c = one('phase_now'); return c.phase.startsWith('상승') && x ? `두 길은 계약가에서 갈립니다. ${md(x.d)}${x.sure ? '' : ' 무렵'}에 나오는 ${x.m}월 계약가가 내리면 첫째 길에, 다시 크게 오르면 둘째 길에 가까워집니다.` : c.phase.startsWith('하락') ? '지금은 D램 가격이 내리고 있으므로 첫째 길에서 저점 신호가 켜지는지 확인합니다.' : '계약가의 방향으로 어느 길에 가까운지 확인합니다.'; },
+  // ----- 홈: 다시 오를 때 나오던 변화가 지금 나왔는지 -----
+  turnh: () => { const L = turnList(), a = L.filter((r) => !r.g), k = a.filter((r) => r.on).length, w = '과거 저점에서 나오던 변화'; return L.some((r) => r.g && r.on) ? 'D램 가격이 다시 빨라져 둘째 길에 들어섰습니다' : k === a.length ? `${w} ${TIMES2[k]} 가지가 모두 나왔습니다` : k ? `${w} ${TIMES2[a.length]} 가지 가운데 ${TIMES2[k]} 가지가 나왔습니다` : `주가가 다시 오를 때 나오던 변화가 아직 ${L.some((r) => r.on === null) ? '확인되지' : '나오지'} 않았습니다`; },
+  turnunit: () => '2010년 이후 두 회사의 주가가 저점을 지난 길은 두 가지였습니다. 과거의 경향이며 예측이 아닙니다.',
+  // ----- 저점을 지난 것을 주가로 확인한 때 -----
+  rebh: () => { const {lows} = backRows(), k = lows.map((r) => r.k); return `저점을 지난 것은 ${range2(Math.min(...k), Math.max(...k), '개월')} 뒤에야 주가로 확인할 수 있었습니다`; },
+  rebunit: () => `두 회사의 월말 주가가 최근 10개월의 월말 평균보다 2% 이상 높아진 달을 찾았습니다. 많이 쓰는 200일 이동평균과 비슷한 기준이며, 업황 신호의 ‘주가’와 같습니다.`,
+  rebnote: () => { const {all, base} = backRows(), up = all.filter((r) => r.y1 > 0), bad = all.filter((r) => r.y1 <= 0); return `2011년 이후 주가가 석 달 넘게 평균보다 낮다가 이렇게 높아진 ${all.length}번 가운데 ${up.length}번은 1년 뒤 주가가 더 높았습니다. 모든 달을 세면 그 비율은 ${n(base, 0)}%입니다.${bad.length ? ` ${bad.map((r) => `${ym(r.m)}에는 그 뒤 1년 동안 ${n(-r.y1, 0)}% 내렸습니다`).join('. ')}.` : ''} 저점에서 살 수 있게 해 주는 신호가 아니라, 저점을 지났는지 늦게 확인해 주는 신호입니다.`; },
   // ----- 지난 다섯 번 -----
   seqsay: () => {
     const {now} = seqRows(), R = rides(), z = last(R), v = R.slice(0, -1), lo = (k, d) => Math.min(...v.map((r) => r[k])).toFixed(d), hi = (k, d) => Math.max(...v.map((r) => r[k])).toFixed(d);
@@ -1703,12 +1712,35 @@ const CUTS = [
   {m: '2024-11', d: '12월 18일', t: '마이크론이 낸드 생산을 10%대 중반 줄인다고 밝혔습니다.', s: [['마이크론', 'https://micron.gcs-web.com/static-files/21b50828-dd30-429f-9502-b1ebc452c6e3']]},
 ];
 // 지금의 투자 계획. 다음 실적 발표(1월 28일 무렵)에서 바뀔 수 있어, 그때까지 고치지 않으면 화면에서 뺀다
-const CUTNOW = {to: '2027-01-27', d: '10월 28~29일, 12월 3일', t: '삼성전자와 SK하이닉스는 2027년 투자를 2026년보다 크게 늘릴 계획입니다. 낸드에서는 SK하이닉스의 솔리다임이 미국 뉴욕 공장 계획(450억 달러)을 철회했습니다.', s: [['조선비즈', 'https://biz.chosun.com/it-science/ict/2026/10/28/CGUWVPVRKFFTXNVWVNVVQ2UBOU/'], ['테크M', 'https://www.techm.kr/news/articleView.html?idxno=156647'], ['디일렉', 'https://www.thelec.kr/news/articleView.html?idxno=66431']]};
+const CUTNOW = {to: '2027-01-27', s1: '2027년 투자를 늘릴 계획', d: '10월 28~29일, 12월 3일', t: '삼성전자와 SK하이닉스는 2027년 투자를 2026년보다 크게 늘릴 계획입니다. 낸드에서는 SK하이닉스의 솔리다임이 미국 뉴욕 공장 계획(450억 달러)을 철회했습니다.', s: [['조선비즈', 'https://biz.chosun.com/it-science/ict/2026/10/28/CGUWVPVRKFFTXNVWVNVVQ2UBOU/'], ['테크M', 'https://www.techm.kr/news/articleView.html?idxno=156647'], ['디일렉', 'https://www.thelec.kr/news/articleView.html?idxno=66431']]};
 // 주가 저점이 있던 분기보다 그다음 분기의 SK하이닉스 영업이익이 더 적었던 저점의 수. 한 번이라도 아니면 쓰지 않는다
 const opAfter = () => { const q = new Map(D('histq').map((r) => [r.quarter, r.hyn_op])), v = lowMonths().map((m) => { const y = +m.slice(0, 4), k = Math.ceil(+m.slice(5) / 3); return {m, a: q.get(`${y}Q${k}`), z: q.get(k === 4 ? `${y + 1}Q1` : `${y}Q${k + 1}`)}; }).filter((r) => num(r.a) && num(r.z)); return v.length > 1 && v.every((r) => r.z < r.a) ? v : null; };
 const cutsOf = () => CUTS.filter((r) => lowMonths().includes(r.m)), cutsAll = () => cutsOf().length === lowMonths().length;
 // 지난 다섯 번의 주가 저점이 있던 달
 const lowMonths = () => seqRows().old.map((r) => M.shift(r.pm, r.low));
+// 저점을 지난 것을 주가로 확인한 때: 두 회사의 월말 주가가 10개월 평균보다 2% 이상 높아져 '주가' 신호가 저점 쪽으로 바뀐 달이다(기준은 신호와 같다).
+// lows는 지난 저점마다 몇 달 뒤였고 그때까지 몇 % 올랐는지, all은 석 달 넘게 평균보다 낮다가 그렇게 된 모든 때이고, y1은 그 뒤 1년의 변화율이다(두 회사 평균)
+const backRows = () => {
+  const {side, ms, px} = sigPast(), S = M.shift, on = (m) => side.stock.get(m) === 1, mv = (a, z) => { const v = COS.map(([co]) => [px[co].get(a), px[co].get(z)]); return v.every((x) => x.every(num)) ? (sum(v.map(([p, q]) => q / p)) / 2 - 1) * 100 : null; };
+  const yr = (m) => mv(m, S(m, 12)), v1 = ms.filter((m) => m >= '2011-01').map(yr).filter(num), lows = lowMonths().map((m) => { const k = Array.from({length: 18}, (_, i) => i + 1).find((i) => on(S(m, i))), z = k ? S(m, k) : null; return {m, k, z, up: z && mv(m, z), y1: z && yr(z)}; }).filter((r) => r.k);
+  return {lows, base: (v1.filter((x) => x > 0).length / v1.length) * 100, all: ms.filter((m) => m >= '2011-01' && on(m) && [1, 2, 3].every((i) => side.stock.get(S(m, -i)) === -1)).map((m) => ({m, y1: yr(m)})).filter((r) => num(r.y1))};
+};
+const backSay = () => { const {lows} = backRows(), k = lows.map((r) => r.k), u = lows.map((r) => r.up); return lows.length ? `지난 ${TIMES2[lows.length]} 번 모두 저점을 지나고 ${range2(Math.min(...k), Math.max(...k), '개월')} 뒤에 그렇게 되었고, 그때 주가는 저점보다 ${range2(Math.round(Math.min(...u)), Math.round(Math.max(...u)), '%')} 올라 있었습니다.` : ''; };
+// 지난 저점마다 저점 신호가 5개 이상 켜지기까지 몇 달이 걸렸는지
+const lowLag = () => { const P1 = sigPast(); return lowMonths().map((m) => { for (let i = 0; i < 18; i++) if (P1.lo(M.shift(m, i)) >= 5) return i; return null; }).filter(num); };
+// 메모리 회사가 투자나 생산을 줄인다는 새 발표. 자동 갱신이 supply 표에 id가 cut-으로 시작하는 줄로 넣는다
+const cutNew = () => D('supply').filter((r) => /^cut-/.test(r.id) && Date.parse(asof()) - Date.parse(r.asof) <= 200 * 864e5).sort(by('asof')).pop();
+// 과거에 주가가 저점을 지날 무렵 나오던 변화를 나오던 순서로 적고, 지금 나왔는지 본다. 앞의 넷은 첫째 길(가격이 내린 뒤 저점), 마지막은 둘째 길(가격이 다시 빨라짐)이다. on이 null이면 새로 확인하지 못한 것이다
+const turnList = () => {
+  const c = one('phase_now'), d3 = last(D('cycle')), st = sigOf('고점', 'stock'), lo = pastOn('저점'), cut = cutNew(), old1 = kstDay() > CUTNOW.to, {off, ms} = sigPast(), gap = off(last(ms)), {old} = seqRows(), span1 = (v, w) => `저점 ${range2(Math.min(...v), Math.max(...v), `개월 ${w}`)}`, re = slowPast().filter((r) => r.up);
+  return [
+    {w: span1(old.map((r) => r.low), '전'), t: 'D램 가격이 고점을 지나 내립니다', on: c.phase.startsWith('하락'), now: `${mon(d3.month)}까지 석 달 동안 ${s(d3.chg3, 0)}%`},
+    {w: '저점 앞뒤 3개월', t: '회사가 투자나 생산을 줄입니다', on: cut ? true : old1 ? null : false, now: cut ? `${md(cut.asof)} ${cut.item}` : old1 ? '새 투자 계획을 확인해야 함' : CUTNOW.s1},
+    {w: span1(backRows().lows.map((r) => r.k), '뒤'), t: '주가가 10개월 평균보다 높아집니다', on: !st || st.wait ? null : !st.on, now: `평균보다 ${n(Math.abs(gap), 0)}% ${gap < 0 ? '낮음' : '높음'}`},
+    {w: span1(lowLag(), '뒤'), t: '저점 신호가 5개 이상 켜집니다', on: lo >= 5, now: `${lo}개 켜짐`},
+    {w: `둔화 뒤 ${Math.max(...re.map((r) => r.n))}개월 안`, t: 'D램 가격의 상승이 다시 빨라집니다', on: c.phase === '상승 가속', now: `${c.phase} ${c.run}개월째`, g: 1},
+  ];
+};
 Object.assign(V, {
   // 달마다 켜진 고점 신호의 수(막대)와 D램 수출가격(선). 점선은 두 회사의 주가가 가장 낮았던 달이다
   sigline(box) {
@@ -1730,13 +1762,28 @@ Object.assign(V, {
     box.replaceChildren(table([['켜진 고점 신호'], [['D램 가격이 내린 비율', sm('여섯 달 뒤')], 'r'], [['주가가 오른 비율', sm('1년 뒤')], 'r']], [...band.map((r) => ({c: c >= r.a && c <= r.z ? 'cur' : '', k: [[b(`${r.a}~${r.z}개`), sm(c >= r.a && c <= r.z ? `지금 ${c}개` : `${r.dram.runs}번의 시기`)], [b(p(r.dram)), sm(`${r.dram.n}달 중 ${r.dram.y}달`)], two1(r)]})), {c: 'sum', k: [['모든 달', sm('2011년 이후')], [b(p(all.dram)), sm(`${all.dram.n}달 중 ${all.dram.y}달`)], two1(all)]}], {cls: 'pst bnd', w: [30, 34, 36]}));
   },
   ways(box) {
-    const {old, now} = seqRows(), c = one('phase_now'), up = c.phase.startsWith('상승'), slow = slowRuns(), re = slow.filter((r) => r.up), S1 = sigsOf('저점'), on = S1.filter(lit).length, lo2 = spells((m) => sigPast().lo(m) >= 5), u = COS.map(([co]) => after(lo2, 12, co)), k1 = one('mkt'), fall = -(k1.sec + k1.hyn) / 2, mon6 = Math.max(...re.map((r) => r.n)), deep = Math.max(...re.map((r) => r.deep).filter(num)), slow1 = c.phase === '상승 둔화';
+    const {old, now} = seqRows(), c = one('phase_now'), up = c.phase.startsWith('상승'), slow = slowPast(), re = slow.filter((r) => r.up), S1 = sigsOf('저점'), on = S1.filter(lit).length, lo2 = spells((m) => sigPast().lo(m) >= 5), u = COS.map(([co]) => after(lo2, 12, co)), k1 = one('mkt'), fall = -(k1.sec + k1.hyn) / 2, mon6 = Math.max(...re.map((r) => r.n)), deep = Math.max(...re.map((r) => r.deep).filter(num)), slow1 = c.phase === '상승 둔화';
     const pic = [E('div', 'wp'), E('div', 'wp')], way = (t, p, q, e) => E('div', 'way1', E('h3', '', t), e, E('p', '', p), E('div', 'ck', b('확인할 것'), ...[q].flat().map((x) => E('p', '', x))));
     box.replaceChildren(
       way('첫째, D램 가격이 내린 뒤에 저점이 오는 길', `월말 종가로 찾은 지난 ${TIMES2[old.length]} 번의 주가 저점은 ${old.every((r) => r.low > 0) ? '모두' : '대부분'} 이 길이었습니다. D램 수출가격이 고점을 지난 뒤 ${groupSay(old.map((r) => r.low), '개월')} 뒤에 주가가 가장 낮았습니다.${!up ? ' 지금 이 길에 들어서 있습니다.' : now.up ? ' 이번에는 D램 가격이 아직 내리지 않았습니다.' : ` 이번 D램 수출가격은 ${ym(now.pm)}에 가장 높았고 그 뒤로 내리기 시작했습니다.`}`, [cutsAll() ? [`메모리 회사가 투자나 생산을 줄인다고 밝히는지 봅니다. 지난 ${TIMES2[old.length]} 번의 저점에는 모두 앞뒤 석 달 안에 이런 발표가 있었습니다. `, E('button', {type: 'button', class: 'lnk', 'data-open': 'cycle-low', 'data-at': 'low-cuts'}, '그때의 발표 보기')] : '', `업황 저점 신호가 켜지는지${cutsAll() ? '도' : ''} 봅니다. ${lowOpen() ? `지금은 ${S1.length}개 가운데 ${on}개입니다.` : '저점 신호는 D램 수출가격이 최근 1년의 최고보다 10% 넘게 내린 뒤부터 켜집니다.'} 과거에 저점 신호가 5개 이상 켜지기 시작한 ${u[0].n}번 가운데 1년 뒤 주가가 더 높았던 것은 ${u[0].up === u[1].up ? `두 회사 모두 ${u[0].up}번` : `${A} ${u[0].up}번, ${B} ${u[1].up}번`}입니다.`].filter(Boolean), pic[0]),
       way('둘째, 가격이 내리지 않고 다시 빨리 오르는 길', `상승 둔화가 끝난 ${slow.length}번 가운데 ${re.length}번은 가격이 다시 빨리 올랐습니다. 모두 ${mon6}개월 안의 일이었고, 그동안 두 회사 주가는 평균 ${n(deep, 0)}%까지만 내렸습니다.${slow1 ? ` 지금은 둔화가 ${c.run}개월째이고 주가는 ${n(fall, 0)}% 내려, 그때보다 ${c.run > mon6 ? '길고 ' : ''}깊습니다.` : c.phase === '상승 가속' ? ' 지금은 가격이 다시 빨라져 이 길에 들어서 있습니다.' : ' 지금은 가격이 이미 내리고 있어 이 길에 해당하지 않습니다.'}`, `D램 수출가격의 3개월 상승률이 지금의 ${s(c.chg3)}%보다 커지는지 봅니다. 고점 신호가 꺼지기 시작하는지도 함께 확인합니다.`, pic[1]),
+      E('div', 'way1 all', E('h3', '', '두 길 모두, 저점을 지난 것은 늦게 확인되었습니다'), E('p', '', `저점을 그때 바로 알려 준 지표는 찾지 못했습니다. 대신 주가가 10개월 평균보다 2% 이상 높아지는지로 저점을 지났는지 확인할 수 있었습니다. ${backSay()} 지금은 평균보다 ${n(Math.abs(sigPast().off(last(sigPast().ms))), 0)}% ${sigPast().off(last(sigPast().ms)) < 0 ? '낮습니다' : '높습니다'}. `, E('button', {type: 'button', class: 'lnk', 'data-open': 'cycle-low', 'data-at': 'low-reb'}, '저점마다 확인된 때 보기'))),
     );
     if (slow1) pic.forEach(wayPic); else pic.forEach((e) => e.remove());
+  },
+  // 홈: 첫째 길에서 나오던 변화를 나오던 순서로 늘어놓고, 둘째 길을 옆에 둔다. 동그라미가 채워지면 나온 것이다
+  turn(box) {
+    const L = turnList(), {old, now} = seqRows(), slow = slowPast(), re = slow.filter((r) => r.up), fall = -gapNow().px, deep = Math.max(...re.map((r) => r.deep).filter(num)), c = one('phase_now'), k = mi(last(D('monthly')).month) - mi(now.pm);
+    const li = (r) => E('li', r.on ? 'on' : '', E('i', {'aria-hidden': 'true'}), E('small', '', r.w), E('b', '', r.t), E('p', '', E('em', '', r.on ? '나왔음' : r.on === null ? '확인 필요' : '아직'), ` ${r.now}`));
+    const grp = (g, a, t, p) => E('div', `wg g${g}`, E('h3', '', sm(a), t), E('ol', '', L.filter((r) => (r.g || 0) === g).map(li)), E('p', 'wf', p));
+    box.replaceChildren(E('div', 'wy',
+      grp(0, '첫째 길', 'D램 가격이 내린 뒤에 저점', `지난 ${TIMES2[old.length]} 번의 저점은 ${old.every((r) => r.low > 0) ? '모두' : '대부분'} 이 길이었습니다. 저점은 가격이 가장 높았던 달에서 ${groupSay(old.map((r) => r.low), '개월')} 뒤에 왔습니다.${c.phase.startsWith('하락') ? ` 이번에는 ${ym(now.pm)}의 가격이 가장 높았고, 지금은 ${k}개월 뒤입니다.` : now.up ? ' 이번에는 가격이 아직 내리지 않았습니다.' : ` 이번 가격은 ${ym(now.pm)}에 가장 높았고, 그 뒤로 조금 내렸습니다.`}`),
+      grp(1, '둘째 길', '가격이 다시 빨라짐', `상승이 둔화된 ${TIMES2[slow.length] || slow.length} 번 가운데 ${TIMES2[re.length] || re.length} 번이 이 길이었습니다.${c.phase === '상승 가속' ? ' 이번에도 가격이 다시 빨라졌습니다.' : c.phase.startsWith('하락') ? ' 이번에는 가격이 내려 이 길에서 벗어났습니다.' : fall > deep ? ` 그때는 주가가 ${n(deep, 0)}%까지만 내렸고, 이번에는 ${+one('mkt').base.slice(5)}월 말보다 ${n(fall, 0)}% 내렸습니다.` : ''}`)));
+  },
+  // 지난 저점마다 주가가 10개월 평균을 넘은 때와 그 뒤
+  reb(box) {
+    const {lows} = backRows(), ym2 = (m) => E('span', 'nb', `${m.slice(0, 4)}년 ${+m.slice(5)}월`), {off, ms} = sigPast();
+    box.replaceChildren(table([['주가 저점'], ['평균보다 높아진 때', 'r'], [['그때까지', sm('저점보다')], 'r'], ['그 뒤 1년', 'r']], [...lows.map((r) => [b(ym2(r.m)), [`${r.k}개월 뒤`, sm(ym2(r.z))], `${s(r.up, 0)}%`, num(r.y1) ? `${s(r.y1, 0)}%` : '–']), {c: 'cur', k: [b('지금'), [sigOf('고점', 'stock').on ? '아직' : '높아져 있음', sm(`평균보다 ${n(Math.abs(off(last(ms))), 0)}% ${off(last(ms)) < 0 ? '낮음' : '높음'}`)], '', '']}], {cls: 'vt bkt', w: [30, 28, 21, 21]}));
   },
   // 저점이던 달, 지금, 비슷했지만 저점이 아니던 때, 비슷하지 않았는데 오른 때를 같은 크기로 적는다
   lows(box) {
@@ -1744,8 +1791,8 @@ Object.assign(V, {
     box.replaceChildren(table([['때'], [['고점 신호', sm(`${PASTK.length}개 중`)], 'r'], [['D램 가격', sm('3개월 전보다')], 'r'], [['장비 수입', sm('1년 전보다')], 'r'], [['후행 PBR', sm(A)], 'r']], [{c: 'grp', k: ['주가가 가장 낮았던 달']}, ...lows.map((r) => row(r)), {c: 'cur', k: [[b('지금'), sm(`통계는 ${+now.dm.slice(5)}월`)], c1(now.hi), p0(now.dram), p0(now.eq), x2(now.pbr)]}, {c: 'grp', k: ['비슷했지만 저점이 아니던 때']}, row(like, `${n(-like.deep, 0)}% 더 내림`), {c: 'grp', k: ['비슷하지 않았는데 주가가 오른 때']}, ...unlike.map((r) => row(r, num(r.six) ? `석 달 뒤 ${s(r.six, 0)}%` : '')), {c: 'sum', k: [['모든 달의 비율', sm('2011년 이후')], [`${n(base.hi, 0)}%`, sm('5개 이상')], [`${n(base.dram, 0)}%`, sm('내린 달')], [`${n(base.eq, 0)}%`, sm('30% 이하')], [`${n(base.pbr, 0)}%`, sm('1.2배 이하')]]}], {cls: 'lowt', w: [30, 14, 18, 19, 19]}));
   },
   cuts(box) {
-    const row = (h, r, c) => ({c: c || '', k: [h, [r.t, sm([`${r.d}. 출처: `, ...cites(r.s)])]]}), v = cutsOf().map((r) => row(E('span', 'nb', `${r.m.slice(0, 4)}년 ${+r.m.slice(5)}월`), r));
-    box.replaceChildren(table([['주가 저점'], ['앞뒤 석 달 안에 나온 발표']], [...v, ...(kstDay() <= CUTNOW.to ? [row(b('지금'), CUTNOW, 'cur')] : [])], {cls: 'cutt', w: [29, 71]}));
+    const row = (h, r, c) => ({c: c || '', k: [h, [r.t, sm([`${r.d}. 출처: `, ...cites(r.s)])]]}), v = cutsOf().map((r) => row(E('span', 'nb', `${r.m.slice(0, 4)}년 ${+r.m.slice(5)}월`), r)), c1 = cutNew(), now1 = c1 ? {t: c1.detail, d: `${md(c1.asof)}, ${c1.item}`, s: [[c1.source, c1.url]]} : kstDay() <= CUTNOW.to ? CUTNOW : null;
+    box.replaceChildren(table([['주가 저점'], ['앞뒤 석 달 안에 나온 발표']], [...v, ...(now1 ? [row(b('지금'), now1, 'cur')] : [])], {cls: 'cutt', w: [29, 71]}));
   },
   lead(box) {
     box.replaceChildren(table([['지표'], ['주가보다 늦은 기간', 'r'], ['상관계수', 'r'], ['지금(1년 전보다)', 'r']], lagRows().map((r) => [b(r.t), r.c1 < .5 ? '뚜렷하지 않음' : r.lo > 0 ? range2(r.lo, r.hi, '개월') : r.hi <= 0 ? '늦지 않음' : `${r.hi}개월 이내`, n(r.c0, 1) === n(r.c1, 1) ? n(r.c1, 1) : `${n(r.c0, 1)}~${n(r.c1, 1)}`, [`${s(r.now, 0)}%`, sm(`${+r.m.slice(5)}월`)]]), {cls: 'vt ldt', w: [33, 27, 19, 21]}));
@@ -1772,10 +1819,15 @@ const px28 = (y) => {
 };
 // 가격만 절반이 될 때의 영업이익률과 이익 변화. 이익률이 높을 때만 쓴다
 const half = () => { const p = D('peers').find((r) => r.id === 'hyn'), m = p && +p.opm, q = p && /~(\d+)월$/.exec(p.period || ''); if (!m || m < 60 || !q) return null; const c = 100 - m, z = 50 - c; return {nm: B, q: +q[1] / 3, m, m2: (z / 50) * 100, d: (z / m - 1) * 100}; };
+// '11월 30일'처럼 달의 끝 무렵이면 '11월 말'로 적는다
+const ago1 = (d) => (+d.slice(8) >= 28 ? `${+d.slice(5, 7)}월 말` : md(d));
 // 두 시각: 같은 항목을 양쪽에서 하나씩 읽는다. 셋째 값은 그 숫자가 아직 그쪽의 근거가 되는지이다
 const views = () => {
   const y = YR(), a = String(y.a), z = String(y.z), R = [];
   const far = COS.map(([co, nm]) => { const v = D('brokers').filter((r) => r.co === co && num(r[`y${z}`])), f = (p) => (one('cons', (r) => r.co === co && r.period === p) || {}).op, lo = v.length ? v.reduce((m, r) => (r[`y${z}`] < m[`y${z}`] ? r : m)) : null, hi = v.length ? Math.max(...v.map((r) => r[`y${z}`])) : 0; return {co, nm, k: v.length, lo: lo && lo[`y${z}`], by: lo && lo.house, hi, c: f(z), p: f(a)}; }).filter((x) => x.k > 2 && x.c && x.p).sort((p, q) => (q.hi - q.lo) / q.c - (p.hi - p.lo) / p.c)[0];
+  // 전망의 방향: 다음 해는 기준 날 뒤로 얼마나 높아졌는지, 그다음 해는 가장 높았던 날 뒤로 얼마나 낮아졌는지(두 회사 합계)
+  const rv = [...D('revisions')].filter((r) => r.target === z && num(r.sum)).sort(by('date')), hi1 = rv.reduce((m, r) => (m && m.sum > r.sum ? m : r), null), d2 = hi1 ? (last(rv).sum / hi1.sum - 1) * 100 : 0, g0 = gapNow(), from0 = window.PAGE.gapdata().from, v7 = consSums(a), d1 = v7.length ? (last(v7)[1] / consTop(a) - 1) * 100 : 0;
+  if (rv.length > 1 && from0) R.push({t: '두 회사 이익 전망의 변화', go: 'earn-rev', rev: z, l: [`${+from0.slice(5, 7)}월 이후 ${s(g0.up, 0)}%`, `${a}년 영업이익 전망의 합계`, g0.up >= 1.5], r: [`${ago1(hi1.date)} 이후 ${near0(d2) ? '제자리' : `${s(d2, 0)}%`}`, `${z}년 전망의 합계${d1 <= -.5 ? `. ${a}년은 ${s(d1, 0)}%` : ''}`, d2 <= -1]});
   if (far) R.push({t: `${far.nm}의 ${z}년 영업이익`, go: 'earn-brokers', co: far.co, l: [`${n(far.c, 0)}조 원`, `증권사 평균, ${a}년보다 ${s((far.c / far.p - 1) * 100, 0)}%`, far.c >= far.p * .97], r: [`${n(far.lo, 0)}조 원`, `가장 낮은 ${far.by}`, far.lo < far.p * .7]});
   const mv = srvMove(), q = mv && mv.q, c0 = mv && q.c.find((r) => r.m === mv.top.d.slice(0, 7));
   if (c0 && c0 !== q.z) { const u = (q.z.v / c0.v - 1) * 100, {w} = mv; R.push({t: `${mon(c0.m)} 이후 서버용 D램 가격`, go: 'price', l: [`계약가 ${s(u, 0)}%`, `모듈 32GB, ${mon(q.z.m)}까지`, u > 0], r: [`현물가 ${s(w, 0)}%`, `같은 제품, ${md(q.x.d)}까지`, w < 0]}); }
@@ -1785,20 +1837,19 @@ const views = () => {
   if (m && m[2] === z && h.n > 2) R.push({t: `${z}년에 팔 물량과 가격`, go: 'price-long', l: [`${m[3]}% 이상 계약`, `${B} 생산능력 가운데(보도)`, true], r: [h.dn.length === h.n ? `${h.n}곳 모두 하락` : `${h.n}곳 중 ${h.dn.length}곳 하락`, `가격을 숫자로 밝힌 곳, ${h.dn[0]}~${last(h.dn)}%`, h.dn.length > h.n / 2]});
   const c = last(D('capex_sum')), f = one('fund_now');
   if (c && f) R.push({t: `빅테크 ${c.count}곳의 AI 투자`, go: 'supply-ocf', l: [c.yoy >= 40 ? times(1 + c.yoy / 100) : `${s(c.yoy, 0)}%`, `${c.quarter[5]}분기, 1년 전과 비교`, c.yoy > 0], r: [`번 돈의 ${n(f.ratio, 0)}%`, `1~9월 투자. 1년 전 ${n(f.prev, 0)}%`.replace('1~9월', String(f.period).replace(/^\d{4}년 /, '')), f.ratio > 100]});
-  const rp = rpoRows(), r0 = last(rp), r1 = rp[rp.length - 2], g1 = r0.v / rp[rp.length - 5].v; R.push({t: `클라우드 ${RPOC.length}곳이 받아 둔 주문`, go: 'supply-rpo', l: [g1 >= 1.4 ? times(g1) : `${s((g1 - 1) * 100, 0)}%`, `${r0.q[5]}분기 말, 1년 전과 비교`, g1 > 1], r: [`증가 폭 ${s((r0.add / r1.add - 1) * 100, 0)}%`, `${r0.q[5]}분기에 늘어난 금액, ${r1.q[5]}분기와 비교`, r0.add < r1.add]});
   return {R, far, a, z};
 };
 // 새로 켜진 고점 신호를 문장으로 잇는다. [이어질 때, 끝날 때]. 1년 변화율을 보는 신호는 이름에 적힌 방향을 그대로 옮긴다
 const TURN = {nand: ['낸드 가격이 내리고', '낸드 가격이 내렸습니다.'], spot: ['D램 현물가가 계약가보다 낮아지고', 'D램 현물가가 계약가보다 낮아졌습니다.'], inv: ['재고가 출하보다 빠르게 늘고', '재고가 출하보다 빠르게 늘었습니다.'], equip: ['장비 투자가 크게 늘고', '장비 투자가 크게 늘었습니다.'], cap: ['생산능력이 크게 늘고', '생산능력이 크게 늘었습니다.'], cons: ['이익 전망이 낮아지고', '이익 전망이 낮아졌습니다.']}, turnOf = (r) => { const m = /^(\S+ \S+) (\S+?)(세 둔화|세 확대| 전환)$/.exec(r.name); if (!m) return TURN[keyOf(r)]; const q = `${m[1]}의 ${m[2]}세가 `; return m[3] === '세 둔화' ? [`${q}약해지고`, `${q}약해졌습니다.`] : m[3] === '세 확대' ? [`${q}커지고`, `${q}커졌습니다.`] : [`${josa(m[1], '이', '가')} ${m[2]}로 돌아서고`, `${josa(m[1], '이', '가')} ${m[2]}로 돌아섰습니다.`]; }, turned = (v) => { const L = v.slice(0, 3).map(turnOf); return L.map((x, i) => x[i === L.length - 1 ? 1 : 0]).join(', '); };
 // 다음 해 두 회사의 영업이익 전망을 더한 값 가운데 최근 100일의 최고. 한 회사만 새로 나온 날에는 다른 회사의 마지막 값을 쓴다(r8.py와 같다)
-const consTop = (y) => { let a, z; const v = [...D('consensus')].filter((r) => String(r.year) === y).sort(by('date')).flatMap((r) => { a = r.sec || a; z = r.hyn || z; return a && z ? [[r.date, a + z]] : []; }), e = v.length && Date.parse(last(v)[0]); return v.length ? Math.max(...v.filter((r) => e - Date.parse(r[0]) <= 100 * 864e5).map((r) => r[1])) : null; };
+const consSums = (y) => { let a, z; return [...D('consensus')].filter((r) => String(r.year) === y).sort(by('date')).flatMap((r) => { a = r.sec || a; z = r.hyn || z; return a && z ? [[r.date, a + z]] : []; }); }, consTop = (y) => { const v = consSums(y), e = v.length && Date.parse(last(v)[0]); return v.length ? Math.max(...v.filter((r) => e - Date.parse(r[0]) <= 100 * 864e5).map((r) => r[1])) : null; };
 // 다음 분기에 빅테크 다섯 곳의 투자가 얼마보다 적으면 증가율이 지난 분기보다 낮아지는지(10억 달러)
 const capNeed = () => { const m = new Map(D('capex').map((r) => [r.quarter, r.amzn + r.googl + r.msft + r.meta + r.orcl])), q = [...m.keys()].sort().pop(), z = M.step(q, 1), g = m.get(q) / m.get(M.step(q, -4)), p = m.get(M.step(z, -4)); return num(g) && p ? {q: z[5], p: q[5], v: p * g} : null; };
 // 두 시각을 가르는 자료: 날짜는 일정에서 읽고, 지금 값과 좋게 나올 때, 나쁘게 나올 때의 뜻을 함께 적는다
 const watch = () => {
   const today = kstDay(), ev = (re) => D('calendar').filter((r) => r.date >= today && re.test(r.event)).sort(by('date')), y = String(YR().a), out = [], add = (e, r) => out.push({d: e.date, sure: e.certainty === '확정', ...r});
   const iv = ev(/산업활동/)[0], st = D('supply').find((r) => /^국내 반도체 재고/.test(r.item)), sm1 = st && /1년 전보다 ([\d.]+)% (증가|감소)/.exec(st.detail || ''), im = st && /\((\d+)월\)/.exec(st.item);
-  if (iv && sm1 && im) add(iv, {t: `${(/(\d+)월/.exec(iv.event) || ['', ''])[1]}월 반도체 재고`, now: `${sm1[2] === '감소' ? '−' : '+'}${n(+sm1[1], 0)}%`, sub: `${im[1]}월, 1년 전보다`, up: '증가율이 낮아지면 재고가 쌓이는 속도가 느려진 것입니다.', dn: '증가율이 더 높아지면 재고가 계속 빠르게 쌓이는 것입니다.', go: 'supply-inv'});
+  if (iv && sm1 && im) add(iv, {minor: 1, t: `${(/(\d+)월/.exec(iv.event) || ['', ''])[1]}월 반도체 재고`, now: `${sm1[2] === '감소' ? '−' : '+'}${n(+sm1[1], 0)}%`, sub: `${im[1]}월, 1년 전보다`, up: '증가율이 낮아지면 재고가 쌓이는 속도가 느려진 것입니다.', dn: '증가율이 더 높아지면 재고가 계속 빠르게 쌓이는 것입니다.', go: 'supply-inv'});
   const [c0, c] = [...D('contract')].filter((r) => num(r.ddr5)).sort(by('month')).slice(-2), L = ev(/고정거래가/).map((e) => ({e, m: +(/(\d+)월/.exec(e.event) || [0, 0])[1]})).filter((x) => x.m), first1 = L.find((x) => x.m % 3 === 1 && daysTo(x.e.date) <= 45), px = first1 || L[0];
   if (px && c) add(px.e, {key: 1, m: px.m, t: `${px.m}월 D램 계약가`, now: `${dol(c.ddr5)}달러`, sub: `${mon(c.month)}, DDR5 16Gb`, up: `${dol(c.ddr5)}달러보다 낮아지지 않으면 계약가는 아직 꺾이지 않은 것입니다.`, dn: c.ddr5 < c0.ddr5 ? '더 내리면 계약가 하락이 이어지는 것입니다.' : `${dol(c.ddr5)}달러보다 낮으면 이번 상승기에 처음 내리는 것입니다.`, more: px.m % 3 === 1 ? `계약가는 분기 첫 달에 크게 바뀌는 때가 많습니다.${L[0] !== px ? ` ${L[0].m}월 값이 먼저 나오지만, 분기 마지막 달이어서 변화가 작을 수 있습니다.` : ''}` : px.m % 3 === 0 ? '분기 마지막 달에는 변화가 작은 때가 많으므로, 다음 달 값까지 함께 확인해야 합니다.' : '', go: 'price'});
   const q = pairOf('srv'); if (q) { const m = M.shift(q.z.m, 1), d = `${m}-10`; if (daysTo(`${m}-28`) >= 0) add({date: d < today ? today : d}, {when: `${mon(m)} 둘째 주`, t: '서버용 D램 계약가', now: usd('srv', q.z), sub: `${mon(q.z.m)}, 모듈 32GB`, up: '이보다 낮아지지 않으면 서버용 계약가는 아직 꺾이지 않은 것입니다.', dn: '이보다 낮으면 먼저 내린 현물가를 따라 내리기 시작한 것입니다.', go: 'price'}); }
@@ -1807,7 +1858,8 @@ const watch = () => {
   if (r1) add(e1, {t: `${A} ${r1.period[5]}분기 잠정실적`, now: `${n(r1.op)}조 원`, sub: '영업이익 전망 평균', up: `이보다 많으면 증권사가 ${y}년 전망을 높일 수 있습니다.`, dn: num(top) && offL('cons') ? `이보다 적고 두 회사의 ${y}년 전망을 더한 값이 ${n(top * .97, 0)}조 원보다 낮아지면 ‘이익 전망 하향’ 신호가 켜집니다.` : `이보다 적으면 ${y}년 전망이 더 낮아질 수 있습니다.`, more: '잠정실적에는 스마트폰과 가전을 더한 회사 전체의 이익만 나옵니다. 반도체의 이익은 확정실적에서 확인합니다.', go: 'earn-cons'});
   if (r2) add(e2, {t: `${B} ${r2.period[5]}분기 실적`, now: `${n(r2.op)}조 원`, sub: '영업이익 전망 평균', up: `이보다 많고 고객의 주문이 ${+y + 1}년까지 이어진다고 밝히면 실적이 이어진다는 쪽의 근거가 됩니다.`, dn: '이보다 적거나 고객과 회사의 재고가 늘었다고 밝히면 곧 꺾인다는 쪽의 근거가 됩니다.', go: 'earn-cons'});
   const e3 = ev(/빅테크/)[0], need = capNeed(), pl = last([...D('capexplan')].filter((r) => r[`y${y}`]).sort(by('asof'))); if (e3 && pl) add(e3, {t: '빅테크 실적과 투자 계획', now: usdE(pl[`y${y}`] * 10), sub: `${y}년 5곳의 투자 전망`, up: `${y}년 투자 계획을 유지하거나 높이면 서버용 메모리의 수요가 이어진다는 뜻입니다.`, dn: need && offL('capex') ? `${need.q}분기 투자가 ${usdE(need.v * 10)}보다 적으면 1년 전 대비 증가율이 ${need.p}분기보다 낮아져 ‘빅테크 투자 증가세 둔화’ 신호가 켜집니다.` : '증가율이 더 낮아지면 투자 둔화가 이어지는 것입니다.', go: 'supply-capex'});
-  return out.sort((a, z) => (a.d < z.d ? -1 : a.d > z.d ? 1 : 0));
+  // 다섯 줄까지만 두고, 넘치면 이익이나 계약가를 바로 보여 주지 않는 재고를 뺀다(다른 일정은 창에 모두 있다)
+  return (out.length > 5 ? out.filter((r) => !r.minor) : out).sort((a, z) => (a.d < z.d ? -1 : a.d > z.d ? 1 : 0));
 };
 // 증권사 평균 전망과 실제: 그해가 시작되기 직전 12월의 평균. [연도, 회사, 전망, 날짜, 기사, 실제, 기사]
 const WERE = [
@@ -1903,7 +1955,7 @@ Object.assign(V, {
   whytop(box) { const k = one('mkt'); box.hidden = (k.sec + k.hyn) / 2 >= -10; if (!box.hidden) V.reasons(box, 4); },
   // 처음 온 사람이 묻는 것과 답이 있는 곳
   qna(box) {
-    const K = [['왜 이렇게 내렸나요?', 'stock-mkt', '시장, 업황, 외국인, 환율을 나누어 봅니다'], ['실적이 좋은데 왜 의견이 갈리나요?', 'today-view', '두 쪽의 의견과 과거 전망의 기록을 봅니다'], ['지금 주가에는 얼마의 이익이 담겨 있나요?', 'today-in', '주가에서 거꾸로 계산한 이익을 봅니다'], ['다시 오르는 것은 무엇으로 알 수 있나요?', 'cycle-ways', '과거에 주가가 다시 오른 두 길을 봅니다'], ['이익이 달라지면 주가는 얼마인가요?', 'calc', '막대를 움직여 직접 계산합니다'], ['지금 주가는 비싼가요, 싼가요?', 'stock-val', 'PBR과 PER을 과거의 평균, 저점과 비교합니다'], ['자사주는 얼마나 사서 없앴나요?', 'stock-ret', `${one('returns').year}년 환원을 배당과 자사주로 나누어 봅니다`], ['배당은 언제 얼마를 받나요?', 'stock-div', '금액과 받을 수 있는 날을 봅니다'], ['중국 업체는 얼마나 따라왔나요?', 'q-china', '유리한 근거와 불리한 근거를 함께 봅니다'], ['AI 투자는 계속될 수 있나요?', 'q-fund', '빅테크의 자금 사정을 함께 봅니다']];
+    const K = [['왜 이렇게 내렸나요?', 'stock-mkt', '시장, 업황, 외국인, 환율을 나누어 봅니다'], ['실적이 좋은데 왜 의견이 갈리나요?', 'today-view', '두 쪽의 의견과 과거 전망의 기록을 봅니다'], ['지금 주가에는 얼마의 이익이 담겨 있나요?', 'today-in', '주가에서 거꾸로 계산한 이익을 봅니다'], ['다시 오르는 것은 무엇으로 알 수 있나요?', 'today-way', '과거에 다시 오를 때 나오던 변화가 지금 나왔는지 봅니다'], ['이익이 달라지면 주가는 얼마인가요?', 'calc', '막대를 움직여 직접 계산합니다'], ['지금 주가는 비싼가요, 싼가요?', 'stock-val', 'PBR과 PER을 과거의 평균, 저점과 비교합니다'], ['자사주는 얼마나 사서 없앴나요?', 'stock-ret', `${one('returns').year}년 환원을 배당과 자사주로 나누어 봅니다`], ['배당은 언제 얼마를 받나요?', 'stock-div', '금액과 받을 수 있는 날을 봅니다'], ['중국 업체는 얼마나 따라왔나요?', 'q-china', '유리한 근거와 불리한 근거를 함께 봅니다'], ['AI 투자는 계속될 수 있나요?', 'q-fund', '빅테크의 자금 사정을 함께 봅니다']];
     box.replaceChildren(E('div', 'ml', K.map(([t, id, x]) => E('button', {type: 'button', class: 'mr', [document.getElementById(id).matches('.dt') ? 'data-open' : 'data-go']: id}, E('span', '', b(t), E('small', '', x)), E('i', {class: 'chev', 'aria-hidden': 'true'})))));
   },
   // 홈의 ‘몇 곳 모두 하락’이 어느 기관의 전망인지, 물량은 얼마나 계약했는지 보여 준다
@@ -1913,7 +1965,7 @@ Object.assign(V, {
   },
   two(box) {
     const {R} = views(), cell = (x, k) => E('span', `vc ${k}${x[2] ? '' : ' no'}`, b(x[0]), sm(x[1]), x[2] ? '' : E('em', '', '지금은 근거가 되지 않음'));
-    box.replaceChildren(E('p', 'vh', E('span', 'up', '실적이 이어진다는 쪽'), E('span', 'dn', '곧 꺾인다는 쪽')), ...R.map((r) => { const e = E('button', {type: 'button', class: 'vr'}, E('span', 'vt1', mark1(r.t)), cell(r.l, 'l'), cell(r.r, 'r')); e.addEventListener('click', () => { if (r.co) { pick.house = r.co; pick.bsort = `y${YR().z}`; } jump(r.go); }); return e; }), toBtn('두 시각을 더 자세히 보기', 'today-view'));
+    box.replaceChildren(E('p', 'vh', E('span', 'up', '실적이 이어진다는 쪽'), E('span', 'dn', '곧 꺾인다는 쪽')), ...R.map((r) => { const e = E('button', {type: 'button', class: 'vr'}, E('span', 'vt1', mark1(r.t)), cell(r.l, 'l'), cell(r.r, 'r')); e.addEventListener('click', () => { if (r.co) { pick.house = r.co; pick.bsort = `y${YR().z}`; } jump(r.go); if (r.rev) { const y1 = [...document.querySelectorAll('[data-co=rev] button')].find((x) => x.textContent.startsWith(r.rev)); if (y1) y1.click(); } }); return e; }), toBtn('두 시각을 더 자세히 보기', 'today-view'));
   },
   // 창: 이름과 날짜를 밝힌 의견, 과거의 전망과 실제
   said(box) {
@@ -1945,18 +1997,17 @@ Object.assign(V, {
   },
   watch(box) {
     const L = watch(); if (!L.length) { box.replaceChildren(E('p', 'note', '일정에 새로 나올 자료가 없습니다.'), toBtn('일정 모두 보기', 'today-cal')); return; }
-    box.replaceChildren(E('ul', 'ev wt1', L.map((r) => { const d = daysTo(r.d), g = E('button', {type: 'button', class: 'lnk'}, '이 자료 보기'); g.addEventListener('click', () => jump(r.go)); return E('li', '', E('details', '', E('summary', '', E('span', 'l', b(r.t), sm(r.when || `${md(r.d)} ${week(r.d)}${r.sure ? '' : ' 무렵'}${d <= 7 ? `, ${d > 0 ? `${d}일 뒤` : '오늘'}` : ''}`)), E('span', 'r', r.now, sm(r.sub))), E('div', 'gb', E('p', '', E('b', 'up', '좋게 나오면'), r.up), E('p', '', E('b', 'dn', '나쁘게 나오면'), r.dn), r.more ? E('p', 'note', r.more) : '', g))); })), E('div', 'cx-end', E('button', {type: 'button', class: 'more', 'data-open': 'today-cal'}, '다른 일정 모두 보기'), E('button', {type: 'button', class: 'more', 'data-go': 'cycle-ways'}, '과거에 다시 오른 길')));
+    box.replaceChildren(E('ul', 'ev wt1', L.map((r) => { const d = daysTo(r.d), g = E('button', {type: 'button', class: 'lnk'}, '이 자료 보기'); g.addEventListener('click', () => jump(r.go)); return E('li', '', E('details', '', E('summary', '', E('span', 'l', b(r.t), sm(r.when || `${md(r.d)} ${week(r.d)}${r.sure ? '' : ' 무렵'}${d <= 7 ? `, ${d > 0 ? `${d}일 뒤` : '오늘'}` : ''}`)), E('span', 'r', r.now, sm(r.sub))), E('div', 'gb', E('p', '', E('b', 'up', '좋게 나오면'), r.up), E('p', '', E('b', 'dn', '나쁘게 나오면'), r.dn), r.more ? E('p', 'note', r.more) : '', g))); })), toBtn('다른 일정 모두 보기', 'today-cal'));
   },
   brief3(box) {
-    const r = [...D('brief')].sort(by('at')).pop(); if (!r) { box.replaceChildren(); return; } const cut = wideNav.matches ? 2 : 1, f = (t) => String(t).split('다. ').slice(0, cut).map((x) => `${x.replace(/다\.?$/, '')}다.`).join(' ');
-    box.replaceChildren(E('dl', 'b3', [['바뀐 점', r.changed], ['의미', r.meaning], ['확인할 것', r.next]].flatMap(([t, v]) => [E('dt', '', t), E('dd', '', f(v))])), toBtn('나머지 해석까지 읽기', 'today-all'));
+    const r = [...D('brief')].sort(by('at')).pop(); if (!r) { box.replaceChildren(); return; } const pc = wideNav.matches, f = (t) => String(t).split('다. ').slice(0, pc ? 2 : 1).map((x) => `${x.replace(/다\.?$/, '')}다.`).join(' ');
+    box.replaceChildren(E('dl', 'b3', [['바뀐 점', r.changed], ['의미', r.meaning], ...(pc ? [['확인할 것', r.next]] : [])].map(([t, v]) => E('div', '', E('dt', '', t), E('dd', '', f(v))))), toBtn('나머지 해석까지 읽기', 'today-all'));
   },
   // 휴대폰: 다른 화면에 있는 내용은 한 줄 답과 함께 목록으로 둔다
   homemore(box) {
-    const r = [...D('brief')].sort(by('at')).pop(), g = COS.map(([co, nm]) => ({co, nm, t: targets(co), d: divOf(co)})), v = starred(3).sort((a, z) => z.star - a.star || newest(a, z)), k = (s1) => v.filter((x) => x.stance === s1).length;
+    const g = COS.map(([co, nm]) => ({co, nm, t: targets(co), d: divOf(co)})), v = starred(3).sort((a, z) => z.star - a.star || newest(a, z)), k = (s1) => v.filter((x) => x.stance === s1).length;
     const row = (t, x, f) => { const e = E('button', {type: 'button', class: 'mr'}, E('span', '', b(t), E('small', '', x)), E('i', {class: 'chev', 'aria-hidden': 'true'})); e.addEventListener('click', f); return e; };
     box.replaceChildren(E('div', 'ml', [
-      r && row(T.briefh(), `${String(r.changed).split('다. ')[0].replace(/다\.?$/, '')}다`, () => show('today-all')),
       g.every((x) => num(x.t.avg)) && row('증권사 목표주가', `평균은 ${man1(g[0].t.avg)} 원과 ${man1(g[1].t.avg)} 원${g.every((x) => x.t.m) ? `이고, ${monOut()} 값의 평균은 ${man1(g[0].t.m)} 원과 ${man1(g[1].t.m)} 원입니다` : '입니다'}`, () => go('earn-target')),
       row('주주환원', mixsay(), () => go('stock-ret')),
       row('지금 사면 받는 배당', `${g.map((x) => (gone(x.co) ? `${x.nm}는 마감` : `${x.nm} ${n(x.d.last_dy)}%(${lastBuy(x.co) ? `${md(lastBuy(x.co).date)}까지 매수` : `${String(x.d.record).replace(/^\d{4}년 /, '').replace(/\(예상\)/, '')} 기준, 예상`})`)).join(', ')}입니다`, () => go('stock-div')),
@@ -1964,9 +2015,9 @@ Object.assign(V, {
       row('궁금한 질문으로 찾기', '왜 내렸나요, 다시 오르는 것은 무엇으로 아나요', () => go('method')),
     ].filter(Boolean)));
   },
-  // 별이 많은 순서로 유리한 소식, 불리한 소식, 어느 쪽도 아닌 소식을 하나씩 보여 준다
+  // 별이 많은 순서로 유리한 소식과 불리한 소식을 두 개씩, 어느 쪽도 아닌 소식을 하나 보여 준다
   newstop(box) {
-    const v = starred(3).sort((a, z) => z.star - a.star || newest(a, z)), pick1 = (f) => v.find(f), L = [pick1((r) => r.stance === '긍정'), pick1((r) => r.stance === '부정'), pick1((r) => r.stance !== '긍정' && r.stance !== '부정')].filter(Boolean), more = E('button', {type: 'button', class: 'to'}, '뉴스 모두 보기'); more.addEventListener('click', () => { pick.news = 'all'; pick.nstar = 3; go('news'); });
+    const v = starred(3).sort((a, z) => z.star - a.star || newest(a, z)), take = (f, k) => v.filter(f).slice(0, k), L = [...take((r) => r.stance === '긍정', 2), ...take((r) => r.stance === '부정', 2), ...take((r) => r.stance !== '긍정' && r.stance !== '부정', 1)], more = E('button', {type: 'button', class: 'to'}, '뉴스 모두 보기'); more.addEventListener('click', () => { pick.news = 'all'; pick.nstar = 3; go('news'); });
     box.replaceChildren(L.length ? E('ul', 'top3', L.map((r) => E('li', '', E('a', {href: /^https?:\/\//.test(r.url || '') ? r.url : null, target: '_blank', rel: 'noopener noreferrer'}, b(r.title), E('span', '', effect(r), `${md(r.date)} ${r.outlet}`))))) : E('p', 'note', '최근 일주일에는 별 3개 이상인 소식이 없습니다.'), more);
   },
   // 목표주가와 지금 사면 받는 배당
@@ -2064,7 +2115,7 @@ const tabs = $$('.tabs [role=tab]'), groups = $$('.dock button'), id0 = (t) => t
 const hash0 = () => { const t = location.hash.slice(1); try { return decodeURIComponent(t); } catch (e) { return t; } };
 const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 예전 주소로 들어와도 같은 내용이 있는 곳을 연다
-const MOVED = {__proto__: null, payout: 'payout-size', 'hbm-co': 'hbm-fc', 'earn-model': 'calc', 'payout-try': 'calc', 'stock-future': 'calc', 'stock-imp': 'earn-brokers', 'stock-px': 'calc', 'stock-late': 'calc', 'stock-after': 'calc', 'cycle-implied': 'cycle', 'cycle-six': 'cycle-low', 'payout-mix': 'payout-grid', 'calc-L': 'calc', 'calc-ref': 'calc', 'calc-parts': 'calc-check', 'calc-money': 'calc', 'calc-pay': 'calc-cash', 'calc-buy': 'payout-buy', ...Object.fromEntries(['d1', 'd2', 'd3', 'd4', 'n1', 'n2', 'n4', 'v27', 'v28', 'fx'].map((k) => [`calc-${k}`, 'calc-price'])), 'price-gap': 'price-spot', 'price-dir': 'export-dir', 'price-server': 'price-spot', debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'today', 'today-num': 'today',  'today-duo': 'earn', 'stock-price': 'stock', 'payout-eq': 'payout-grid', 'payout-price': 'payout-grid', 'payout-rate': 'payout-grid', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'calc', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-flow': 'price-ladder', 'fab-tab': 'fab-line', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
+const MOVED = {__proto__: null, payout: 'payout-size', 'hbm-co': 'hbm-fc', 'earn-model': 'calc', 'payout-try': 'calc', 'stock-future': 'calc', 'stock-imp': 'earn-brokers', 'stock-px': 'calc', 'stock-late': 'calc', 'stock-after': 'calc', 'cycle-implied': 'cycle', 'cycle-six': 'cycle-low', 'cycle-map': 'cycle-phase', 'payout-mix': 'payout-grid', 'calc-L': 'calc', 'calc-ref': 'calc', 'calc-parts': 'calc-check', 'calc-money': 'calc', 'calc-pay': 'calc-cash', 'calc-buy': 'payout-buy', ...Object.fromEntries(['d1', 'd2', 'd3', 'd4', 'n1', 'n2', 'n4', 'v27', 'v28', 'fx'].map((k) => [`calc-${k}`, 'calc-price'])), 'price-gap': 'price-spot', 'price-dir': 'export-dir', 'price-server': 'price-spot', debate: 'today', demand: 'supply', 'today-sig': 'cycle', 'today-gap': 'today', 'today-num': 'today',  'today-duo': 'earn', 'stock-price': 'stock', 'payout-eq': 'payout-grid', 'payout-price': 'payout-grid', 'payout-rate': 'payout-grid', 'cycle-sig': 'cycle', 'price-now': 'price', 'price-nand': 'price-spot', 'demand-capex': 'supply-capex', 'demand-ocf': 'supply-ocf', 'supply-bal': 'supply', 'share-share': 'share', 'stock-scn': 'calc', 'stock-pbr': 'stock-tab', 'earn-mu': 'earn-peers', 'price-mom': 'price-ladder', 'price-flow': 'price-ladder', 'fab-tab': 'fab-line', ...Object.fromEntries(['rev', 'mix', 'spot', 'priced', 'roe', 'payout', 'hbm', 'bom', 'fund', 'china'].map((k) => [`debate-${k}`, `q-${k}`]))};
 $$('.ask[data-q]').forEach((e) => { e.id = `q-${e.dataset.q}`; });
 function toTop(el, quick) { const y = el.getBoundingClientRect().top + scrollY - (el.closest('#calc') && !wideNav.matches ? 78 : 14), far = y - scrollY; if (!quick && Math.abs(far) > 1400) scrollTo({top: y - Math.sign(far) * 360, behavior: 'auto'}); scrollTo({top: y, behavior: quick || still() ? 'auto' : 'smooth'}); }
 let since = 0, rest = 0; const seenAt = {}; const open = (hash, keep, y1 = 0) => {
