@@ -1,4 +1,4 @@
-(function(){var b='859055b0',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='b656e525',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 // ---------- 도구 ----------
 const M = window.MMcust, NS = 'http://www.w3.org/2000/svg', A = '삼성전자', B = 'SK하이닉스', COS = [['sec', A, 'a'], ['hyn', B, 'b']];
@@ -118,9 +118,11 @@ const TERMS = [['컨센서스', '여러 증권사 전망의 평균입니다.'], 
 
 // ---------- 문장 ----------
 const grew = (v, d = 1, up = '늘었습니다', dn = '줄었습니다') => `${n(Math.abs(v), d)}% ${v < 0 ? dn : up}`;
-const slot = (now) => { for (let i = 0; i < 9; i++) for (const h of [7, 12, 19]) { const k = new Date(now + 9 * 36e5 + i * 864e5), t = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), h - 9, 47); if (t > now && ![0, 6].includes(k.getUTCDay())) return t; } return now; };
+// 갱신하는 날과 시각: 평일 아침과 저녁, 토요일 아침. 오전에 수출이나 두 회사의 실적이 나오는 날은 점심에도 한다. 자동 갱신 지시문의 조건과 같아야 한다
+const runs = (now, i) => { const k = new Date(now + 9 * 36e5 + i * 864e5), w = k.getUTCDay(), d = k.toISOString().slice(0, 10), noon = D('calendar').some((r) => r.date === d && /수출입 동향|[0-9]일 수출|(삼성|하이닉스).*실적/.test(r.event)); return (w ? [7, ...(noon ? [12] : []), ...(w < 6 ? [19] : [])] : []).map((h) => Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), h - 9, 47)); };
+const slot = (now) => { for (let i = 0; i < 9; i++) { const t = runs(now, i).find((t) => t > now); if (t) return t; } return now; };
 // 이미 지난 갱신 시각 가운데 가장 늦은 것
-const slotBefore = (now) => { for (let i = 0; i < 9; i++) for (const h of [19, 12, 7]) { const k = new Date(now + 9 * 36e5 - i * 864e5), t = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), h - 9, 47); if (t <= now && ![0, 6].includes(k.getUTCDay())) return t; } return null; };
+const slotBefore = (now) => { for (let i = 0; i < 9; i++) { const t = runs(now, -i).reverse().find((t) => t <= now); if (t) return t; } return null; };
 const stamp = (t) => { const k = new Date(t + 9 * 36e5); return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${String(k.getUTCHours()).padStart(2, '0')}:${String(k.getUTCMinutes()).padStart(2, '0')}`; };
 const FAB = {sec: A, hyn: B, mu: '마이크론', kiox: '키옥시아·샌디스크', cxmt: 'CXMT(창신메모리)', ymtc: 'YMTC(양쯔메모리)', nanya: '난야'};
 const MK = {sec: A, hyn: B, mu: '마이크론', kiox: '키옥시아', cxmt: 'CXMT', ymtc: 'YMTC', nanya: '난야'};
