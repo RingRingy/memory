@@ -357,7 +357,9 @@ dash.calc('implied', {
 // plan = net income by year that replaces the consensus. Net cash also falls by an acquisition already agreed on (r.deal, paid in r.deal_year); equity does not.
 window.MMval = {
   all: (co) => ({b: D('valbase').find((r) => r.id === co), r: D('returns').find((r) => r.id === co), q: D('quotes').find((r) => r.ticker === (co === 'sec' ? '005930' : '000660')), rows: D('valuation').filter((r) => r.co === co && r.period !== 'ttm'), cons: D('cons'), rates: D('rates')}),
-  usual: (b) => b.coe || (b.id === 'sec' ? 12.3 : 15.7),
+  // The required return used when none is chosen: the rounded mean of three methods, set on 2026-12-31 and to be reviewed once a year after the final
+  // results at the end of January. valbase.coe is the long-run average a broker published. It is only shown for comparison
+  usual: (b) => (b.id === 'sec' ? 10 : 13),
   // what a holder still gets from this year's plan, won per share. The year-end dividend belongs to whoever held the share on the record date
   due: ({b, r, q}) => (r ? (window.MMpay.mid(r) / b.shares) * 1e4 - (r.exdate && q.asof >= r.exdate ? r.dps_last || 0 : 0) : 0),
   // cash left in the company earns the 10-year treasury yield after corporate tax
@@ -413,7 +415,7 @@ window.MMval = {
 window.MMpay.steps = (r) => { const p = (r && r.ratio) || 50, m = p < 70 ? 75 : Math.round((p + 100) / 2); return [['now', {pay: p}], ['mid', {pay: m}], ['full', {pay: 100}], ['all', {pay: 100, all: true}]]; };
 const payset = (b, valuation, quotes, returns, cons, rates) => ({b, r: returns.find((r) => r.id === b.id), q: quotes.find((r) => r.ticker === (b.id === 'sec' ? '005930' : '000660')), rows: valuation.filter((r) => r.co === b.id && r.period !== 'ttm'), cons, rates});
 dash.calc('after', {
-  title: '주가에 담긴 컨센서스 이후의 이익', description: '컨센서스가 나온 해까지 전망대로 벌고 환원한다고 할 때, 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 요구수익률과 환원 비율별로 거꾸로 구한 순이익(조 원)과 ROE(%)입니다. 과거 평균 요구수익률은 하나증권이 2010년 이후 PBR과 ROE로 구한 값입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates'],
+  title: '주가에 담긴 컨센서스 이후의 이익', description: '컨센서스가 나온 해까지 전망대로 벌고 환원한다고 할 때, 지금 주가가 되려면 그 뒤로 해마다 얼마를 벌어야 하는지 요구수익률과 환원 비율별로 거꾸로 구한 순이익(조 원)과 ROE(%)입니다. 요구수익률의 처음 값은 삼성전자 10%, SK하이닉스 13%입니다.', inputs: ['valbase', 'valuation', 'quotes', 'returns', 'cons', 'rates'],
   fn: (valbase, valuation, quotes, returns, cons, rates) => valbase.flatMap((b) => { const x = payset(b, valuation, quotes, returns, cons, rates); return ['avg', 10, 12, 15].flatMap((k) => window.MMpay.steps(x.r).map(([pay, o]) => { const v = window.MMval.after(x, {rate: k === 'avg' ? undefined : k, ...o}); return {key: `${b.id}-${k}-${pay}`, co: b.id, req: `${k}`, pay, pct: o.pay, rate: v.rate, from: v.from, ni: v.ni, biz: v.biz, side: v.side, roe: v.roe, book: v.book, cash: v.cash}; })); }),
 });
 dash.calc('payplan', {
