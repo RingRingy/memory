@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="9f572868">
+<html lang="ko" class="one" data-b="13825de2">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=b2430720">
+<link rel="stylesheet" href="style.css?v=57b53ccd">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -75,17 +75,17 @@
 </div>
 
 <div id="calc" role="tabpanel" aria-labelledby="t-calc" hidden>
-  <section class="board cx"><div class="bh"><h1 data-t="calch"></h1><p class="lead" data-t="cxlead"></p><p class="cap wideonly" data-t="cxhint"></p><div class="fitw"><p class="lab wideonly">두 회사를 한 번에 맞추기</p><div class="fit" role="group" aria-label="이 주가에 맞추기" data-v="cxfit"></div><p class="cap wideonly" data-t="cxfirst"></p></div></div>
-  <div class="bg"><div class="rc" role="group" aria-label="회사" data-v="cxco"></div><p class="nt1" data-t="cxgap"></p><div data-v="cxrul"></div><p class="c2"><span data-t="cxcap"></span></p></div>
+  <section class="board cx"><div class="bh"><h1 data-t="calch"></h1><p class="lead wideonly" data-t="cxlead"></p></div>
+  <div class="bg"><div class="rc" role="group" aria-label="계산한 주가" data-v="cxco"></div>
+  <div class="cqw"><p class="cqt">순이익 두 가지만 정하면 주가가 계산됩니다</p><div class="cq" data-v="cxin"></div><div class="cqd" data-v="cxdet"></div></div></div>
   <div class="st1" data-v="cxst"></div></section>
   <div class="cx-band" data-v="cxband"></div>
   <div class="bento">
-    <div class="col lf"><section class="s" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><details class="src"><summary>영업이익 전망과 기관 수</summary><p data-t="cxopsrc"></p></details><div data-v="cxg"></div><div data-v="cxrows" data-k="px"></div></section>
-    <section class="s" id="calc-more"><header><h2>더 자세히 정하고 확인하기</h2></header><div data-v="cxrows" data-k="more"></div></section></div>
-    <div class="col rt"><section class="s" id="calc-ladder"><header><h2 data-t="cxladh"></h2><p class="unit" data-t="cxladcap"></p></header><div data-v="cxlad"></div><button type="button" class="to" data-send>결과 보내기</button><p class="note" data-t="cxladnote"></p><div class="wideonly" data-v="cxset" data-k="all"></div></section></div>
+    <section class="s full" id="calc-ladder"><header><h2 data-t="cxladh"></h2><p class="unit" data-t="cxladcap"></p></header><div data-v="cxlad"></div><details class="src"><summary>가정마다의 뜻</summary><div data-v="cxdef"></div></details></section>
+    <section class="s" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><details class="src"><summary>영업이익 전망과 기관 수</summary><p data-t="cxopsrc"></p></details></section>
+    <section class="s" id="calc-more"><header><h2>계산 확인하기</h2></header><div data-v="cxrows"></div></section>
   </div>
 </div>
-
 <div id="news" role="tabpanel" aria-labelledby="t-news" hidden>
   <section class="board"><div class="bh"><h1 data-t="news"></h1></div><div class="bg"><div data-v="newsdots"></div><p class="cap" data-t="newscap"></p></div></section>
   <div class="bento newsbody">
@@ -424,27 +424,23 @@
 <p>낸드 신호는 낸드 전체의 수출가격으로 판단하므로, 기업용 SSD의 가격만 내리면 켜지지 않을 수 있습니다. HBM은 달마다 공개되는 가격이 없어 신호에 넣지 못했습니다.</p>
 <p>과거 통계는 독립된 사이클이 네다섯 번뿐이어서 오차가 큽니다. 지금은 D램 가격이 오른 폭과 주가가 내린 폭이 모두 2010년 이후의 범위를 벗어나 있습니다. 화면의 숫자는 반올림한 값이어서, 더하면 합계와 1 정도 차이가 날 수 있습니다.</p>
 </section>
-<section class="dt" id="calc-price" data-in="calc" data-h="메모리 가격으로 정하기" data-x="1">
-<div class="lv0" data-v="cxlive"></div><p class="d">위의 주가는 고른 가정이 모두 맞을 때의 값이며 예측이 아닙니다. 증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다. 전망이 있는 해의 이익만 달라지고, 그 뒤 해마다 버는 이익은 계산 화면에서 정한 금액을 그대로 씁니다.</p>
-<div class="way" role="group" aria-label="가격의 흐름" data-v="cxway"></div><p class="unit" data-t="cxwaysay"></p>
+<section class="dt" id="calc-set" data-in="calc" data-h="세부 가정" data-x="1">
+<div class="lv0" data-v="cxlive"></div><p class="d">처음 값을 그대로 두어도 됩니다. 이름 아래에는 그 값을 바꾸면 주가가 얼마나 달라지는지 적었습니다.</p>
+<details class="cac" id="cx-cash"><summary><span>쌓인 현금을 받는 때<small data-t="cxi-cash"></small></span><b data-t="cxv-cash"></b></summary><div><p class="d" data-t="cxcashsay"></p><div data-v="cxcash"></div><p class="note">일찍 받는다고 볼수록 계산한 주가가 높아집니다. 밸류·환원 화면의 계산은 ‘회사에 남겨 둔다’를 기준으로 합니다.</p></div></details>
+<details class="cac" id="cx-rate"><summary><span>요구수익률<small data-t="cxi-rate"></small></span><b data-t="cxv-rate"></b></summary><div><p class="d">주주가 위험을 감수하는 대신 한 해에 바라는 수익률입니다. 높게 잡을수록 나중에 벌 돈을 더 적은 금액으로 바꾸므로 계산한 주가가 내려갑니다. 이만큼의 수익을 보장한다는 뜻이 아닙니다.</p><div data-v="cxs" data-k="ks,kh"></div><p class="note" data-t="cxratesrc"></p></div></details>
+<details class="cac" id="cx-pay"><summary><span>환원 비율<small data-t="cxi-pay"></small></span><b data-t="cxv-pay"></b></summary><div data-v="cxs" data-k="pay"></div></details>
+<details class="cac" id="cx-price"><summary><span>메모리 가격, 출하, 환율<small data-t="cxi-price"></small></span><b data-t="cxv-price"></b></summary><div><p class="d">계산 화면의 ‘급락’, ‘하락’, ‘상승’도 이 값을 바꾸어 구한 이익입니다. 증권사 이익 전망에는 메모리 가격이 함께 나오지 않습니다. 그래서 트렌드포스와 옴디아의 전망에 맞춘 가격에서 시작하고, 가격을 바꾼 만큼만 증권사 전망에 더하거나 뺍니다. 두 회사에 함께 적용합니다.</p>
 <div data-v="cxs" data-k="d1,d2,d3"></div><div class="gap20" data-v="cxpxr"></div>
-<details class="sub"><summary>낸드와 2026년 4분기 가격</summary><div data-v="cxs" data-k="d4,n4,n1,n2"></div></details>
+<details class="sub"><summary data-t="cxnand"></summary><div data-v="cxs" data-k="d4,n4,n1,n2"></div></details>
 <details class="sub" id="cx-ship"><summary>출하와 환율</summary><div data-v="cxs" data-k="v27,v28,fx"></div></details>
 <details class="sub"><summary>과거의 가격과 비교하기</summary><p class="unit" data-t="cxpxsay"></p><div data-v="cxpx"></div></details>
-<details class="sub"><summary>가격, 출하, 환율에 따라 달라지는 이익</summary><div data-v="msens"></div></details>
-</section>
-<section class="dt" id="calc-rate" data-in="calc" data-h="요구수익률" data-x="1">
-<div class="lv0" data-v="cxlive"></div><p class="d">주주가 위험을 감수하는 대신 한 해에 바라는 수익률입니다. 높게 잡을수록 나중에 벌 돈을 더 적은 금액으로 바꾸므로 계산한 주가가 내려갑니다. 이만큼의 수익을 보장한다는 뜻이 아닙니다.</p>
-<div data-v="cxs" data-k="ks,kh"></div><p class="note" data-t="cxratesrc"></p>
-<details class="sub"><summary>요구수익률과 이익에 따른 주가</summary><p class="unit">표 안의 숫자는 위쪽의 순이익과 왼쪽의 요구수익률로 계산한 주가(만&nbsp;원)입니다. 노란 칸은 지금 가정과 그때의 주가입니다.</p><div data-v="cxgrid"></div></details>
-</section>
-<section class="dt" id="calc-cash" data-in="calc" data-h="쌓인 현금과 환원 비율" data-x="1">
-<div class="lv0" data-v="cxlive"></div><p class="d" data-t="cxcashsay"></p><div data-v="cxcash"></div><p class="note">일찍 받는다고 볼수록 계산한 주가가 높아집니다. 밸류·환원 화면의 계산은 ‘회사에 남겨 둔다’를 기준으로 합니다.</p>
-<div class="gap20" data-v="cxs" data-k="pay"></div>
+<details class="sub"><summary>가격, 출하, 환율에 따라 달라지는 이익</summary><div data-v="msens"></div></details></div></details>
+<div class="cacr" data-v="cxres"></div>
 </section>
 <section class="dt" id="calc-check" data-in="calc" data-h="계산 과정 확인하기" data-x="1">
 <p class="d">줄마다의 주당 금액을 더하면 계산한 주가가 됩니다. 나중에 받는 돈은 요구수익률만큼 줄여 지금 가치로 바꾸었습니다.</p><div data-v="cxcheck"></div>
 <p class="note"><span data-t="cxpartsh"></span> <span data-t="cxper"></span></p>
+<details class="sub"><summary>요구수익률과 이익에 따른 주가</summary><p class="unit">표 안의 숫자는 위쪽의 순이익과 왼쪽의 요구수익률로 계산한 주가(만&nbsp;원)입니다. 노란 칸은 지금 가정과 그때의 주가입니다.</p><div data-v="cxgrid"></div></details>
 </section>
 <section class="dt prose" id="calc-how" data-in="calc" data-h="계산 방법과 한계" data-x="1">
 <details class="sub"><summary>주가</summary><div><p data-t="how4"></p></div></details>
@@ -457,9 +453,6 @@
 <section class="dt" id="calc-mine" data-in="calc" data-h="가격 직접 넣기" data-x="1">
 <p class="d" data-t="cxminesay"></p><div data-v="cxbuy"></div>
 </section>
-<section class="dt" id="calc-set" data-in="calc" data-h="바꾼 값" data-x="1">
-<div class="lv0" data-v="cxlive"></div><div data-v="cxset"></div>
-</section>
 <section class="dt" id="calc-got" data-in="calc" data-h="받은 계산" data-x="1">
 <div data-v="cxgot"></div>
 </section>
@@ -469,7 +462,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=7c4b1f9b"></script>
-<script src="app.js?v=111d3dcc"></script>
-<script src="views.js?v=4b484582"></script>
+<script src="app.js?v=efc6c259"></script>
+<script src="views.js?v=7c1e8774"></script>
 </body>
 </html>
