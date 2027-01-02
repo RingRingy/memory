@@ -1,4 +1,4 @@
-(function(){var b='e0f8423a',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='43d5a827',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -2185,13 +2185,13 @@ const paint = (root) => { $$('[data-grow]', root).forEach((e) => { delete e.data
 // 넓은 화면에서 나란히 놓인 상자의 높이가 다르면 낮은 쪽의 아래가 빈다. 접어 둔 설명을 펴고, 그림, 막대 간격, 줄 사이, 문단 사이의 순서로 늘려 높이를 맞춘다
 const room = (e) => { const s = getComputedStyle(e), k = [...e.children].filter((c) => c.offsetHeight), z = k.pop(); if (!z) return 0; const y = z.getBoundingClientRect(); return e.getBoundingClientRect().bottom - parseFloat(s.paddingBottom) - y.bottom + (s.display === 'flex' && k.length ? Math.max(0, y.top - last(k).getBoundingClientRect().bottom - 16) : 0); };
 const fill = (e) => {
-  let g = room(e); if (g < 6) return; const x = $('[data-v]', e) || e, f = $('[data-flex]', e), d = $('details[data-fill]:not([open])', e);
+  let g = room(e); if (g < 6) return; const x = $('[data-v]', e) || e, f = $('[data-flex]', e), d = $('details[data-fill]:not([open],[data-mine])', e);
   if (d) { const h = e.offsetHeight; d.open = true; d.dataset.auto = '1'; if (e.offsetHeight > h + 1) { d.open = false; delete d.dataset.auto; } g = room(e); }
-  if (f && g >= 14) { f.dataset.grow = Math.min(170, Math.floor(g)); draw(f.dataset.v); g = room(e); }
-  const k = f ? 0 : $$('.bar', x).length; if (k && g >= 6) { x.style.setProperty('--air', `${Math.min(10, g / k / 2).toFixed(1)}px`); g = room(e); }
+  if (f && g >= 14) { f.dataset.grow = Math.min(240, Math.floor(g)); draw(f.dataset.v); g = room(e); }
+  const k = f ? 0 : $$('.bar', x).length; if (k && g >= 6) { x.style.setProperty('--air', `${Math.min(12, g / k / 2).toFixed(1)}px`); g = room(e); }
   const R = ($('table', x) ? $$('tbody tr', x) : $$(':scope>ul>li', x)).filter((r) => r.offsetHeight);
-  if (R.length > 2 && g >= 6) { const a = Math.min(9, g / R.length / 2); R.forEach((r) => (r.tagName === 'TR' ? [...r.children] : [r]).forEach((c) => { const s = getComputedStyle(c), u = parseFloat(s.paddingTop), w = parseFloat(s.paddingBottom); c.style.paddingTop = `${u + a}px`; c.style.paddingBottom = `${w + a}px`; c.dataset.pd = '1'; })); g = room(e); }
-  if (g < 6) return; const q = [...e.children].filter((c) => c.offsetHeight).length - 1 + $$(':scope>.wsy>p+p,:scope>[data-v]>.b100+.b100', e).length; if (q > 0) { e.classList.add('sp'); e.style.setProperty('--sp', `${Math.min(20, g / q).toFixed(1)}px`); }
+  if (R.length > 2 && g >= 6) { const a = Math.min(11, g / R.length / 2); R.forEach((r) => (r.tagName === 'TR' ? [...r.children] : [r]).forEach((c) => { const s = getComputedStyle(c), u = parseFloat(s.paddingTop), w = parseFloat(s.paddingBottom); c.style.paddingTop = `${u + a}px`; c.style.paddingBottom = `${w + a}px`; c.dataset.pd = '1'; })); g = room(e); }
+  if (g < 6) return; const q = [...e.children].filter((c) => c.offsetHeight).length - 1 + $$(':scope>.wsy>p+p,:scope>[data-v]>.b100+.b100,:scope>[data-v]>*+.to', e).length; if (q > 0) { e.classList.add('sp'); e.style.setProperty('--sp', `${Math.min(40, g / q).toFixed(1)}px`); }
 };
 // 맨 위의 판에서 오른쪽 그림이 왼쪽 글보다 높으면 그만큼 그림을 낮춘다. 그림은 220px보다 낮추지 않는다
 const trim = (B) => { const x = B && $('.bg>[data-flex]', B), c = x && $('.bg>.cap', B), h = c && x.getBoundingClientRect(); if (!h || c.getBoundingClientRect().left > h.left - 9) return; const over = Math.floor(h.height - $('.bh', B).offsetHeight - 26 - c.offsetHeight), t = Math.min(over, $('svg', x).clientHeight - 220); if (t > 6) { x.dataset.grow = -t; draw(x.dataset.v); } };
@@ -2202,11 +2202,14 @@ const fit = (p) => {
   if (w && w.firstChild) { const at = (k) => { w.style.gridTemplateColumns = `minmax(0,${k}fr) minmax(0,1fr)`; return w.offsetHeight; }, K = [1, 1.07, 1.14, 1.21, .93, .86], H = K.map(at), k = K[H.indexOf(Math.min(...H))]; at(k); if (k !== 1) draw('ways'); }
 };
 const panel = () => $('main>[role=tabpanel]:not([hidden])');
-// 선택 단추를 누르면 그 상자의 글과 그림이 바뀌므로, 옆 상자와의 높이를 다시 맞춘다. 누른 단추의 초점은 그대로 둔다
-$('main').addEventListener('click', (e) => {
-  if (!wideNav.matches || !e.target.closest('.seg button,.chip')) return; const p = panel(), i = $$('button', p).indexOf(document.activeElement);
-  $$('[data-grow]', p).forEach((x) => { delete x.dataset.grow; draw(x.dataset.v); }); fit(p); const b = $$('button', p)[i]; if (b && b !== document.activeElement) b.focus({preventScroll: true});
-});
+// 선택 단추를 누르거나 접힌 설명을 여닫으면 그 상자의 높이가 바뀌므로, 옆 상자와의 높이를 다시 맞춘다. 누른 것의 초점과 화면에서의 자리는 그대로 둔다
+let top0 = 0; const even = (x) => {
+  const p = panel(), i = $$('button', p).indexOf(document.activeElement); $$('[data-grow]', p).forEach((e) => { delete e.dataset.grow; draw(e.dataset.v); }); fit(p);
+  const b = $$('button', p)[i], z = x.isConnected ? x : b, d = z ? z.getBoundingClientRect().top - top0 : 0; if (b && b !== document.activeElement) b.focus({preventScroll: true}); if (Math.abs(d) > 1) scrollBy({top: d, behavior: 'instant'});
+};
+$('main').addEventListener('click', (e) => { const x = e.target.closest('summary,.seg button,.chip'); if (x) top0 = x.getBoundingClientRect().top; }, true);
+// 직접 여닫은 설명(mine)은 fill이 다시 펴거나 접지 않는다. 여닫은 뒤의 높이는 아래의 toggle에서 맞춘다
+$('main').addEventListener('click', (e) => { const x = e.target.closest('summary,.seg button,.chip'); if (!x) return; if (x.matches('summary')) { x.parentElement.dataset.mine = '1'; delete x.parentElement.dataset.auto; } else if (wideNav.matches) even(x); });
 
 // ---------- 용어 풀이: 화면마다 처음 나온 말에만 점선 밑줄을 긋는다 ----------
 let glossed = 0;
@@ -2233,7 +2236,7 @@ sh.addEventListener('close', () => { if (sh.open) { popping = false; return; } i
 $('.shx').addEventListener('click', () => sh.close()); $('.shf button').addEventListener('click', () => sh.close()); let down1 = null; sh.addEventListener('pointerdown', (e) => { down1 = e.target; }); sh.addEventListener('click', (e) => { if (e.target === sh && down1 === sh) sh.close(); }); // 창 안의 글을 끌어 고르다가 밖에서 손을 떼면 닫지 않는다
 // 창의 머리를 아래로 끌어 내려도 닫힌다
 let pull = null; $('.shh').addEventListener('touchstart', (e) => { pull = wideNav.matches ? null : e.touches[0].clientY; }, {passive: true}); $('.shh').addEventListener('touchmove', (e) => { if (pull === null) return; sh.style.transform = `translateY(${Math.max(0, e.touches[0].clientY - pull)}px)`; }, {passive: true}); $('.shh').addEventListener('touchend', (e) => { if (pull === null) return; const d = e.changedTouches[0].clientY - pull; pull = null; if (d > 90) sh.close(); else sh.style.transform = ''; });
-document.addEventListener('toggle', (e) => { const x = e.target; if (x.matches && x.matches('details') && x.open) { $$('[data-t]', x).forEach((v) => say(v.dataset.t)); $$('[data-v]', x).forEach((v) => draw(v.dataset.v)); ranges(); gloss(); } }, true);
+document.addEventListener('toggle', (e) => { const x = e.target; if (!x.matches || !x.matches('details')) return; if (x.open) { $$('[data-t]', x).forEach((v) => say(v.dataset.t)); $$('[data-v]', x).forEach((v) => draw(v.dataset.v)); ranges(); gloss(); } if (x.dataset.mine && wideNav.matches && x.closest('main .bento>.s:not(.full)')) even($('summary', x)); }, true);
 document.addEventListener('click', (e) => { const x = e.target.closest('[data-open],[data-go],[data-hop]'); if (!x) return; if (x.dataset.hop) { hop(x.dataset.hop); return; } if (x.dataset.open) show(x.dataset.open); else go(x.dataset.go); unfold(x.dataset.at); });
 // 창 안에 접어 둔 칸을 펴고 그 자리로 내려간다
 const unfold = (id) => { const e = id && document.getElementById(id); if (!e) return; for (let p = e; p; p = p.parentElement && p.parentElement.closest('details')) p.open = true; requestAnimationFrame(() => requestAnimationFrame(() => e.scrollIntoView({block: 'start'}))); };

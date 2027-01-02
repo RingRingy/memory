@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="e0f8423a">
+<html lang="ko" class="one" data-b="43d5a827">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=52608208">
+<link rel="stylesheet" href="style.css?v=1ab86353">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -111,10 +111,10 @@
   <div class="bento">
     <section class="s" id="stock-val"><header><h2 data-t="valh"></h2><p class="unit" data-t="valcap"></p></header><div data-v="pxval"></div><details class="src"><summary>계산 방법과 출처</summary><p data-t="valnote"></p><p data-t="valsrc"></p></details><button type="button" class="to" data-open="stock-tab">PBR과 PER 자세히 보기</button></section>
     <section class="s" id="stock-ret"><header><h2 data-t="mixh"></h2><p class="unit" data-t="mixcap"></p></header><div data-v="mix"></div><details class="src"><summary>환원 정책과 출처</summary><p data-t="mixsrc"></p></details><button type="button" class="to" data-open="payout-buy">자사주 매입·소각 자세히 보기</button></section>
-    <section class="s full" id="payout-size"><header><h2 data-t="payhead"></h2><p class="unit" data-t="paycap"></p></header><div data-v="paybars"></div><p class="note" data-t="paynote"></p><details class="src"><summary>계산 방법과 출처</summary><p data-t="paysizenote"></p></details></section>
+    <section class="s" id="payout-size"><header><h2 data-t="payhead"></h2><p class="unit" data-t="paycap"></p></header><div data-v="paybars"></div><p class="note" data-t="paynote"></p><details class="src"><summary>계산 방법과 출처</summary><p data-t="paysizenote"></p></details></section>
     <section class="s" id="stock-div"><header><h2 data-t="divh"></h2><p class="unit" data-t="divcap"></p></header><div data-v="divs"></div><p class="note" data-t="divnote"></p></section>
-    <section class="ask" data-v="ask" data-q="priced"></section>
-    <section class="ask" data-v="ask" data-q="roe"></section>
+    <section class="ask full" data-v="ask" data-q="priced"></section>
+    <section class="ask full" data-v="ask" data-q="roe"></section>
     <section class="ask full" data-v="ask" data-q="payout"></section>
     <div class="more-of" data-of="stock"></div>
   </div>
@@ -161,8 +161,8 @@
     <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div><p class="note" data-t="ocfmem"></p></section>
     <section class="s" id="supply-rpo"><header><h2 data-t="rpoh"></h2><p class="unit" data-t="rpocap"></p></header><div data-v="rpo"></div><p class="note" data-t="rposay"></p><details class="src"><summary>집계 기준과 출처</summary><p data-t="rposrc"></p></details></section>
     <section class="s" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src" data-fill="1"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
-    <section class="ask" data-v="ask" data-q="fund"></section>
-    <section class="ask" data-v="ask" data-q="bom"></section>
+    <section class="ask full" data-v="ask" data-q="fund"></section>
+    <section class="ask full" data-v="ask" data-q="bom"></section>
     <div class="more-of" data-of="supply"></div>
   </div>
 </div>
@@ -172,7 +172,7 @@
   <div class="bento">
     <section class="s" id="hbm-part"><header><h2 data-t="hbmparth"></h2><p class="unit" data-t="hbmpartcap"></p></header><div data-v="hbmpart"></div><div class="d wsy" data-t="hbmpartsay"></div><details class="src"><summary>출처</summary><p data-t="hbmpartsrc"></p></details></section>
     <section class="ask full" data-v="hbmask" data-q="hbm"></section>
-    <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmbuy"></div><div class="d wsy" data-t="hbmwhosay"></div><details class="src"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
+    <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmbuy"></div><div class="d wsy" data-t="hbmwhosay"></div><details class="src" data-fill="1"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
     <section class="s" id="hbm-next" data-v="hbmnext"></section>
     <div class="more-of" data-of="hbm"></div>
   </div>
@@ -462,7 +462,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=c0e0891a"></script>
-<script src="views.js?v=91dcb7b5"></script>
+<script src="app.js?v=b157834a"></script>
+<script src="views.js?v=d4c69ca7"></script>
 </body>
 </html>
