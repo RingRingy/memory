@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="6cf3d24c">
+<html lang="ko" class="one" data-b="787c9fda">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -131,9 +131,7 @@
 <div id="export" role="tabpanel" aria-labelledby="t-export" hidden>
   <section class="board"><div class="bh"><h1 data-t="export"></h1><p class="lead" data-t="exportlead"></p></div><div class="bg"><div data-v="items"></div><p class="cap">품목별 월 수출액, 단위: 억 달러. 자료: 관세청</p></div></section>
   <div class="bento">
-    <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit" data-t="semicap"></p></header><div data-v="semi"></div></section>
-    <section class="s" id="export-unit"><header><h2 data-t="unith"></h2><p class="unit" data-t="unitcap"></p></header><div data-v="unit"></div><p class="note" data-t="unitsay"></p></section>
-    <section class="s" id="export-dir"><header><h2 data-t="dirh"></h2><p class="unit" data-t="dircap"></p></header><div data-v="dirbars"></div></section>
+    <section class="s" id="export-semi"><header><h2 data-t="semih"></h2><p class="unit" data-t="semicap"></p></header><div data-v="semi"></div><p class="note" data-t="semisay"></p></section>
     <section class="s" id="export-pv"><header><h2 data-t="pvh"></h2><p class="unit" data-t="pvcap"></p></header><div data-v="pv"></div><p class="note" data-t="pvsay"></p></section>
   </div>
 </div>
@@ -141,7 +139,7 @@
 <div id="supply" role="tabpanel" aria-labelledby="t-supply" hidden>
   <section class="board"><div class="bh"><h1 data-t="supply"></h1><p class="lead" data-t="supplylead"></p></div><div class="bg"><div data-v="scales"></div><p class="cap" data-t="scalecap"></p></div></section>
   <div class="bento">
-    <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit">회사들이 발표한 분기 설비투자, 단위: 억 달러</p></header><div data-v="capex"></div><button type="button" class="to" data-open="demand-plan">회사별 투자 계획 보기</button></section>
+    <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit" data-t="capexcap"></p></header><div data-v="capex"></div><p class="note" data-t="capexsay"></p><button type="button" class="to" data-open="demand-plan">회사별 투자 계획 보기</button></section>
     <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div><p class="note" data-t="ocfmem"></p></section>
     <section class="s" id="supply-rpo"><header><h2 data-t="rpoh"></h2><p class="unit" data-t="rpocap"></p></header><div data-v="rpo"></div><p class="note" data-t="rposay"></p></section>
     <section class="s" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><p class="note" data-t="invpast"></p></section>
@@ -215,7 +213,7 @@
 <section class="dt" id="earn-year" data-in="earn" data-h="연도별 실적과 컨센서스">
 <p class="d" data-t="yearsay"></p><div data-v="annual"></div>
 </section>
-<section class="dt stackv" id="earn-now" data-in="earn" data-h="수출로 계산한 이번 분기 매출">
+<section class="dt stackv" id="earn-now" data-in="earn" data-h="수출로 계산한 분기 매출">
 <div><p class="d" data-t="nowcast"></p><div data-v="nowcast"></div></div>
 </section>
 <section class="dt stackv" id="stock-mkt" data-in="today" data-h="왜 내렸나" data-x="1">
@@ -284,7 +282,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=4735b523"></script>
-<script src="views.js?v=59e4a176"></script>
+<script src="app.js?v=5a13bf1d"></script>
+<script src="views.js?v=16326dbe"></script>
 </body>
 </html>
