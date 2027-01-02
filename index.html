@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="43d5a827">
+<html lang="ko" class="one" data-b="7b184d5c">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=1ab86353">
+<link rel="stylesheet" href="style.css?v=199dcffd">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -65,7 +65,7 @@
     <section class="s full" id="today-brief"><header class="hr"><h2 data-t="briefh"></h2><p data-t="briefat"></p></header><p class="us" data-t="usline"></p><div data-v="brief3"></div></section>
     <section class="s" id="today-why"><header><p class="kick">왜 내렸나</p><h2 data-t="whyh"></h2><p class="unit" data-t="whyunit"></p></header><div data-v="whybars" data-flex="1"></div><div data-v="whytop"></div><p class="hc" data-t="whysay"></p><button type="button" class="to" data-open="stock-mkt">왜 내렸는지 더 보기</button></section>
     <section class="s" id="today-two"><header><p class="kick">두 시각</p><h2 data-t="twoh"></h2><p class="unit" data-t="twosay"></p></header><div data-v="two"></div></section>
-    <section class="s full" id="today-way"><header><p class="kick">다시 오를까</p><h2 data-t="turnh"></h2><p class="unit" data-t="turnunit"></p></header><div data-v="turn"></div><p class="hc" data-t="wayend"></p><button type="button" class="to" data-go="cycle-ways">과거에 다시 오른 길 자세히 보기</button></section>
+    <section class="s full" id="today-way"><header><p class="kick">다시 오를까</p><h2 data-t="turnh"></h2><p class="unit" data-t="turnunit"></p></header><div data-v="turn"></div><p class="hc" data-t="wayend"></p><button type="button" class="to" data-go="cycle-seq">과거 다섯 번과 견주어 보기</button></section>
     <section class="s" id="today-in"><header><p class="kick">담긴 이익</p><h2 data-t="inh"></h2><p class="unit" data-t="inunit"></p></header><div data-v="inbar"></div><p class="hc" data-t="insay"></p><button type="button" class="to" data-go="calc">이익을 바꾸어 주가 계산하기</button></section>
     <section class="s" id="today-next"><header><p class="kick">확인할 날</p><h2 data-t="nexth"></h2><p class="unit" data-t="nextsay"></p></header><div data-v="watch"></div></section>
     <section class="s wideonly" id="today-px"><header><p class="kick">목표주가와 배당</p><h2 data-t="pxh"></h2><p class="unit" data-t="pxunit"></p></header><div data-v="tdv"></div></section>
@@ -121,12 +121,12 @@
 </div>
 
 <div id="cycle" role="tabpanel" aria-labelledby="t-cycle" hidden>
-  <section class="board"><div class="bh"><h1 data-t="cycle"></h1><p class="cap sigc" data-t="sigcap"></p><div id="cycle-side"></div></div><div class="bg"><div data-v="chips"></div></div></section>
+  <section class="board"><div class="bh"><h1 data-t="fallh"></h1><p class="lead" data-t="fallsay"></p></div><div class="bg"><div data-v="falls"></div><p class="cap" data-t="fallcap"></p></div></section>
   <div class="bento">
-    <section class="s full" id="cycle-sig"><header><h2 data-t="sigh"></h2><p class="unit" data-t="sigunit"></p></header><div class="sg2"><div data-v="sigline"></div><div><div data-v="sigband"></div></div></div><p class="hc" data-t="sigstock"></p></section>
-    <section class="s full" id="cycle-ways"><header><h2 data-t="wayh"></h2><p class="unit" data-t="wayunit"></p></header><div data-v="ways"></div><p class="hc" data-t="wayend"></p></section>
-    <section class="s" id="cycle-phase"><header><h2 data-t="phaseh"></h2><p class="unit">배경색은 D램 수출가격의 3개월 변화율로 나눈 국면이고, 선은 두 회사의 월말 주가(원)입니다. 같은 비율로 오르면 같은 높이로 보이는 눈금입니다.</p></header><div data-v="phase"></div></section>
-    <section class="s" id="cycle-seq"><header><h2 data-t="seqh"></h2><p class="unit" data-t="sequnit"></p></header><div data-v="seq"></div><p class="note" data-t="seqsay"></p><details class="src"><summary>고점과 저점을 정한 방법</summary><p>한국은행 D램 수출물가지수가 사이클마다 가장 높았던 달과 그 뒤 가장 낮았던 달을 찾았습니다. 같은 값이 이어지면 마지막 달을 씁니다. 주가는 삼성전자와 SK하이닉스의 월말 종가를 그 사이클의 최고값에 대한 비율로 바꾼 뒤 평균했습니다. 다섯 번뿐이므로 확률이 아니라 과거의 경향으로 보셔야 합니다.</p></details></section>
+    <section class="s full" id="cycle-seq"><header><p class="kick">고점과 저점 때의 이익</p><h2 data-t="seqh"></h2><p class="unit" data-t="sequnit"></p></header><div data-v="seq"></div><p class="hc" data-t="seqsay"></p><details class="src"><summary>분기별 숫자와 출처</summary><div data-v="seqtab"></div><div data-v="seqsrc"></div></details></section>
+    <section class="s full" id="cycle-when"><header><p class="kick">이번에 예상되는 날짜</p><h2 data-t="whenh"></h2><p class="unit" data-t="whenunit"></p></header><div class="wn2"><div data-v="whenline"></div><div data-v="whenlist"></div></div><details class="src"><summary>읽을 때 주의할 점과 출처</summary><div data-v="whensrc"></div></details></section>
+    <section class="s full" id="cycle-diff"><header><p class="kick">이번에 다른 점</p><h2 data-t="difh"></h2><p class="unit" data-t="difunit"></p></header><div data-v="differ"></div><details class="src"><summary>계산 방법과 출처</summary><div data-v="difsrc"></div></details></section>
+    <section class="s full" id="cycle-sig"><header><p class="kick">지금 켜진 신호</p><h2 data-t="cycle"></h2><p class="unit" data-t="sigcap"></p></header><div class="sg3"><div data-v="chips"></div><div id="cycle-side"></div></div></section>
     <div class="more-of" data-of="cycle"></div>
   </div>
 </div>
@@ -288,7 +288,8 @@
 <div data-v="rel"></div>
 </section>
 <section class="dt" id="cycle-rules" data-in="cycle" data-h="업황 신호의 과거 기록과 기준">
-<div data-v="rules"></div>
+<h3 class="big3" data-t="sigh"></h3><p class="d" data-t="sigunit"></p><div data-v="sigline"></div><div class="gap20" data-v="sigband"></div><p class="note" data-t="sigstock"></p>
+<div class="gap28" data-v="rules"></div>
 </section>
 <section class="dt" id="cycle-low" data-in="cycle" data-h="과거 주가 저점 때의 업황">
 <p class="d" data-t="lowh"></p><div data-v="lows"></div><p class="note" data-t="lownote"></p>
@@ -297,6 +298,7 @@
 </section>
 <section class="dt" id="cycle-past" data-in="cycle" data-h="과거 사이클과 비교">
 <p class="d" data-t="past"></p><div aria-label="회사" class="seg" data-co="peak" role="group"></div><div class="stackv"><div><p class="unit">월말 종가의 고점을 100으로 놓은 지수입니다. ↑는 160을 넘어 더 올랐다는 뜻입니다.</p><div data-v="peakchart"></div></div><div data-v="peaktable"></div></div>
+<h3 class="big3 gap28" data-t="phaseh"></h3><p class="unit">배경색은 D램 수출가격의 3개월 변화율로 나눈 국면이고, 선은 두 회사의 월말 주가(원)입니다. 같은 비율로 오르면 같은 높이로 보이는 눈금입니다.</p><div data-v="phase"></div>
 </section>
 <section class="dt" id="cycle-lead" data-in="cycle" data-h="먼저 움직인 지표">
 <p class="d" data-t="lead1"></p><div data-v="lead"></div><p class="note">2010년 이후의 월별 자료로, 주가와 지표를 같은 길이(3개월, 6개월, 12개월)의 변화율로 바꾸어 두 값이 가장 비슷하게 움직이는 시차를 찾았습니다. 상관계수는 1에 가까울수록 함께 움직였다는 뜻입니다. 관계가 약한 지표는 시차를 적지 않았습니다. 독립된 사이클은 네다섯 번뿐이므로 확률이 아니라 과거의 경향으로 보셔야 합니다.</p>
@@ -462,7 +464,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=b157834a"></script>
-<script src="views.js?v=d4c69ca7"></script>
+<script src="app.js?v=58a21568"></script>
+<script src="views.js?v=aaa634dd"></script>
 </body>
 </html>
