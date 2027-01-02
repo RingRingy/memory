@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="787c9fda">
+<html lang="ko" class="one" data-b="984a9db9">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=5ebf6986">
+<link rel="stylesheet" href="style.css?v=7a80d0cc">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -116,7 +116,7 @@
     <section class="s full" id="cycle-seq"><header><p class="kick">고점과 저점 때의 이익</p><h2 data-t="seqh"></h2><p class="unit" data-t="sequnit"></p></header><div data-v="seq"></div><p class="hc" data-t="seqsay"></p></section>
     <section class="s full" id="cycle-when"><header><p class="kick">이번에 예상되는 날짜</p><h2 data-t="whenh"></h2><p class="unit" data-t="whenunit"></p></header><div class="wn2"><div data-v="whenline"></div><div data-v="whenlist"></div></div></section>
     <section class="s full" id="cycle-diff"><header><p class="kick">이번에 다른 점</p><h2 data-t="difh"></h2><p class="unit" data-t="difunit"></p></header><div data-v="differ"></div></section>
-    <section class="s full" id="cycle-sig"><header><p class="kick">지금 켜진 신호</p><h2 data-t="cycle"></h2><p class="unit" data-t="sigcap"></p></header><div class="sg3"><div data-v="chips"></div><div id="cycle-side"></div></div><button type="button" class="to" data-open="cycle-rules">신호가 켜진 뒤의 과거 기록</button></section>
+    <section class="s full" id="cycle-sig"><header><p class="kick">지금 켜진 신호</p><h2 data-t="cycle"></h2><p class="unit" data-t="sigcap"></p></header><div class="sg3"><div data-v="chips"></div><div id="cycle-side"></div></div><button type="button" class="to" data-open="cycle-rules">과거 주가 저점과 비교하기</button></section>
   </div>
 </div>
 
@@ -229,8 +229,9 @@
 <div><h3 class="big3" data-t="bbh"></h3><p class="d" data-t="bbsay"></p><div data-v="bblog"></div></div>
 <div><h3 class="big3">앞으로 없앨 수 있는 주식</h3><p class="d" data-t="paybuysay"></p><div data-v="paybuy"></div></div>
 </section>
-<section class="dt" id="cycle-rules" data-in="cycle" data-h="신호가 켜진 뒤의 과거 기록">
-<h3 class="big3" data-t="sigh"></h3><p class="d" data-t="sigunit"></p><div data-v="sigline"></div><div class="gap20" data-v="sigband"></div><p class="note" data-t="sigstock"></p>
+<section class="dt stackv" id="cycle-rules" data-in="cycle" data-h="과거 주가 저점과 비교">
+<div><h3 class="big3" data-t="sigh"></h3><p class="d" data-t="sigunit"></p><div data-v="siglow"></div><p class="note" data-t="sigrest"></p></div>
+<div data-v="sigleft"></div>
 </section>
 <section class="dt" id="price-long" data-in="price" data-h="2030년까지의 D램 가격 전망">
 <h3 class="big3">D램 평균 가격(HBM 포함)</h3><p class="d" data-t="omdia"></p><div data-k="asp" data-v="omdia"></div><p class="note" data-t="omdianote"></p><div class="gap28" data-v="px28l"></div>
@@ -246,7 +247,7 @@
 </section>
 <section class="dt prose" id="method-how" data-in="method" data-h="계산 방법과 한계" data-x="1">
 <div><h3>색과 기호</h3><p>빨간 숫자는 상승, 파란 숫자는 하락입니다. 두 회사를 비교할 때 초록색은 삼성전자, 금색은 SK하이닉스입니다. 빗금은 전망이나 추정이고, 신호판의 금색 단추는 켜진 신호입니다.</p></div>
-<div><h3>업황 신호</h3><p>지표 11개가 정해 둔 기준에 맞으면 켭니다. 업황에 관한 신호이며 주가의 고점이나 저점을 뜻하지 않습니다. 저점 신호는 D램 수출가격이 최근 1년의 최고보다 10% 넘게 내린 뒤에만 켭니다. HBM은 달마다 공개되는 가격이 없어 넣지 않았습니다.</p></div>
+<div><h3>업황 신호</h3><p>지표 11개가 정해 둔 기준에 맞으면 켭니다. 업황에 관한 신호이며, 켜졌다고 해서 주가의 고점이나 저점이라는 뜻은 아닙니다. 저점 신호는 D램 수출가격이 최근 1년의 최고보다 10% 넘게 내린 뒤에만 켭니다. HBM은 달마다 공개되는 가격이 없어 넣지 않았습니다.</p></div>
 <div><h3>지금 주가에 담긴 이익</h3><p>증권사 전망이 있는 해까지는 전망대로 벌고 그 뒤로는 해마다 같은 이익을 번다고 볼 때, 계산한 주가가 지금 주가와 같아지는 이익입니다.</p></div>
 <div><h3>순이익과 과거 평균</h3><p>순이익은 영업이익 전망에 삼성전자 80%, SK하이닉스 82%를 곱해 구했습니다. 과거 평균은 PBR이 2013~2025년, ROE가 2016~2025년의 값이고, PER은 하나증권이 밝힌 2010년 이후의 대략의 값입니다.</p></div>
 <div><h3>어림해서 구한 값</h3><p>서버용 낸드의 계약가는 공개되지 않아, 미국 유통사가 밝힌 평균 가격에 카운터포인트리서치의 변동률을 적용했습니다. 회사별 수출은 공장이 있는 시·군의 신고액으로, HBM 수출은 단가가 높은 나라로 나간 복합구조칩으로 추정했습니다. 2018년 12월의 이익 전망은 에프앤가이드 집계를 옮긴 기사에서 확인했습니다.</p></div>
@@ -282,7 +283,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=5a13bf1d"></script>
-<script src="views.js?v=16326dbe"></script>
+<script src="app.js?v=f9def557"></script>
+<script src="views.js?v=b2b4b0dc"></script>
 </body>
 </html>
