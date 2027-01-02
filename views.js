@@ -1,16 +1,8 @@
-(function(){var b='96cf6329',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='6cf3d24c',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, rows, short, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
-// 용도별 전망의 이름과 값의 모양
-const USE = [['srv', '서버용 D램'], ['pc', 'PC용 D램'], ['mob', '모바일 D램'], ['essd', '기업용 SSD'], ['cssd', 'PC용 SSD'], ['dram', '범용 D램 전체'], ['nand', '낸드 전체']];
-const flat0 = (r) => r.lo === 0 && r.hi === 0;
-const useTxt = (r) => { const f = (x) => (x < 0 ? '\u2212' : '') + Math.abs(x).toFixed(r.lo % 1 || r.hi % 1 ? 1 : 0), p = r.lo >= 0 ? '+' : ''; return !num(r.lo) ? r.t : r.t ? p + r.t : flat0(r) ? '보합' : r.about ? `약 ${p}${f(r.lo)}%` : `${p}${f(r.lo)}~${f(r.hi)}%`; };
-// 조사기관이 방향만 공개한 분기는 lo와 hi를 비우고 t에 말로 적는다
-// 트렌드포스와 자회사 D램익스체인지가 아닌 조사기관의 값이면 이름을 밝힌다
 // 한 회사가 먼저 발표한 분기 실적(삼성전자 잠정실적)과 발표 전 전망의 차이. 두 회사가 모두 발표하면 cons_view가 다음 분기로 넘어가 null이 된다
 const early = (co) => { const r = D('cons_view').find((x) => x.co === co && x.quarter); if (!r || !num(r.real)) return null; const e = one('earnings', (x) => x.quarter === r.period), g = (r.real / r.op - 1) * 100, t = one('track', (x) => x.id === `${co}-op-${r.period}`), w = (a, z, m) => (Math.abs(g) < 1 ? `과 거의 ${m}` : `보다 ${n(Math.abs(g))}% ${g > 0 ? a : z}`); return {q: r.period, op: r.real, cons: r.op, gap: g, est: r.est, nm: co === 'sec' && !num(e.sec_mem) && !num(e.ds_op) ? '잠정실적' : '실적', day: (t && t.done) || null, now: w('많습니다', '적습니다', '같습니다'), was: w('많았습니다', '적었습니다', '같았습니다')}; };
-const otherOrg = (r) => !!r.org && !/트렌드포스|익스체인지/.test(r.org);
-const fcOrg = (q) => { const v = USE.flatMap(([k, t]) => { const r = one('usefc', (x) => x.item === k && x.quarter === q); return r && otherOrg(r) ? [`${josa(t, '은', '는')} ${r.org}`] : []; }); return `자료: 트렌드포스${v.length ? `(${v.join(', ')})` : ''}`; };
 const dot = (c) => { const i = E('i', {'aria-hidden': 'true'}); i.style.background = c; return i; }, coName = (co) => E('span', 'co', dot(co === 'sec' ? C.a : C.b), co === 'sec' ? A : B);
 const un = (t, u) => [t, E('wbr'), E('span', 'nw', `(${u})`)], won = (v) => `${n(v, 0)}원`, jo = (v) => (num(v) ? `${n(v)}조 원` : '–'), man = (v) => `${n(v / 1e4, v % 1e4 ? 1 : 0)}만`, R = 'r nw';
 // 가로로 나란한 두 이름이 겹치면 서로 밀어내고, 밀어낸 만큼을 d에 적는다
@@ -542,8 +534,20 @@ Object.assign(T, {
   cycle: () => { const v = D('signals').filter((r) => r.grp === pick.sig), all = themesOf(pick.sig), on = all.filter((t) => v.some((r) => r.theme === t && lit(r))), off = all.filter((t) => !on.includes(t)); return !on.length ? `업황 ${pick.sig} 신호 ${v.length}개 가운데 켜진 것이 없습니다` : !off.length ? `모든 분야에서 업황 ${pick.sig} 신호가 켜졌습니다` : off.length === 1 && on.length > 1 ? `${josa(off[0], '을', '를')} 뺀 모든 분야에서 업황 ${pick.sig} 신호가 켜졌습니다` : `${on.length === 2 && !on.some((t) => t.includes(' ')) ? `${josa(on[0], '과', '와')} ${on[1]}` : on.join(', ')}에서 업황 ${pick.sig} 신호가 켜졌습니다`; },
   dirh: () => { const k = pick.dir === 'dram' ? 'dram_px' : 'nand_px', v = pxRows(k).slice(-4), z = last(v), t = pick.dir === 'dram' ? 'D램' : '낸드', mx = Math.max(...v.map((r) => r.chg)); return z.chg > .05 ? (z.chg < mx / 2 ? `${t} 수출 가격은 아직 오르지만, 오르는 폭이 크게 줄었습니다` : `${t} 수출 가격이 계속 오르고 있습니다`) : z.chg < -.05 ? `${t} 수출 가격이 내리기 시작했습니다` : `${t} 수출 가격이 제자리입니다`; },
   dircap: () => { const z = pxLast(pick.dir === 'dram' ? 'dram_px' : 'nand_px'); return z.months > 2 ? '전 분기 대비 변화율(%)입니다.' : `전 분기 대비 변화율(%)이며, ${+z.quarter[5]}분기는 ${pxMon(z)}의 값입니다.`; },
-  fcnow: () => { const q = M.step(lastDone(), 2), f = (k) => one('usefc', (r) => r.item === k && r.quarter === q), a = f('dram') || f('srv'), z = f('nand'), w = (r) => (r.lo >= 0 ? 1 : r.hi <= 0 ? -1 : 0); if (!a || !z) return `${Q(q)} 계약가 전망입니다`; const x = w(a), y = w(z); return x > 0 && y > 0 ? `${Q(q)}에는 D램과 낸드 계약가가 모두 오를 전망입니다` : x > 0 && y <= 0 ? `${Q(q)} 계약가는 D램이 오르고 낸드는 ${y < 0 ? '내릴' : '제자리일'} 전망입니다` : x < 0 && y < 0 ? `${Q(q)}에는 D램과 낸드 계약가가 모두 내릴 전망입니다` : `${Q(q)} 계약가는 제품마다 방향이 다를 전망입니다`; },
-  fccap: () => { const q = M.step(lastDone(), 2); return `전 분기 대비 계약가 변화율(%)의 전망이며, 오른쪽 숫자는 ${Q(q)} 값입니다. ${fcOrg(q)}`; },
+  // 가격 전망이 이익에 주는 뜻. 제목에는 가격의 방향과 그 분기의 이익을, 그림 아래에는 그다음 분기의 가격 전망과 이익 전망이 서로 맞는지를 적는다
+  fcnow: () => {
+    const F = fcView(); if (!F) return '다음 분기 계약가 전망입니다';
+    const {z, p} = F, a = fcWay(z.d, p.d), c = fcWay(z.n, p.n), odd = (z.d.v < 0 && z.g >= .5) || (z.d.v > 0 && z.g <= -.5), e = num(z.g) ? (odd ? 2 : 1) : 3, w = a === c ? `D램과 낸드가 모두 ${a[e]}` : `D램은 ${a[0]} 낸드는 ${c[e]}`, qn = F.q.slice(0, 4) === window.PAGE.stamp.year(asof()) ? `${F.q[5]}분기` : Q(F.q);
+    if (!num(z.g)) return `${qn} 계약가는 ${w.replace('D램은', 'D램이')} 전망입니다`;
+    return `${w}, ${qn} 이익은 ${p.q[5]}분기보다 ${Math.abs(z.g) < .5 ? '거의 늘지 않을' : z.g > 0 ? `${n(z.g, 0)}%${num(p.g) && z.g < p.g ? '만' : ''} 늘어날` : `${n(-z.g, 0)}% 줄어들`} 전망입니다`;
+  },
+  fccap: () => '전 분기보다 달라진 비율(%)이며, 빗금은 전망입니다. 이익은 두 회사 영업이익의 합계입니다. 자료: 트렌드포스, 에프앤가이드',
+  fcsay: () => {
+    const F = fcView(), x = F && F.x; if (!x || !num(x.g) || !num(F.z.g)) return '';
+    const q = `${F.nx[5]}분기`, dn = x.n && (x.n.t === '하락' || x.n.v < 0), less = x.d && F.z.d.v > 0 && (/축소/.test(x.d.t || '') || (x.d.v > 0 && x.d.v < F.z.d.v)), fall = x.d && x.d.v < 0 && x.d.hi <= 0, more = x.d && x.d.v > 0 && x.d.v >= F.z.d.v, w = fall ? (dn ? 'D램과 낸드가 모두 내린다는' : 'D램이 내린다는') : less ? `D램이 더 적게 ${dn ? '오르고 낸드는 내린다는' : '오른다는'}` : dn && !more ? '낸드가 내린다는' : '';
+    if (!w) return '';
+    return x.g >= .5 && x.g > F.z.g ? `${q}에는 ${w} 전망인데도, 증권사는 이익이 ${n(x.g, 0)}% 늘어난다고 봅니다. 판매량이 크게 늘지 않으면 ${q} 이익 전망은 낮아질 수 있습니다.` : `${q}에는 ${w} 전망이며, 증권사도 이익이 ${x.g >= .5 ? `${n(x.g, 0)}%만 늘어난다고` : x.g > -.5 ? '거의 늘지 않는다고' : `${n(-x.g, 0)}% 줄어든다고`} 봅니다.`;
+  },
   // 수출이 이익 전망에 무엇을 뜻하는지: 이천·청주의 수출로 계산한 SK하이닉스의 이번 분기 매출을 컨센서스와 견준다
   exportlead: () => {
     const e = one('cust_est', (r) => r.co === 'hyn'); if (!e || !num(e.est) || !num(e.cons)) return '';
@@ -581,6 +585,20 @@ Object.assign(T, {
     return `${r.year}년 ${r.product} 생산능력은 ${top(r)} 가장 많이 늘릴 전망입니다`;
   },
 });
+// 트렌드포스의 분기 계약가(cforecast)와 두 회사 영업이익이 전 분기보다 몇 % 달라지는지. q는 D램과 낸드의 값이 모두 나온 마지막 분기이고, 그 앞의 네 분기와 그다음 분기(nx)를 함께 놓는다
+// 그다음 분기는 방향만 나온 때가 많다. 용도별 전망(usefc)의 말이나 숫자를 쓰고, 낸드는 pxfact에 적은 트렌드포스의 말을 쓴다
+const fcCell = (lo, hi) => (num(lo) && num(hi) ? {lo, hi, v: (lo + hi) / 2} : null), fcMid = (x) => (x < 0 ? `\u2212${n(-x, x % 1 ? 1 : 0)}` : n(x, x % 1 ? 1 : 0)), fcTxt = (c) => (c.lo === c.hi ? fcMid(+c.v.toFixed(0)) : `${fcMid(c.lo)}~${fcMid(c.hi)}`);
+const fcView = () => {
+  const q = D('cforecast').filter((r) => r.basis === '범용 D램' && num(r.dram_lo) && num(r.nand_lo)).map((r) => r.quarter).sort().pop(); if (!q) return null;
+  const at = (k) => one('cforecast', (r) => r.quarter === k) || {}, real = COS.map(([co]) => opAll(co)), fut = COS.map(([co]) => new Map(futOp(co))), op = (k) => { const v = real.map((m, i) => m.get(k) ?? fut[i].get(k)); return v.every(num) ? v[0] + v[1] : null; }, done = lastDone(), nx = M.step(q, 1);
+  const row = (k, d, c) => { const a = op(M.step(k, -1)), b1 = op(k); return {q: k, d, n: c, op: b1, g: num(a) && a > 0 && num(b1) ? (b1 / a - 1) * 100 : null, soft: k > done}; }, rows = [4, 3, 2, 1, 0].map((i) => M.step(q, -i)).map((k) => row(k, fcCell(at(k).dram_lo, at(k).dram_hi), fcCell(at(k).nand_lo, at(k).nand_hi)));
+  const say1 = (...k) => { const r = k.map((i) => one('usefc', (x) => x.item === i && x.quarter === nx)).find(Boolean); return r ? fcCell(r.lo, r.hi) || {t: r.t} : null; }, m = D('pxfact').map((r) => /(\d{4})년 (\d)분기부터 .*모든 낸드의 계약가가 내린다/.exec(r.text)).find(Boolean), x = row(nx, say1('dram', 'srv', 'pc'), say1('nand') || (m && `${m[1]}Q${m[2]}` <= nx ? {t: '하락'} : null));
+  return {q, nx, rows: x.d || x.n ? [...rows, x] : rows, z: last(rows), p: rows[3], x: x.d || x.n ? x : null};
+};
+// 그 분기의 가격이 앞 분기와 견주어 어떤지: [이어 쓰는 말, 까닭으로 쓰는 말, 뒤집는 말, 전망 앞에 쓰는 말]
+const FCW = {less: ['덜 오르고', '덜 올라', '덜 오르지만', '덜 오를'], more: ['더 오르고', '더 올라', '더 오르지만', '더 오를'], start: ['오르고', '올라', '오르지만', '오를'], flat: ['제자리이고', '제자리여서', '제자리이지만', '제자리일'], down: ['내리고', '내려', '내리지만', '내릴'], worse: ['더 내리고', '더 내려', '더 내리지만', '더 내릴'], mild: ['덜 내리고', '덜 내려', '덜 내리지만', '덜 내릴']};
+const fcWay = (c, c0) => { const d = (x) => (!x ? 0 : x.lo >= 0 && x.hi > 0 ? 1 : x.hi <= 0 && x.lo < 0 ? -1 : 0), a = d(c), z = d(c0); return FCW[a > 0 ? (z <= 0 ? 'start' : c.v < c0.v ? 'less' : 'more') : a < 0 ? (z >= 0 ? 'down' : c.v < c0.v ? 'worse' : 'mild') : 'flat']; };
+const fcTip = (r) => { const t = (c) => (!c ? '–' : num(c.v) ? (c.lo < 0 ? `${fcTxt(c)}%` : `+${fcTxt(c)}%`) : c.t); return [['D램 계약가', t(r.d)], ['낸드 계약가', t(r.n)], [`영업이익${r.soft ? ' 전망' : ''}`, num(r.op) ? `${n(r.op)}조 원(${s(r.g, 0)}%)` : '–']]; };
 const grewOf = (v) => `${n(Math.abs(v), 0)}% ${v < 0 ? '줄었습니다' : '늘었습니다'}`;
 
 // ---------- 큰 그림(보드) ----------
@@ -672,12 +690,23 @@ Object.assign(V, {
     const dram = pick.dir === 'dram', K = dram ? [['module', '모듈 수출 단가(관세청)', C.g[0]], ['dram_px', 'D램 수출물가(한국은행)', C.g[2]]] : [['nand_px', '낸드 수출물가(한국은행)', C.g[0]], ['ssd', 'SSD 수출 단가(관세청)', C.g[2]]], z = K.map(([k]) => pxLast(k).quarter).sort().pop(), qs = [3, 2, 1, 0].map((i) => M.step(z, -i)), at = (k, q) => pxRows(k).find((r) => r.quarter === q), sg = E('div', {class: 'seg', role: 'group', 'aria-label': '제품'}), g = E('div', ''); seg(sg, [['dram', 'D램'], ['nand', '낸드']], 'dir', () => { again(box, 'dirbars')(); ['dirh', 'dircap'].forEach(say); });
     box.replaceChildren(sg, g); const all = qs.flatMap((q) => K.map(([k]) => (at(k, q) || {}).chg || 0)); cols(g, {h: 222, noax: true, ticks: [Math.min(0, ...all), Math.max(0, ...all)], lab: 'all', pad: .93, max: 120, names: K.map((k) => k[1]), c: K.map((k) => k[2]), fl: (x) => s(x, 0), ft: (x) => `${s(x)}%`, label: '분기별 계약가 지표의 변화율', rows: qs.map((q) => ({x: qx(q), v: K.map(([k]) => (at(k, q) || {}).chg), t: Q(q)}))});
   },
-  // 다음 분기 계약가 전망의 범위를 이번 분기와 겹쳐 그린다
+  // 분기를 가로로 놓고 D램 가격, 낸드 가격, 이익의 변화율을 같은 눈금의 막대로 위아래에 놓는다. 제목에서 말한 분기는 세 줄을 잇는 바탕색으로 표시한다
   fcnow(box) {
-    const q = M.step(lastDone(), 2), p = M.step(q, -1), g = (k, x) => one('usefc', (r) => r.item === k && r.quarter === x), v0 = USE.map(([k, t]) => [t, g(k, q), g(k, p)]), v = v0.some(([, a]) => a) ? v0.filter(([, a]) => a) : v0.filter(([, , z]) => z), all = v.flatMap(([, a, z]) => [a, z]).filter((r) => r && num(r.lo)).flatMap((r) => [r.lo, r.hi]), lo = Math.min(0, ...all), hi = Math.max(0, ...all), lw = 92, rw = 74, rh = 40 + bend(box) / v.length, f = frame(box, v.length * rh + 26, v.map(([t, a]) => (a ? `${t} ${useTxt(a)}` : '')).filter(Boolean).join(', ')), X = (x) => lw + ((x - lo) / (hi - lo)) * (f.w - lw - rw - 6);
-    nice(lo, hi, 4).filter((x) => x >= lo && x <= hi).forEach((x) => f.g.append(G('line', {class: x ? 'gl' : 'zl', x1: X(x), x2: X(x), y1: 0, y2: v.length * rh}), text(X(x), v.length * rh + 18, s(x, 0) || '0', 'middle')));
-    v.forEach(([t, a, z], i) => { const y = (i + .5) * rh, bar = (r, c, h) => G('rect', {x: X(r.lo) - (r.hi - r.lo < .5 ? 2 : 0), y: y - h / 2, width: Math.max(4, X(r.hi) - X(r.lo)), height: h, rx: 4, class: c}); if (z && num(z.lo)) f.g.append(bar(z, 'fc0', 18)); if (a && num(a.lo)) f.g.append(bar(a, flat0(a) ? 'fc1 fl1' : a.hi <= 0 ? 'fc1 dn1' : 'fc1', 10)); f.g.append(text(0, y + 4.5, t, 'start', 'k'), text(f.w, y + 4.5, a ? useTxt(a) : '확인 안 됨', 'end', a ? 'k' : '')); });
-    box.prepend(legend([[`${Q(q)} 전망`, 'linear-gradient(90deg,var(--u3) 50%,var(--d3) 50%)'], [`${p[5]}분기 전망`, C.c5]]));
+    const F = fcView(); box.closest('.s').hidden = !F; if (!F) return;
+    const R = F.rows, L = [['D램 계약가(HBM 제외)', 'd'], ['낸드 계약가', 'n'], ['두 회사 영업이익', 'o']].map(([t, k]) => [t, R.map((r) => (k === 'o' ? (num(r.g) ? {lo: r.g, hi: r.g, v: r.g} : null) : r[k]))]), up = (v) => Math.max(0, ...v.map((c) => (c && num(c.v) ? c.v : 0))), dn = (v) => Math.max(0, ...v.map((c) => (c && num(c.v) ? -c.v : 0))), wide = box.clientWidth >= 640, top = 46, tall = (wide ? 210 : 138) / Math.max(1, sum(L.map(([, v]) => up(v) + dn(v)))), hs = L.map(([, v]) => [Math.max(up(v) * tall, 20), dn(v) * tall]), f = frame(box, top + sum(hs.map(([a, c]) => a + c + 54)) - 6, R.map((r) => `${Q(r.q)} ${fcTip(r).map((x) => x.join(' ')).join(', ')}`).join('. ')), W = f.w / R.length, bw = Math.min(64, W * .58), cx = (i) => W * (i + .5), hat = {};
+    const hot = R.findIndex((r) => r.q === F.q); f.g.append(G('rect', {x: W * hot + 2, y: 0, width: W - 4, height: f.h, rx: 12, class: 'fcb'}));
+    R.forEach((r, i) => { f.g.append(text(cx(i), 36, `${r.q[5]}분기`, 'middle', i === hot ? 'k' : '')); if (!i || r.q[5] === '1') f.g.append(text(cx(i), 17, `${r.q.slice(W < 54 ? 2 : 0, 4)}년`, 'middle', i === hot ? 'k' : '')); });
+    let y = top; L.forEach(([t, v], j) => {
+      const z = y + 42 + hs[j][0]; f.g.append(text(0, y + 15, t, 'start', 'k fct'), G('line', {class: 'zl', x1: 0, x2: f.w, y1: z, y2: z}));
+      v.forEach((c, i) => {
+        if (!c) { f.g.append(text(cx(i), z - 7, '–', 'middle')); return; }
+        if (!num(c.v)) { const w = String(c.t).split(' '), m = tw(c.t) > W - 4 && w.length > 1 ? [w.slice(0, -1).join(' '), last(w)] : [c.t]; m.forEach((s1, k) => f.g.append(text(cx(i), z - 7 - (m.length - 1 - k) * 16, s1, 'middle'))); return; }
+        const h = Math.max(1.5, Math.abs(c.v) * tall), col = c.v < 0 ? 'var(--d3)' : C.g[1], soft = R[i].soft; if (c.v) f.g.append(G('rect', {x: cx(i) - bw / 2, y: c.v < 0 ? z : z - h, width: bw, height: h, rx: h > 6 ? 2 : 0, style: `fill:${soft ? (hat[col] ||= window.PAGE.hatch(f.g, col)) : col}${soft ? `;stroke:${col};stroke-width:1` : ''}`}));
+        f.g.append(text(cx(i), (c.v > 0 ? z - h : z) - 6, fcTxt(c), 'middle', `${c.v < 0 ? 'dnt' : 'k'}${W < 48 ? ' thin' : ''}`));
+      });
+      y = z + hs[j][1] + 12;
+    });
+    hover(f.g, (e) => { const r = R[Math.floor((e.clientX - f.g.getBoundingClientRect().left) / W)]; return r ? [Q(r.q), fcTip(r)] : null; });
   },
   sharelines(box) { box.dataset.k = pick.prod; V.share3(box); },
   capadd(box) {
