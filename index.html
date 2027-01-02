@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="282c9312">
+<html lang="ko" class="one" data-b="af962632">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=21b743bf">
+<link rel="stylesheet" href="style.css?v=787350a1">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   <button type="button" data-g="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2h12.6v13.2a1.8 1.8 0 0 0 1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4zM16.6 9.2H20v9.2a1.7 1.7 0 0 1-3.4 0"/><rect class="f" x="6.9" y="8" width="6.8" height="4.4" rx=".8"/><path d="M7 15.2h6.6M7 17.6h4.4"/></svg>뉴스</button>
 </div>
 <noscript><p class="nojs">이 화면은 자바스크립트를 켜야 보입니다. 브라우저 설정에서 자바스크립트를 허용한 뒤 새로 고침해 주십시오.</p><style>.wait::after{display:none}</style></noscript>
-<nav class="hops" aria-label="이 화면에서 바로 보기"><button type="button" data-spot="today-why">왜 내렸나</button><button type="button" data-spot="today-two">두 시각</button><button type="button" data-spot="today-way">다시 오를까</button><button type="button" data-spot="today-in">담긴 이익</button><button type="button" data-spot="today-next">확인할 날</button></nav>
+<nav class="hops" aria-label="이 화면에서 바로 보기"><button type="button" data-spot="today-why">왜 내렸나</button><button type="button" data-spot="today-way">다시 오를까</button><button type="button" data-spot="today-hold">지금 산다면</button><button type="button" data-spot="today-in">담긴 이익</button><button type="button" data-spot="today-next">확인할 날</button></nav>
 <main>
 
 <div id="today" role="tabpanel" aria-labelledby="t-today">
@@ -66,9 +66,9 @@
     <section class="s" id="today-why"><header><p class="kick">왜 내렸나</p><h2 data-t="whyh"></h2><p class="unit" data-t="whyunit"></p></header><div data-v="whybars" data-flex="1"></div><div data-v="whytop"></div><p class="hc" data-t="whysay"></p><button type="button" class="to" data-open="stock-mkt">왜 내렸는지 더 보기</button></section>
     <section class="s" id="today-two"><header><p class="kick">두 시각</p><h2 data-t="twoh"></h2><p class="unit" data-t="twosay"></p></header><div data-v="two"></div></section>
     <section class="s full" id="today-way"><header><p class="kick">다시 오를까</p><h2 data-t="turnh"></h2><p class="unit" data-t="turnunit"></p></header><div data-v="turn"></div><p class="hc" data-t="wayend"></p><button type="button" class="to" data-go="cycle-seq">과거 다섯 번과 견주어 보기</button></section>
+    <section class="s" id="today-hold"><header><p class="kick">지금 산다면</p><h2 data-t="holdh"></h2><p class="unit" data-t="holdunit"></p></header><div data-v="holdline"></div><p class="hc" data-t="holdsay"></p><button type="button" class="to" data-go="calc-own">내 금액으로 손실 계산하기</button></section>
     <section class="s" id="today-in"><header><p class="kick">담긴 이익</p><h2 data-t="inh"></h2><p class="unit" data-t="inunit"></p></header><div data-v="inbar"></div><p class="hc" data-t="insay"></p><button type="button" class="to" data-go="calc">이익을 바꾸어 주가 계산하기</button></section>
     <section class="s" id="today-next"><header><p class="kick">확인할 날</p><h2 data-t="nexth"></h2><p class="unit" data-t="nextsay"></p></header><div data-v="watch"></div></section>
-    <section class="s wideonly" id="today-px"><header><p class="kick">목표주가와 배당</p><h2 data-t="pxh"></h2><p class="unit" data-t="pxunit"></p></header><div data-v="tdv"></div></section>
     <section class="s wideonly" id="today-news"><header><h2>주요 뉴스</h2><p class="unit">최근 일주일의 유리한 소식, 불리한 소식, 어느 쪽도 아닌 소식입니다.</p></header><div data-v="newstop"></div></section>
   </div>
 </div>
@@ -80,8 +80,8 @@
   <div class="st1" data-v="cxst"></div></section>
   <div class="cx-band" data-v="cxband"></div>
   <div class="bento">
-    <section class="s full" id="calc-ladder"><header><h2 data-t="cxladh"></h2><p class="unit" data-t="cxladcap"></p></header><div data-v="cxlad"></div></section>
-    <section class="s full" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><button type="button" class="to" data-open="calc-how">주가를 계산한 방법</button></section>
+    <section class="s full" id="calc-ladder"><header><h2 data-t="cxladh"></h2><p class="unit" data-t="cxladcap"></p></header><div data-v="cxlad"></div><button type="button" class="to" data-open="calc-how">주가를 계산한 방법</button></section>
+    <section class="s full" id="calc-own"><header><p class="kick">내 금액</p><h2 data-t="ownh"></h2><p class="unit" data-t="ownunit"></p></header><div class="own2"><div><div data-v="ownin"></div><p class="ans" data-t="ownfit"></p></div><div data-v="ownres"></div></div><div data-v="ownwhy"></div></section>
   </div>
 </div>
 <div id="news" role="tabpanel" aria-labelledby="t-news" hidden>
@@ -254,7 +254,7 @@
 <div><h3>지금 주가에 담긴 이익</h3><p>증권사 전망이 있는 해까지는 전망대로 벌고 그 뒤로는 해마다 같은 이익을 번다고 볼 때, 계산한 주가가 지금 주가와 같아지는 이익입니다.</p></div>
 <div><h3>순이익과 과거 평균</h3><p>순이익은 영업이익 전망에 삼성전자 80%, SK하이닉스 82%를 곱해 구했습니다. 과거 평균은 PBR이 2013~2025년, ROE가 2016~2025년의 값이고, PER은 하나증권이 밝힌 2010년 이후의 대략의 값입니다.</p></div>
 <div><h3>어림해서 구한 값</h3><p>서버용 낸드의 계약가는 공개되지 않아, 미국 유통사가 밝힌 평균 가격에 카운터포인트리서치의 변동률을 적용했습니다. 회사별 수출은 공장이 있는 시·군의 신고액으로, HBM 수출은 단가가 높은 나라로 나간 복합구조칩으로 추정했습니다. 2018년 12월의 이익 전망은 에프앤가이드 집계를 옮긴 기사에서 확인했습니다.</p></div>
-<div><h3>한계</h3><p>과거의 사이클은 다섯 번뿐이어서 날짜와 비율의 오차가 큽니다. 잠정실적과 최근 통계는 나중에 바뀔 수 있고, 전망과 계산한 주가는 실제와 다를 수 있습니다.</p></div>
+<div><h3>한계</h3><p>과거의 사이클은 다섯 번뿐이어서 날짜와 비율의 오차가 큽니다. 규제나 외국인의 매도처럼 업황 밖의 일은 미리 알 수 없습니다. 잠정실적과 최근 통계는 나중에 바뀔 수 있고, 전망과 계산한 주가는 실제와 다를 수 있습니다.</p></div>
 </section>
 <section class="dt" id="calc-set" data-in="calc" data-h="세부 가정" data-x="1">
 <div class="lv0" data-v="cxlive"></div><p class="d">처음 값을 그대로 두어도 됩니다. 이름 아래에는 그 값을 바꾸면 주가가 얼마나 달라지는지 적었습니다.</p>
@@ -286,7 +286,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=c0bc0464"></script>
-<script src="views.js?v=7a8870f0"></script>
+<script src="app.js?v=295c30bb"></script>
+<script src="views.js?v=ac076324"></script>
 </body>
 </html>
