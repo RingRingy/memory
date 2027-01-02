@@ -1,4 +1,4 @@
-(function(){var b='7b184d5c',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='2c122cf0',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -1909,13 +1909,13 @@ const FIRST = [
 const OPM5 = {'2010Q2': 31, '2014Q4': 32, '2018Q3': 57, '2021Q4': 34, '2024Q4': 41};
 // 이번에 다른 점. g는 1이면 유리, -1이면 불리이다. 더는 사실이 아니게 된 것은 저절로 빠진다
 const difs = () => {
-  const L = cyc('hyn'), now = last(L), old = L.slice(0, -1), N = TIMES2[old.length], P1 = sigPast(), out = [], rg = (v, d = 0) => `${n(Math.min(...v), d)}~${n(Math.max(...v), d)}`;
-  const e0 = old.map((r) => P1.edge(r.pm, Math.max)).filter(num).map((x) => -x), e1 = -P1.edge(now.pm, Math.max);
-  if (e1 > Math.max(...e0) + 5) out.push({id: 'px', g: 1, t: '주가가 먼저 크게 내렸습니다', a: `${rg(e0)}%`, z: `${n(e1, 0)}%`, p: `D램 가격이 고점이던 달(이번은 ${+now.pm.slice(5)}월) 말에 두 회사 주가가 최근 1년의 최고가보다 평균 몇 % 낮았는지입니다. 가격 하락이 이미 주가에 많이 들어 있을 수 있습니다.`});
-  const pe = D('peers').find((r) => r.id === 'hyn'), m0 = Object.values(OPM5), cut = old.find((r) => r.nm === '2018년');
-  if (pe && pe.opm > Math.max(...m0)) out.push({id: 'opm', g: 1, t: '가격이 크게 내려도 적자가 되기 어렵습니다', a: `${rg(m0)}%`, z: `${n(pe.opm, 0)}%`, p: `이익이 가장 많던 분기의 ${B} 영업이익률입니다. 판매량과 비용이 그대로면 가격이 ${n(pe.opm, 0)}% 내려야 이익이 없어집니다. 2018년에는 이익률 ${OPM5['2018Q3']}%에서 가격이 ${n(-cut.dn, 0)}% 내려 이익이 ${n((1 - cut.ob / cut.ot) * 100, 0)}% 줄었습니다.`});
+  const L = cyc('hyn'), now = last(L), old = L.slice(0, -1), N = TIMES2[old.length], out = [], rg = (v, d = 0) => `${n(Math.min(...v), d)}~${n(Math.max(...v), d)}`;
+  const e0 = old.map((r) => -r.fall), e1 = -now.fall;
+  if (e1 > Math.max(...e0) + 5) out.push({id: 'px', g: 1, t: `주가가 이미 지난 ${N} 번보다 많이 내렸습니다`, a: `${rg(e0)}%`, z: `${n(e1, 0)}%`, p: `두 회사 주가(월말 기준 평균)가 고점에서 내린 폭입니다. 과거의 저점은 모두 D램 가격이 내리기 시작한 ${now.dn > -.5 ? '뒤였는데, 이번에는 가격이 아직 내리지 않았습니다' : `뒤였고, 이번에는 가격이 고점보다 ${n(-now.dn, 0)}% 내렸습니다`}.`});
+  const pe = D('peers').find((r) => r.id === 'hyn'), m0 = Object.values(OPM5);
+  if (pe && pe.opm > Math.max(...m0)) out.push({id: 'opm', g: 1, t: '가격이 크게 내려도 적자가 되기 어렵습니다', a: `${rg(m0)}%`, z: `${n(pe.opm, 0)}%`, p: `이익이 가장 많던 분기의 ${B} 영업이익률입니다. 판매량과 비용이 그대로면 가격이 ${n(pe.opm, 0)}% 내려야 이익이 없어집니다.`});
   const lt = D('lta').find((r) => r.id === 'hyn'), lv = lt && /(\d{4})년과 (\d{4})년 생산능력의 (\d+)% 이상/.exec(lt.volume || '');
-  if (lv) out.push({id: 'lta', g: 1, t: '팔 물량의 절반 이상을 미리 계약했습니다', a: '분기마다 계약', z: `${lv[3]}% 이상`, p: `${B}의 ${lv[1]}~${lv[2]}년 생산능력에서 장기계약이 차지하는 몫입니다. 물량은 덜 줄지만, 가격은 정한 범위 안에서 시장 가격을 따라갑니다.`});
+  if (lv) out.push({id: 'lta', g: 1, t: '팔 물량의 절반 이상을 미리 계약했습니다', a: '분기마다 계약', z: `${lv[3]}% 이상`, p: `${B}의 ${lv[1]}~${lv[2]}년 생산능력에서 장기계약이 차지하는 몫입니다. 파는 물량은 덜 줄지만, 가격은 정한 범위 안에서 움직입니다.`});
   const iv = new Map(D('inventory').map((r) => [r.month, r.gap])), g0 = old.map((r) => ({nm: r.nm, v: iv.get(r.pm), dn: r.dn})).filter((r) => num(r.v)), g1 = one('inventory_now'), plus = g0.filter((r) => r.v > 0);
   if (g1.gap > 0 && plus.length === 1) out.push({id: 'inv', g: -1, t: '재고가 벌써 출하보다 빨리 늘고 있습니다', a: `${TIMES2[g0.length - 1]} 번은 느렸음`, z: `${n(g1.gap, 0)}%p 빠름`, p: `D램 가격이 고점일 때 재고가 출하보다 빨리 늘던 때는 ${plus[0].nm}뿐이었고, 그 뒤 D램 가격이 ${n(-plus[0].dn, 0)}% 내렸습니다.`});
   const c1 = cutNew(), fresh = kstDay() <= CUTNOW.to;
@@ -2004,11 +2004,11 @@ Object.assign(V, {
   whenlist(box) {
     const R = whenRows(), L = cyc('hyn'), old = L.slice(0, -1), now = last(L), N = TIMES2[old.length], top1 = R.find((r) => r.k === 'top'), z = chipDn(), fut = futOp('hyn'), hi = fut.length ? fut.reduce((a, x) => (x[1] >= a[1] ? x : a)) : null, P1 = sigPast(), off = P1.off(last(P1.ms)), ok = FIRST.filter((r) => r.down).length, fall = old.map((r) => -r.fall), dur = now.low - now.q, k = backRows().lows.map((r) => r.k), out = [];
     const run = last(phaseRuns()), slow = slowPast(), mx = Math.max(0, ...slow.filter((r) => r.up).map((r) => r.n)), long = slow.filter((r) => r.n > mx), nx = M.shift(one('phase_now').month, 1), next1 = `${mon(M.shift(nx, 1))} 중순에 나오는 ${mon(nx)} 수출가격으로 확인할 수 있습니다.`, late = run.p === '상승 둔화' && run.n > mx && long.length > 1 && long.every((r) => !r.up);
-    if (now.up && z && z.g >= 8.9) out.push([late ? `${+now.pm.slice(5)}월이 고점이었을 가능성이 높습니다` : `${+now.pm.slice(5)}월이 정말 고점일까`, `소비자용 D램 계약가가 ${mon(z.m)}에 ${n(z.g)}% 내렸고, 2018년 이후 이만큼 내리기 시작한 ${TIMES2[FIRST.length]} 번 가운데 ${TIMES2[ok]} 번은 하락이 이어졌습니다. ${late ? `수출가격의 상승이 ${TIMES2[mx]} 달 넘게 둔화된 ${TIMES2[long.length]} 번(${long.map((r) => `${r.b.slice(0, 4)}년`).join(', ')})도 모두 하락으로 끝났는데, 지금은 ${run.n}개월째입니다. ` : ''}${next1}`]);
+    if (now.up && z && z.g >= 8.9) out.push([late ? `${+now.pm.slice(5)}월이 고점이었을 가능성이 높습니다` : `${+now.pm.slice(5)}월이 정말 고점일까`, `소비자용 D램 계약가가 ${mon(z.m)}에 ${n(z.g)}% 내렸고, 2018년 이후 이만큼 내리기 시작한 ${TIMES2[FIRST.length]} 번 가운데 ${TIMES2[ok]} 번은 하락이 이어졌습니다. ${late ? `수출가격의 상승이 지금처럼 ${TIMES2[mx]} 달 넘게 둔화된 ${TIMES2[long.length]} 번도 모두 하락으로 끝났습니다. ` : ''}${next1}`]);
     else if (now.up) out.push([`${+now.pm.slice(5)}월이 정말 고점일까`, `D램 수출가격이 아직 내리지 않아 고점을 지났는지 알 수 없습니다. ${next1}`]);
     if (hi && hi[0] > top1.z) out.push(['이익 전망과 맞지 않습니다', `과거 순서로는 ${B}의 이익이 늦어도 ${Q(top1.z)}에 고점이지만, 증권사들은 ${hi[0].slice(0, 4) === top1.z.slice(0, 4) ? `${hi[0][5]}분기` : Q(hi[0])}까지 늘어난다고 봅니다. D램 가격이 더 오르거나 이익 전망이 낮아져야 합니다.`]);
-    if (dur >= 4 && -now.fall > Math.max(...fall)) out.push(['저점이 더 일찍 올 수도 있습니다', `두 회사 주가(월말 기준 평균)가 고점에서 저점까지 내린 기간은 과거 ${groupSay(old.map((r) => r.low - r.q), '개월')}이었습니다. 이번은 ${now.low - now.q}개월째이고, 이미 ${n(-now.fall, 0)}% 내려 과거(${n(Math.min(...fall), 0)}~${n(Math.max(...fall), 0)}%)보다 많이 내렸습니다.`]);
-    out.push([lowNow() ? '저점을 지났다고 보는 까닭' : '저점은 지난 뒤에야 알 수 있습니다', [`지난 ${N} 번의 저점은 월말 주가가 10개월 평균보다 2% 이상 높아졌을 때 확인됐고, 그때는 저점에서 ${range2(Math.min(...k), Math.max(...k), '개월')}이 지난 뒤였습니다. 지금 주가는 평균보다 ${n(Math.abs(off), 0)}% ${off < 0 ? '낮습니다' : '높습니다'}. `, E('button', {type: 'button', class: 'lnk', 'data-open': 'cycle-low', 'data-at': 'low-reb'}, '저점마다 확인된 때 보기')]]);
+    if (dur >= 4 && -now.fall > Math.max(...fall)) out.push(['저점이 더 일찍 올 수도 있습니다', `두 회사 주가(월말 기준 평균)가 고점에서 저점까지 내린 기간은 과거 ${groupSay(old.map((r) => r.low - r.q), '개월')}이었습니다. 이번은 ${now.low - now.q}개월째입니다.`]);
+    out.push([lowNow() ? '저점을 지났다고 보는 까닭' : '저점은 지난 뒤에야 알 수 있습니다', `지난 ${N} 번의 저점은 월말 주가가 10개월 평균보다 2% 이상 높아졌을 때 확인됐고, 그때는 저점에서 ${range2(Math.min(...k), Math.max(...k), '개월')}이 지난 뒤였습니다. 지금 주가는 평균보다 ${n(Math.abs(off), 0)}% ${off < 0 ? '낮습니다' : '높습니다'}.`]);
     box.replaceChildren(E('dl', 'wl', out.map(([t, p]) => E('div', '', E('dt', '', t), E('dd', '', p)))));
   },
   // 이번에 다른 점: 과거와 지금의 값을 나란히 놓고 뜻을 한두 문장으로 적는다
@@ -2030,14 +2030,14 @@ Object.assign(V, {
       E('p', '', '2010~2012년의 분기 영업이익은 두 회사의 발표문에서 확인했습니다. SK하이닉스: ', ...cites(OPSRC.hyn), '. 삼성전자: ', ...cites(OPSRC.sec), '.'));
   },
   whensrc(box) {
-    box.replaceChildren(E('p', '', 'D램 수출가격이 고점이던 달에서 몇 달 뒤였는지(이익은 몇 분기 뒤였는지)를 이번 고점에 그대로 더한 날짜입니다. 다섯 번뿐이고 서로의 차이도 크므로, 예측이 아니라 범위로만 보셔야 합니다.'),
+    box.replaceChildren(E('p', '', 'D램 수출가격이 고점이던 달에서 몇 달 뒤였는지(이익은 몇 분기 뒤였는지)를 이번 고점에 그대로 더한 날짜입니다. 다섯 번뿐이고 서로의 차이도 크므로, 예측이 아니라 범위로만 보셔야 합니다. ', E('button', {type: 'button', class: 'lnk', 'data-open': 'cycle-low', 'data-at': 'low-reb'}, '저점마다 확인된 때 보기')),
       E('p', '', '계약가가 한 달에 크게 내리기 시작한 때: ', ...FIRST.flatMap((r, i) => [i ? ', ' : '', `${ym(r.m)} −${n(r.g)}%(`, link(...r.s), ')']), '. 2018년은 4GB 모듈의 분기 평균이고 나머지는 DDR4 8Gb의 월간 값입니다. 2021년 1월의 반등은 ', link('뉴시스', 'https://mobile.newsis.com/view/NISX20210201_0001325543'), '에서 확인했습니다.'));
   },
   difsrc(box) {
-    const lt = D('lta').find((r) => r.id === 'hyn'), cx = D('share').filter((r) => r.product === 'dram' && num(r.cxmt)).sort(by('quarter')).pop(), S1 = (t, ...k) => E('p', '', b(t), ' ', ...k);
+    const lt = D('lta').find((r) => r.id === 'hyn'), y18 = cyc('hyn').find((r) => r.nm === '2018년'), cx = D('share').filter((r) => r.product === 'dram' && num(r.cxmt)).sort(by('quarter')).pop(), S1 = (t, ...k) => E('p', '', b(t), ' ', ...k);
     box.replaceChildren(
-      S1('주가', '두 회사의 월말 종가가 최근 12개월의 최고값보다 몇 % 낮은지를 평균했습니다. 2010년에는 12개월 전의 자료가 없어 나머지 네 번만 비교했습니다.'),
-      S1('이익률', 'SK하이닉스의 발표문에 나온 매출과 영업이익으로 계산했습니다: ', ...cites([['2010년 2분기', OPSRC.hyn[0][1]], ['2014년 4분기', 'https://news.skhynix.co.kr/4q-2014-business-performance/'], ['2018년 3분기', 'https://news.skhynix.co.kr/3q-2018-business-performance/'], ['2021년 4분기', 'https://news.skhynix.co.kr/2021-business-performance/'], ['2024년 4분기', 'https://news.skhynix.co.kr/business-results-2024/']]), '.'),
+      S1('주가', '두 회사의 월말 종가를 그 사이클의 최고값에 대한 비율로 바꾼 뒤 평균했습니다. 위의 그림에는 회사마다의 값을 적었습니다.'),
+      S1('이익률', 'SK하이닉스의 발표문에 나온 매출과 영업이익으로 계산했습니다: ', ...cites([['2010년 2분기', OPSRC.hyn[0][1]], ['2014년 4분기', 'https://news.skhynix.co.kr/4q-2014-business-performance/'], ['2018년 3분기', 'https://news.skhynix.co.kr/3q-2018-business-performance/'], ['2021년 4분기', 'https://news.skhynix.co.kr/2021-business-performance/'], ['2024년 4분기', 'https://news.skhynix.co.kr/business-results-2024/']]), `. 2018년에는 이익률 ${OPM5['2018Q3']}%에서 가격이 ${n(-y18.dn, 0)}% 내려 이익이 ${n((1 - y18.ob / y18.ot) * 100, 0)}% 줄었으므로, 이익률만큼 가격이 내리면 이익이 거의 없어진다는 계산이 그때도 맞았습니다.`),
       lt ? S1('장기계약', '과거에는 분기마다 물량과 가격을 정했습니다(', link('아이뉴스24', 'https://m.inews24.com/v/2039045'), '). 지금의 계약 내용: ', ...srcs(lt).filter((x) => !(x && x.tagName === 'SMALL')), '.') : '',
       S1('재고', '국가데이터처 산업활동동향의 전자부품·컴퓨터 업종 지수를 1년 전과 비교한 증가율의 3개월 평균입니다.'),
       kstDay() <= CUTNOW.to ? S1('투자 계획', ...cites(CUTNOW.s), '. 과거의 발표는 ‘과거 주가 저점 때의 업황’ 창에 있습니다.') : '',
