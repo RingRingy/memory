@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="one" data-b="336c56e6">
+<html lang="ko" class="one" data-b="e0f8423a">
 <head>
 <meta charset="utf-8">
 <title>링링이의 메모리 사이클 모니터</title>
@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b3227" media="(prefers-color-scheme:dark)">
 <link rel="preload" href="fonts/mm.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.MMget={};if(window.fetch)["hist.json","data.json"].forEach(function(u){MMget[u]=fetch(u,{cache:"no-cache"});MMget[u]["catch"](function(){})})</script>
-<link rel="stylesheet" href="style.css?v=acb1ba48">
+<link rel="stylesheet" href="style.css?v=52608208">
 <script>addEventListener('error',function(e){var t=e.target,w=document.querySelector('.app.wait');if(t&&t.tagName==='SCRIPT'||/SyntaxError/.test(e.message||'')||w&&!window.MMold&&/(app|views|calc|calc-shim)\.js/.test(e.filename||''))document.documentElement.className+=' bust'},true)</script>
 </head>
 <body>
@@ -42,7 +42,7 @@
     <span role="presentation" class="solo on" data-g="home"><button role="tab" id="t-today" aria-controls="today" aria-selected="true">홈</button></span>
     <span role="presentation" data-g="co"><b aria-hidden="true">주가</b><button role="tab" id="t-calc" aria-controls="calc" aria-selected="false">계산</button><button role="tab" id="t-earn" aria-controls="earn" aria-selected="false">목표주가·실적</button><button role="tab" id="t-stock" aria-controls="stock" aria-selected="false">밸류·환원</button></span>
     <span role="presentation" data-g="mkt"><b aria-hidden="true">업황</b><button role="tab" id="t-cycle" aria-controls="cycle" aria-selected="false">사이클</button><button role="tab" id="t-price" aria-controls="price" aria-selected="false">가격</button><button role="tab" id="t-export" aria-controls="export" aria-selected="false">수출</button><button role="tab" id="t-supply" aria-controls="supply" aria-selected="false">수급</button></span>
-    <span role="presentation" data-g="race"><b aria-hidden="true">경쟁</b><button role="tab" id="t-hbm" aria-controls="hbm" aria-selected="false">HBM</button><button role="tab" id="t-share" aria-controls="share" aria-selected="false">점유율</button><button role="tab" id="t-fab" aria-controls="fab" aria-selected="false">증설</button></span>
+    <span role="presentation" data-g="race"><b aria-hidden="true">회사별</b><button role="tab" id="t-hbm" aria-controls="hbm" aria-selected="false">HBM</button><button role="tab" id="t-share" aria-controls="share" aria-selected="false">점유율</button><button role="tab" id="t-fab" aria-controls="fab" aria-selected="false">증설</button></span>
     <span role="presentation" class="solo" data-g="news"><button role="tab" id="t-news" aria-controls="news" aria-selected="false">뉴스</button></span>
     <span role="presentation" class="solo" data-g="how"><button role="tab" id="t-method" aria-controls="method" aria-selected="false">도움말</button></span>
   </div></nav>
@@ -50,9 +50,9 @@
 </div>
 <div class="dock" role="group" aria-label="화면 묶음">
   <button type="button" data-g="home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19z"/><path class="f" d="M9.6 20.4v-5.6h4.8v5.6z"/></svg>홈</button>
-  <button type="button" data-g="co"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.6" width="14" height="16.8" rx="2.4"/><rect class="f" x="7.8" y="6.4" width="8.4" height="3.8" rx=".9"/><path d="M8.6 13.6h.02M12 13.6h.02M15.4 13.6h.02M8.6 17h.02M12 17h.02M15.4 17h.02" stroke-width="2.3"/></svg>주가</button>
-  <button type="button" data-g="mkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5c2.4 0 2.6-7.5 5.4-7.5s3.2 10 6.2 10c2.3 0 2.7-3.6 4-5.4"/><circle class="f" cx="19.4" cy="9.4" r="2.4"/></svg>업황</button>
-  <button type="button" data-g="race"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4h17.2"/><rect x="4.6" y="12" width="4" height="8.4" rx="1"/><rect class="f" x="10" y="4.4" width="4" height="16" rx="1"/><rect x="15.4" y="9" width="4" height="11.4" rx="1"/></svg>경쟁</button>
+  <button type="button" data-g="co"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 8.2v2.6M5.1 16.8v3M12 3.4v2.4M12 13.4v3M18.9 7v2.2M18.9 15.4v2.8"/><rect x="2.8" y="10.8" width="4.6" height="6" rx="1.1"/><rect class="f" x="9.7" y="5.8" width="4.6" height="7.6" rx="1.1"/><rect x="16.6" y="9.2" width="4.6" height="6.2" rx="1.1"/></svg>주가</button>
+  <button type="button" data-g="mkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19.4a9.3 9.3 0 1 1 13 0"/><path d="m13.5 11.1 3.1-4.2"/><circle class="f" cx="12" cy="12.9" r="2.3"/></svg>업황</button>
+  <button type="button" data-g="race"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 20.4h18.4"/><rect class="f" x="11" y="3.6" width="8.2" height="16.8" rx="1.3"/><path d="M11 10.2H6A1.2 1.2 0 0 0 4.8 11.4v9"/><path d="M15.1 7.6h.02M15.1 11.2h.02M15.1 14.8h.02M7.9 13.8h.02M7.9 17.2h.02" stroke-width="2.4"/></svg>회사별</button>
   <button type="button" data-g="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2h12.6v13.2a1.8 1.8 0 0 0 1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.4zM16.6 9.2H20v9.2a1.7 1.7 0 0 1-3.4 0"/><rect class="f" x="6.9" y="8" width="6.8" height="4.4" rx=".8"/><path d="M7 15.2h6.6M7 17.6h4.4"/></svg>뉴스</button>
 </div>
 <noscript><p class="nojs">이 화면은 자바스크립트를 켜야 보입니다. 브라우저 설정에서 자바스크립트를 허용한 뒤 새로 고침해 주십시오.</p><style>.wait::after{display:none}</style></noscript>
@@ -82,8 +82,8 @@
   <div class="cx-band" data-v="cxband"></div>
   <div class="bento">
     <section class="s full" id="calc-ladder"><header><h2 data-t="cxladh"></h2><p class="unit" data-t="cxladcap"></p></header><div data-v="cxlad"></div><details class="src"><summary>가정마다의 뜻</summary><div data-v="cxdef"></div></details></section>
-    <section class="s" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><details class="src"><summary>영업이익 전망과 기관 수</summary><p data-t="cxopsrc"></p></details></section>
-    <section class="s" id="calc-more"><header><h2>계산 확인하기</h2></header><div data-v="cxrows"></div></section>
+    <section class="s full" id="calc-op"><header><h2 data-t="cxoph"></h2><p class="unit" data-t="cxopcap"></p></header><div data-v="cxyr"></div><p class="note" data-t="cxopnote"></p><details class="src"><summary>영업이익 전망과 기관 수</summary><p data-t="cxopsrc"></p></details></section>
+    <div class="more-of" id="calc-more"><h2>계산 확인하기</h2><div data-v="cxrows"></div></div>
   </div>
 </div>
 <div id="news" role="tabpanel" aria-labelledby="t-news" hidden>
@@ -160,7 +160,7 @@
     <section class="s" id="supply-capex"><header><h2 data-t="capexh"></h2><p class="unit">회사들이 발표한 분기 설비투자, 단위: 억 달러</p></header><div data-v="capex"></div><details class="src"><summary>스페이스X 집계 기준과 출처</summary><p data-t="spcxnote"></p></details></section>
     <section class="s" id="supply-ocf"><header><h2 data-t="ocfh"></h2><p class="unit" data-t="ocfcap"></p></header><div data-v="ocf"></div><p class="note" data-t="ocfmem"></p></section>
     <section class="s" id="supply-rpo"><header><h2 data-t="rpoh"></h2><p class="unit" data-t="rpocap"></p></header><div data-v="rpo"></div><p class="note" data-t="rposay"></p><details class="src"><summary>집계 기준과 출처</summary><p data-t="rposrc"></p></details></section>
-    <section class="s" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
+    <section class="s" id="supply-inv"><header><h2 data-t="invh"></h2><p class="unit" data-t="invcap"></p></header><div data-v="inv"></div><details class="src" data-fill="1"><summary>과거 고점과 비교</summary><p data-t="invpast"></p></details></section>
     <section class="ask" data-v="ask" data-q="fund"></section>
     <section class="ask" data-v="ask" data-q="bom"></section>
     <div class="more-of" data-of="supply"></div>
@@ -173,7 +173,7 @@
     <section class="s" id="hbm-part"><header><h2 data-t="hbmparth"></h2><p class="unit" data-t="hbmpartcap"></p></header><div data-v="hbmpart"></div><div class="d wsy" data-t="hbmpartsay"></div><details class="src"><summary>출처</summary><p data-t="hbmpartsrc"></p></details></section>
     <section class="ask full" data-v="hbmask" data-q="hbm"></section>
     <section class="s" id="hbm-buy"><header><h2 data-t="hbmwho"></h2><p class="unit" data-t="hbmwhocap"></p></header><div data-v="hbmbuy"></div><div class="d wsy" data-t="hbmwhosay"></div><details class="src"><summary>출처</summary><p data-t="hbmbuynote"></p></details></section>
-    <section class="s full" id="hbm-next" data-v="hbmnext"></section>
+    <section class="s" id="hbm-next" data-v="hbmnext"></section>
     <div class="more-of" data-of="hbm"></div>
   </div>
 </div>
@@ -191,8 +191,8 @@
   <section class="board"><div class="bh"><h1 data-t="fabhead"></h1><p class="lead" data-t="fablead"></p></div><div class="bg"><div data-v="fabmap"></div><p class="cap" data-t="fabcap"></p></div></section>
   <div class="bento">
     <section class="s full" id="fab-line"><header><h2 data-t="fabline"></h2><p class="unit">공장을 누르면 생산능력과 투자액, 출처가 나옵니다.</p></header><div><div data-v="fabseg"></div><div data-v="fabline"></div><details class="src"><summary>계산 방법과 넣지 않은 공장</summary><p data-t="fabnote"></p><p data-t="fabscope"></p></details></div></section>
-    <section class="s" id="fab-cap"><header><h2 data-t="caph"></h2><p class="unit">1년 동안 늘어나는 월 생산능력, 단위: 만 장</p></header><div data-v="capadd"></div></section>
-    <section class="ask" data-v="ask" data-q="china"></section>
+    <section class="s full" id="fab-cap"><header><h2 data-t="caph"></h2><p class="unit">1년 동안 늘어나는 월 생산능력, 단위: 만 장</p></header><div data-v="capadd"></div></section>
+    <section class="ask full" data-v="ask" data-q="china"></section>
     <div class="more-of" data-of="fab"></div>
   </div>
 </div>
@@ -462,7 +462,7 @@
 <div id="tip" role="status" aria-hidden="true" popover="manual"></div>
 <script src="calc-shim.js?v=08c4f2c6"></script>
 <script src="calc.js?v=e627b586"></script>
-<script src="app.js?v=a7ce7c89"></script>
-<script src="views.js?v=c9b3f5c7"></script>
+<script src="app.js?v=c0e0891a"></script>
+<script src="views.js?v=91dcb7b5"></script>
 </body>
 </html>

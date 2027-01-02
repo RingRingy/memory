@@ -1,4 +1,4 @@
-(function(){var b='336c56e6',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='e0f8423a',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 const {T, dcYoy, starred, voiced, newest, LEADERS, LEADGROUPS, groupOf, TOPICS, put, D, E, G, n, s, P, b, sm, ym, md, Q, qx, per, link, one, last, by, mi, im, day, tw, C, table, list, rows, short, pairs, src, nice, frame, bend, text, legend, spread, lines, cols, bars, pts, pick, seg, mday, num, $, $$, M, A, B, COS, tickWhen, hover, asof, srcs, MK, FAB, TERMS, josa, showTip, hideTip, lift, cites, fcfsrc, pxRows, pxLast, pxMon, stamp: stampOf} = window.PAGE;
 // 용도별 전망의 이름과 값의 모양
@@ -634,7 +634,6 @@ let memo2 = {}; const grid2 = (co) => {
 };
 // 가정 하나를 바꾸었을 때 계산한 주가가 얼마나 달라지는지. 두 회사의 폭을 함께 적는다
 const tilt1 = (to, from = (o) => o) => { const {o, r} = cur2(), v = COS.map(([co]) => { const x = r[co]; return Math.round((fair(co, to(co, o, x), x.share).value / fair(co, from(o), x.share).value - 1) * 100); }), a = v.map(Math.abs), lo = Math.min(...a), hi = Math.max(...a); return `${lo === hi ? lo : `${lo}~${hi}`}% ${v[0] < 0 ? '내려갑니다' : '올라갑니다'}`; }, marked = (on, t) => (on ? [E('em', '', '바꿈'), t] : t);
-const dl1 = (t, sub, v, id) => E('button', {type: 'button', class: 'dl', 'data-open': id}, E('span', '', t, sub ? sm(sub) : ''), v ? b(v) : '', E('i', {class: 'chev', 'aria-hidden': 'true'}));
 Object.assign(V, {
   // 두 회사의 결과. 휴대폰에서는 누르면 아래의 막대와 그림이 그 회사의 값으로 바뀌고, 넓은 화면에서는 두 회사를 함께 보여 준다
   cxco(box) {
@@ -673,7 +672,7 @@ Object.assign(V, {
     }; box.replaceChildren(L.length > 1 ? E('div', 'g2 yr2', L.map(g)) : g(L[0]));
   },
   cxs(box) { const ks = box.dataset.k.split(',').filter((k) => !(['d4', 'n4'].includes(k) && lastQ() >= '2026Q4')); if ($$('.lv2', box).length !== ks.length) box.replaceChildren(...ks.map(lever)); const m = cur2(); $$('.lv2', box).forEach((e) => leverSync(e, m)); },
-  cxrows(box) { if (!box.firstChild) box.replaceChildren(dl1('계산 과정 확인하기', '받는 때마다 나눈 주당 금액', '', 'calc-check'), dl1('계산 방법과 한계', '', '', 'calc-how')); },
+  cxrows(box) { if (!box.firstChild) box.replaceChildren(E('div', 'ml', [['계산 과정 확인하기', '받는 때마다 나눈 주당 금액입니다', 'calc-check'], ['계산 방법과 한계', '주가를 계산한 순서와 계산에 넣지 않은 것을 설명합니다', 'calc-how']].map(([t, x, id]) => E('button', {type: 'button', class: 'mr', 'data-open': id}, E('span', '', b(t), E('small', '', x)), E('i', {class: 'chev', 'aria-hidden': 'true'}))))); },
   // 세부 가정만 처음 값으로 되돌린다. 첫 화면의 두 질문은 그대로 둔다
   cxres(box) { const k = detK(), had = box.contains(document.activeElement), e = E('button', {type: 'button', class: 'to', disabled: k ? null : ''}, k ? '세부 가정을 모두 처음 값으로' : '모두 처음 값입니다'); e.addEventListener('click', resetDet); box.replaceChildren(e); if (had && k) e.focus({preventScroll: true}); },
   // 창 안에서 값을 바꾸는 동안에도 결과가 보이게 맨 위에 붙인다
@@ -853,7 +852,11 @@ Object.assign(T, {
   share: () => { const v = D('share_now'), g = new Map(); [['dram', 'D램'], ['nand', '낸드'], ['hbm', 'HBM']].forEach(([p, t]) => { const r = v.filter((x) => x.product === p).sort((x, y) => y.value - x.value), m = r[0].value === r[1].value ? `${MK[r[0].maker]}와 ${MK[r[1].maker]}` : MK[r[0].maker]; g.set(m, [...(g.get(m) || []), t]); }); return `${[...g].map(([m, t]) => `${josa(t.join('과 ').replace('낸드과', '낸드와'), '은', '는')} ${josa(m, '이', '가')}`).join(', ')} 1위입니다`; },
   wafercap: () => { const q = one('share_now', (r) => r.product === pick.prod).quarter; return `칩 하나가 매출 점유율 1%입니다. ${Q(q)}, 카운터포인트리서치가 집계한 값이며 작은 숫자는 1년 전과의 차이입니다.`; },
   shareline: () => { const t = {dram: 'D램', nand: '낸드', hbm: 'HBM'}[pick.prod], v = D('share_now').filter((r) => r.product === pick.prod && num(r.chg)), u = v.reduce((a, r) => (r.chg > a.chg ? r : a), v[0]), d = v.reduce((a, r) => (r.chg < a.chg ? r : a), v[0]); return u.chg > 0 ? `${t}에서는 1년 동안 ${MK[u.maker]}의 몫이 가장 많이 늘었습니다` : d.chg < 0 ? `${t}에서는 1년 동안 ${MK[d.maker]}의 몫이 가장 많이 줄었습니다` : `${t} 점유율은 1년 전과 비슷합니다`; },
-  caph: () => { const v = D('capadd_view'), r = v[Math.min(pick.capi, v.length - 1)]; return `${r.year}년 ${r.product} 생산능력은 ${josa(r.items[0].name, '이', '가')} 가장 많이 늘릴 전망입니다`; },
+  caph: () => {
+    const v = D('capadd_view'), r = v[Math.min(pick.capi, v.length - 1)], top = (x) => josa(x.items[0].name, '이', '가'), [a, c] = v;
+    if (wideNav.matches && v.length === 2 && a.year === c.year) return `${a.year}년 ${a.items[0].name === c.items[0].name ? `${josa(a.product, '과', '와')} ${c.product} 생산능력은 모두 ${top(a)}` : `${a.product} 생산능력은 ${top(a)}, ${josa(c.product, '은', '는')} ${top(c)}`} 가장 많이 늘릴 전망입니다`;
+    return `${r.year}년 ${r.product} 생산능력은 ${top(r)} 가장 많이 늘릴 전망입니다`;
+  },
   payrulesay: () => { const f = (k) => { const v = window.MMval.path(window.MMval.all(k)).find((y) => y.own), r = pay0(k); return {y: v.year, d: v.ni / 4, p: (v.ni / 4 / r.own[0]) * 100}; }, a = f('sec'), c = f('hyn'), t = D('payrule').some((r) => /자사주의 취득 금액/.test(r.note)); return `${a.y}년 순이익 전망의 25%는 ${A} ${n(a.d, 0)}조 원, ${B} ${n(c.d, 0)}조 원이고, 지금 정책으로 계산한 환원 금액의 ${n(a.p, 0)}%와 ${n(c.p, 0)}%에 해당합니다.${t ? ' 2027년부터는 없앤 자사주의 취득 금액도 더해 판정하므로, 배당만으로 이 금액을 채우지 않아도 분리과세 요건을 맞출 수 있습니다.' : ''}`; },
 });
 const grewOf = (v) => `${n(Math.abs(v), 0)}% ${v < 0 ? '줄었습니다' : '늘었습니다'}`;
@@ -983,7 +986,10 @@ Object.assign(V, {
   sharelines(box) { box.dataset.k = pick.prod; V.share3(box); },
   capadd(box) {
     const v = D('capadd_view'), col = {sec: C.a, hyn: C.b}, i = Math.max(0, Math.min(pick.capi, v.length - 1)), r = v[i], sg = E('div', {class: 'seg', role: 'group', 'aria-label': '연도와 제품'}); pick.capi = i; seg(sg, v.map((x, j) => [j, `${x.year}년 ${x.product}`]), 'capi', () => { again(box, 'capadd')(); say('caph'); });
-    box.replaceChildren(sg, bars(r.items.map((x) => ({name: x.name, w: (x.v / r.items[0].v) * 100, c: col[x.k] || C.c3, val: `+${n(x.v)}`})), {bl: '92px', br: '48px'}), E('p', 'note', link(`${r.source}, ${md(r.asof)} 보도`, r.url), '. 조사업체마다 집계 기준이 다릅니다.'));
+    const one1 = (q, mx) => bars(q.items.map((x) => ({name: x.name, w: (x.v / mx) * 100, c: col[x.k] || C.c3, val: `+${n(x.v)}`})), {bl: '92px', br: '48px'}), by1 = (q) => link(`${q.source}, ${md(q.asof)} 보도`, q.url), tail = '. 조사업체마다 집계 기준이 다릅니다.';
+    // 넓은 화면에서는 제품을 고르지 않아도 되게 나란히 놓고, 막대의 길이를 서로 견줄 수 있게 눈금을 하나로 맞춘다
+    if (wideNav.matches && v.length > 1) { const mx = Math.max(...v.map((q) => q.items[0].v)); box.replaceChildren(E('div', 'g2', v.map((q) => E('div', '', E('h3', '', `${q.year}년 ${q.product}`), one1(q, mx)))), E('p', 'note', ...v.flatMap((q, j) => [j ? ', ' : '', `${josa(q.product, '은', '는')} `, by1(q)]), tail)); return; }
+    box.replaceChildren(sg, one1(r, r.items[0].v), E('p', 'note', by1(r), tail));
   },
   // 의견이 갈리는 질문
   ask(box) {
@@ -2176,13 +2182,31 @@ function draw(k) { $$(`[data-v="${k}"]`).forEach((e) => { if (!e.clientWidth || 
 const reply = (root) => $$('.an[data-a]', root).forEach((e) => { try { e.replaceChildren(); put(e, [ANS[e.dataset.a]()]); } catch (x) { e.textContent = ''; console.error('한 줄 답', e.dataset.a, x); } });
 const range = (i) => i.style.setProperty('--p', `calc(13px + (100% - 26px)*${((i.value - i.min) / (i.max - i.min)).toFixed(4)})`), ranges = () => $$('input[type=range]').forEach(range);
 const paint = (root) => { $$('[data-grow]', root).forEach((e) => { delete e.dataset.grow; }); new Set($$('[data-t]', root).map((e) => e.dataset.t)).forEach(say); reply(root); new Set($$('[data-v]', root).map((e) => e.dataset.v)).forEach(draw); ranges(); fit(root); };
-// 넓은 화면에서 나란히 놓인 상자의 높이가 다르면, 낮은 쪽의 그림과 막대 간격을 늘려 빈자리를 줄인다
+// 넓은 화면에서 나란히 놓인 상자의 높이가 다르면 낮은 쪽의 아래가 빈다. 접어 둔 설명을 펴고, 그림, 막대 간격, 줄 사이, 문단 사이의 순서로 늘려 높이를 맞춘다
+const room = (e) => { const s = getComputedStyle(e), k = [...e.children].filter((c) => c.offsetHeight), z = k.pop(); if (!z) return 0; const y = z.getBoundingClientRect(); return e.getBoundingClientRect().bottom - parseFloat(s.paddingBottom) - y.bottom + (s.display === 'flex' && k.length ? Math.max(0, y.top - last(k).getBoundingClientRect().bottom - 16) : 0); };
+const fill = (e) => {
+  let g = room(e); if (g < 6) return; const x = $('[data-v]', e) || e, f = $('[data-flex]', e), d = $('details[data-fill]:not([open])', e);
+  if (d) { const h = e.offsetHeight; d.open = true; d.dataset.auto = '1'; if (e.offsetHeight > h + 1) { d.open = false; delete d.dataset.auto; } g = room(e); }
+  if (f && g >= 14) { f.dataset.grow = Math.min(170, Math.floor(g)); draw(f.dataset.v); g = room(e); }
+  const k = f ? 0 : $$('.bar', x).length; if (k && g >= 6) { x.style.setProperty('--air', `${Math.min(10, g / k / 2).toFixed(1)}px`); g = room(e); }
+  const R = ($('table', x) ? $$('tbody tr', x) : $$(':scope>ul>li', x)).filter((r) => r.offsetHeight);
+  if (R.length > 2 && g >= 6) { const a = Math.min(9, g / R.length / 2); R.forEach((r) => (r.tagName === 'TR' ? [...r.children] : [r]).forEach((c) => { const s = getComputedStyle(c), u = parseFloat(s.paddingTop), w = parseFloat(s.paddingBottom); c.style.paddingTop = `${u + a}px`; c.style.paddingBottom = `${w + a}px`; c.dataset.pd = '1'; })); g = room(e); }
+  if (g < 6) return; const q = [...e.children].filter((c) => c.offsetHeight).length - 1 + $$(':scope>.wsy>p+p,:scope>[data-v]>.b100+.b100', e).length; if (q > 0) { e.classList.add('sp'); e.style.setProperty('--sp', `${Math.min(20, g / q).toFixed(1)}px`); }
+};
+// 맨 위의 판에서 오른쪽 그림이 왼쪽 글보다 높으면 그만큼 그림을 낮춘다. 그림은 220px보다 낮추지 않는다
+const trim = (B) => { const x = B && $('.bg>[data-flex]', B), c = x && $('.bg>.cap', B), h = c && x.getBoundingClientRect(); if (!h || c.getBoundingClientRect().left > h.left - 9) return; const over = Math.floor(h.height - $('.bh', B).offsetHeight - 26 - c.offsetHeight), t = Math.min(over, $('svg', x).clientHeight - 220); if (t > 6) { x.dataset.grow = -t; draw(x.dataset.v); } };
 const fit = (p) => {
-  if (!wideNav.matches || !p.matches('[role=tabpanel]')) return; const L = $$('.bento>.s:not(.full)', p).filter((e) => e.clientWidth && $('[data-v]', e)).map((e) => [e, $('[data-v]', e)]); L.forEach(([, x]) => x.style.removeProperty('--air'));
-  const gap = L.map(([e]) => { const z = [...e.children].filter((c) => c.offsetHeight).pop(); return e.getBoundingClientRect().bottom - parseFloat(getComputedStyle(e).paddingBottom) - z.getBoundingClientRect().bottom; });
-  L.forEach(([, x], i) => { if (gap[i] < 14) return; const k = $$('.bar', x).length; if (x.dataset.flex) { x.dataset.grow = Math.min(170, Math.floor(gap[i])); draw(x.dataset.v); } else if (k) x.style.setProperty('--air', `${Math.min(10, gap[i] / k / 2).toFixed(1)}px`); });
+  if (!p.matches('[role=tabpanel]')) return; $$('.sp', p).forEach((e) => { e.classList.remove('sp'); e.style.removeProperty('--sp'); }); $$('[data-pd]', p).forEach((e) => { e.style.paddingTop = e.style.paddingBottom = ''; delete e.dataset.pd; }); $$('details[data-auto]', p).forEach((e) => { e.open = false; delete e.dataset.auto; }); $$('[data-v]', p).forEach((e) => e.style.removeProperty('--air'));
+  const w = $('[data-v=ways]', p); if (w) w.style.gridTemplateColumns = ''; if (!wideNav.matches) return; trim($('.board', p)); $$('.bento>.s:not(.full)', p).filter((e) => e.clientWidth).forEach(fill);
+  // 두 길의 글은 길이가 달라, 두 칸의 높이가 가장 비슷해지는 너비를 고른다
+  if (w && w.firstChild) { const at = (k) => { w.style.gridTemplateColumns = `minmax(0,${k}fr) minmax(0,1fr)`; return w.offsetHeight; }, K = [1, 1.07, 1.14, 1.21, .93, .86], H = K.map(at), k = K[H.indexOf(Math.min(...H))]; at(k); if (k !== 1) draw('ways'); }
 };
 const panel = () => $('main>[role=tabpanel]:not([hidden])');
+// 선택 단추를 누르면 그 상자의 글과 그림이 바뀌므로, 옆 상자와의 높이를 다시 맞춘다. 누른 단추의 초점은 그대로 둔다
+$('main').addEventListener('click', (e) => {
+  if (!wideNav.matches || !e.target.closest('.seg button,.chip')) return; const p = panel(), i = $$('button', p).indexOf(document.activeElement);
+  $$('[data-grow]', p).forEach((x) => { delete x.dataset.grow; draw(x.dataset.v); }); fit(p); const b = $$('button', p)[i]; if (b && b !== document.activeElement) b.focus({preventScroll: true});
+});
 
 // ---------- 용어 풀이: 화면마다 처음 나온 말에만 점선 밑줄을 긋는다 ----------
 let glossed = 0;
