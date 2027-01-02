@@ -1,4 +1,4 @@
-(function(){var b='984a9db9',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
+(function(){var b='ec96d0a1',h=document.documentElement,n=0;if(h.getAttribute('data-b')===b||window.MMold)return;try{n=+sessionStorage.getItem('mm.new.'+b)||0;if(n>1)return;sessionStorage.setItem('mm.new.'+b,n+1)}catch(e){return}window.MMold=1;if(n)location.replace(location.pathname+'?v='+b+location.hash);else location.reload()})();
 {
 // ---------- 도구 ----------
 const M = window.MMcust, NS = 'http://www.w3.org/2000/svg', A = '삼성전자', B = 'SK하이닉스', COS = [['sec', A, 'a'], ['hyn', B, 'b']];
@@ -32,7 +32,7 @@ const hover = (e, f) => { const go = (v) => { const r = f(v); if (r) showTip(v.p
 // cols: [이름, 정렬], rows: 칸 배열. 칸은 값, 노드, 노드 배열
 const parts = (x) => (Array.isArray(x) ? x.flat(3) : [x]).filter((v) => v !== '' && v !== null && v !== undefined && v !== false), small = (x) => !!x && x.tagName === 'SMALL';
 const blank = (x) => { const v = parts(x); return !v.length || (v.length === 1 && v[0] === '–'); };
-const table = (cols, rows, o = {}) => E('div', 'scroll', E('table', o.tight ? 'tight' : o.cls || '', o.w ? E('colgroup', '', o.w.map((x) => E('col', {style: `width:${x}%`}))) : '', E('thead', '', E('tr', '', cols.map(([t, c]) => E('th', c || '', t)))), E('tbody', '', rows.map((r) => { const k = Array.isArray(r) ? r : r.k; return r.c === 'grp' ? E('tr', 'grp', E('td', {colspan: cols.length}, k[0])) : E('tr', r.c || '', k.map((x, i) => E('td', cols[i][1] || '', x))); }))));
+const table = (cols, rows, o = {}) => E('div', 'scroll', E('table', o.tight ? 'tight' : o.cls || '', o.w ? E('colgroup', '', o.w.map((x) => E('col', {style: `width:${x}%`}))) : '', E('thead', '', E('tr', '', cols.map(([t, c]) => E('th', c || '', t)))), E('tbody', '', rows.map((r) => { const k = Array.isArray(r) ? r : r.k; return r.c === 'grp' ? E('tr', 'grp', E('td', {colspan: cols.length}, k[0])) : E('tr', r.c || '', k.map((x, i) => (x && x.span ? E('td', {class: cols[i][1] || null, colspan: x.span}, x.v) : E('td', cols[i][1] || '', x)))); }))));
 // 좁은 곳에서는 표 대신 목록을 쓴다. 첫 칸은 이름이고, main은 오른쪽의 큰 값, side는 그 아래 작은 값, sub는 이름 아래 작은 글, say는 이름 아래 문장이다. 나머지 칸은 누르면 펼쳐진다
 const list = (cols, rows, o = {}) => E('ul', 'rl', o.main === undefined ? '' : E('li', 'hd', E('span', '', cols[0][0]), E('span', '', cols[o.main][0])), rows.map((r) => {
   const k = Array.isArray(r) ? r : r.k; if (r.c === 'grp') return E('li', 'rg', k[0]);
@@ -144,7 +144,6 @@ const LEADERS = [['전영현', '삼성전자의 반도체 사업을 이끄는 �
 let at = null; stamp.year = (v) => String(new Date(Date.parse(v) + 9 * 36e5).getUTCFullYear());
 // 가격 화면에서 함께 쓰는 값: 출처 묶음, 지표의 최근 분기와 최고치, 반영된 달
 const T = {
-  invpast: () => { const v = D('inventory'), L = v.slice(); let k = 0; while (L.length && L[L.length - 1].gap > 0) { k++; L.pop(); } const c = ['', '한', '두', '석', '넉', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'][k] || String(k); return `${k ? `이번에는 ${ym(v[v.length - k].month)}부터 ${c} 달째입니다. ` : ''}D램 가격이 고점이던 2018년과 2021년 앞뒤에도 재고가 더 빠르게 늘었지만, 2024년에는 그렇지 않았습니다.`; },
   when: () => { const now = Date.now(), a = stamp(Date.parse(at)), z = stamp(slot(now)), d = (t) => t.slice(0, t.lastIndexOf(' ')), p = slotBefore(now - 36e5), late = p && Date.parse(at) < p - 9e5; return [`${a} 기준`, E('span', 'wc', ', '), E('br'), `다음 갱신 ${d(a) === d(z) ? z.slice(z.lastIndexOf(' ') + 1) : z}`, ...(late ? [E('br'), E('b', '', `${stamp(p)}의 갱신이 늦어지고 있습니다`)] : [])]; },
   at1: () => { const p = slotBefore(Date.now() - 36e5), a = stamp(Date.parse(at)); return p && Date.parse(at) < p - 9e5 ? E('b', '', `${a} 자료`) : [a, E('span', 'g1', ' 기준')]; },
   gapcap: () => { const v = window.PAGE.gapdata(); if (v.from && v.from.slice(0, 7) === v.base && +v.from.slice(8) >= 28) return `${v.year}년 영업이익 전망과 두 회사 평균 주가입니다. 둘 다 ${ym(v.base).replace(' ', '\u00a0')}\u00a0말을 100으로 놓았습니다.`; return `${v.year}년 영업이익 전망(${v.from ? md(v.from).replace(' ', '\u00a0') : ''}\u00a0=\u00a0100)과 두 회사 평균 주가(${ym(v.base).replace(' ', '\u00a0')}\u00a0말\u00a0종가\u00a0=\u00a0100)`; },
@@ -152,7 +151,6 @@ const T = {
   omdia: () => { const v = [...D('omdia')].sort(by('year')), t = v.reduce((a, r) => (r.asp > a.asp ? r : a)), d = v.find((r, i) => i && r.rev < v[i - 1].rev); return `${josa(v[0].source, '은', '는')} 가격이 ${t.year}년에 가장 높고 ${last(v).year}년에는 그보다 ${n((1 - last(v).asp / t.asp) * 100, 0)}% 낮다고 봅니다. 출하가 늘어 시장 매출은 ${d ? `${d.year}년에 한 번만 줄어든다고 전망합니다` : '계속 늘어난다고 전망합니다'}.`; },
   omdianote: () => { const r = one('omdia'); return `1Gb당 달러이며 빗금은 전망입니다. 자료: ${r.source}(${md(r.asof)})`; },
   pxat: () => { const r = one('stock_now'); return r ? `${md(r.asof)} 종가` : ''; },
-  plannote: () => { const c = [...D('capexplan')].filter((x) => x.y2025 && x.y2026).sort(by('asof')).pop(), r = one('bigcapex', (x) => x.id === 'spcx'); return `${r && /엔비디아 칩 구매액/.test(r.ynote || '') ? '스페이스X의 2027년은 보도된 엔비디아 칩 구매액만 넣어, 실제 투자는 더 클 수 있습니다. ' : ''}${c ? `자료: ${c.source}` : ''}`; },
   yearsay: () => { const f = (co) => { const a = one('annual', (r) => r.co === co && r.year === 2025), c = one('cons', (r) => r.co === co && r.period === '2027'); return n(c.op / a.op, 1); }; return `2027년 영업이익 컨센서스는 2025년 실적과 비교해 ${A} ${f('sec')}배, ${B} ${f('hyn')}배입니다.`; },
   paybuysay: () => { const y = one('payplan', (x) => x.key === 'sec-now').years; return `${y[0]}~${last(y)}년 환원의 절반으로 자사주를 사서 없앨 때 줄어드는 주식의 비율입니다. 같은 금액이면 주가가 낮을수록 더 많은 주식을 없앨 수 있고, 남은 주식의 주당순이익이 더 많이 늘어납니다.`; },
   ratio2: () => { const v = [...new Set(['sec', 'hyn'].map((k) => `${n(one('returns', (r) => r.id === k).ratio, 0)}%`))]; return v.join('와 '); },
